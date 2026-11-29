@@ -2339,53 +2339,6 @@ This is not: an alternative to the homepage. The homepage is the project card gr
 
 ---
 
-## PAGE: /jobs/
-
-- LINK: [index](/)
-- LINK: [work](/work/)
-- LINK: [cases](/case-studies/)
-- LINK: [process](/process/)
-- LINK: [gallery](/gallery/)
-- LINK: [cv](/cv/)
-- LINK: [skim](/skim/)
-- LINK: [how](/how/)
-- LINK: [logs](/provenance/)
-- LINK: [tools](/tools/)
-- LINK: [episodes](/products/)
-- LINK: [channels](/channels/)
-- LINK: [corpus](/corpus/)
-
-## Applications
-Sending an application is not an outcome. Record what came back, and the rate tells you whether
-      the CV is the problem or the targeting is.
-A rate on fewer than 10 applications is noise, not a signal.
-
-### Log an application
-
-### Record what came back
-This is the part the old tracker never did. A rejection, a silent no, or a screening call, logged the
-      day you hear it.
-
-### Closing soon
-
-### Ledger
-State lives in this browser only. Export before you clear it, or before switching devices.
-
-### Open and worth a look
-Researched 23 October 2026. Every row says where its date came from. A date marked unverified came from web research and the URL was reachable, which proves the page exists and not that the
-      date is right. Open it before you plan around it. Deadlines shown as seen on own dashboard are the ones you
-      read yourself, which is the stronger source.
-
-### Already closed
-Recorded so the same door is not knocked on twice. Four of these were good fits and are gone for
-      this cycle, which is the real argument for checking the calendar rather than working from memory.
-
-### Fit watch
-Roles close without warning, and the ones that close first are often the best fit. This list is
-      what your saved-and-forgotten applications looked like: gone, and gone quietly.
-
----
-
 ## PAGE: /p/termsguard/
 
 - LINK: [← All work](/#termsguard)
@@ -2634,7 +2587,6 @@ sentence's meaning, like turning "we sell your data" into "we do not sell your d
 - LINK: [LinkedIn](https://www.linkedin.com/in/tami-alabi/)
 - LINK: [GitHub](https://github.com/iamtamilore)
 - LINK: [work](/work/)
-- LINK: [bank](/bank-pwa/)
 
 ---
 
@@ -2876,7 +2828,6 @@ filtering afterwards.
 - LINK: [LinkedIn](https://www.linkedin.com/in/tami-alabi/)
 - LINK: [GitHub](https://github.com/iamtamilore)
 - LINK: [work](/work/)
-- LINK: [bank](/bank-pwa/)
 
 ---
 
@@ -3107,7 +3058,6 @@ process as a flowchart, before automating any of it.
 - LINK: [LinkedIn](https://www.linkedin.com/in/tami-alabi/)
 - LINK: [GitHub](https://github.com/iamtamilore)
 - LINK: [work](/work/)
-- LINK: [bank](/bank-pwa/)
 
 ---
 
@@ -3343,7 +3293,6 @@ test images.
 - LINK: [LinkedIn](https://www.linkedin.com/in/tami-alabi/)
 - LINK: [GitHub](https://github.com/iamtamilore)
 - LINK: [work](/work/)
-- LINK: [bank](/bank-pwa/)
 
 ---
 
@@ -3380,59 +3329,6 @@ Image QA Gate against pixel difference at F1 0.59 and kNN at 0.26. Reached 0.90
 - LINK: [Image QA Gate](/p/image-qa/)
 Video Production Pipeline on YouTube across three channels, read from each channel's Shorts listing on 29 November 2026
 - LINK: [Video Production Pipeline](/p/episode-pipeline/)
-
----
-
-## PAGE: /atoms/
-
-- LINK: [portfolio](/)
-- LINK: [work](/work/)
-- LINK: [rater](/rater/)
-- LINK: [atoms](/atoms/)
-- LINK: [oap](/oap/)
-- LINK: [bank](/bank/)
-- LINK: [jobs](/jobs/)
-No atoms match your filters
-
-### Atom Comparison
-
-### 📊 Statistics Dashboard
-
-### Batch Edit Tags
-Leave fields blank to skip. Changes apply to in-memory display only.
-
-### ⌨️ Keyboard Shortcuts
-
----
-
-## PAGE: /bank-pwa/
-
-
-## Bank it
-Something you liked. Save it here, sort it later.
-
----
-
-## PAGE: /bank/
-
-- LINK: [portfolio](/)
-- LINK: [work](/work/)
-- LINK: [rater](/rater/)
-- LINK: [atoms](/atoms/)
-- LINK: [oap](/oap/)
-- LINK: [bank](/bank/)
-- LINK: [jobs](/jobs/)
-
-## Idea Bank
-Private. Your captures live in the iamtamilore/idea_bank GitHub
-  repo. Paste the same access token you use in bank-pwa - it's stored only
-  on this device (localStorage), never sent anywhere but the GitHub API.
-- LINK: [bank-pwa](/bank-pwa/)
-
-## Idea Bank
-New captures land in inbox/ from bank-pwa . This page is
-    read-only - to turn an inbox capture into a card, run python3 tools/bank.py against the repo on your own machine.
-- LINK: [bank-pwa](/bank-pwa/)
 
 ---
 
@@ -4840,131 +4736,6 @@ This page routes to a single QR on a phone lock screen. Scannable at 60cm, in ev
 
 ---
 
-## PAGE: /oap/
-
-- LINK: [portfolio](/)
-- LINK: [work](/work/)
-- LINK: [rater](/rater/)
-- LINK: [atoms](/atoms/)
-- LINK: [oap](/oap/)
-- LINK: [bank](/bank/)
-- LINK: [jobs](/jobs/)
-
-## O.A.P. Trainer
-Social Dynamics Lab
-Newtazer
-Loading...
-
-### Good evening, Newtazer
-Ready for today's training session?
-5
-of 1,217 total
--
-Total practiced
-- /10
-Across all scored sessions
-Not built yet
-/api/stats has no streak field
-
-#### Start SRS Training
-Review due cards
-
-#### Practice Scenarios
-AI-generated Dublin scenarios
-
-#### Browse Library
-1,217 O.A.P. examples
-
-#### Training Activity
-
-#### Recent Sessions
-Loading recent activity...
-
-### SRS Card Review
-Spaced repetition training session
-Context
-You're at a coffee shop in Dublin, and you notice a girl reading a book you've read recently...
-👁 OBSERVE
-She's reading "The Secret History" - a sign of intellectual curiosity. She's alone, relaxed body language, occasionally looking up.
-🔧 ASSEMBLE
-Use the book as a natural conversation starter. Reference something specific about it. Keep energy light and curious.
-✨ PLAYFUL STATEMENT
-"Oh no, you're reading that? I hope you're prepared for the emotional damage  -  I had to take a week off after finishing it."
-How well did you know this?
-
-#### Session Complete!
-Great work on today's review
-5
-Cards Reviewed
-3:24
-Time Spent
-80%
-Good or Better
-
-### Scenario Practice
-AI-generated Dublin scenarios with real-time feedback
-You're at a friend's house party in Dublin 2. The music is loud, people are mingling. You spot a girl standing near the kitchen island, looking at her phone occasionally but clearly not deeply engaged. She makes brief eye contact with you and gives a small smile before looking back at her phone. Your friend is nowhere to be seen.
-STRENGTHS
-Good natural opener that references the environment. The playful tone works well for this context. You're showing social awareness by not being too direct.
-IMPROVEMENTS
-Consider adding more specificity to make it memorable. The energy could be slightly higher to match the party vibe. Try to leave an open loop for her to respond to.
-WHY IT WORKS
-This approach works because it's low-pressure, shows you're socially calibrated to the environment, and creates a natural hook for conversation without being needy.
-"Haha yeah, it's been a long week. I needed to get out of the house. Are you friends with the host?"
-Excellent follow-up! You maintained the playful energy while showing genuine interest. The callback to your opener creates continuity, and asking about her creates a natural exchange. Great social calibration.
-
-#### Practice Session Complete!
-Here's how you did across 3 scenarios
-3
-Scenarios
-7.8
-Avg Score
-6
-Responses
-8:42
-Duration
-
-### Example Library
-Browse and search all 1,217 O.A.P. examples
-
-### Analytics
-Track your progress and identify areas for improvement
-
-#### Average Score Over Time
-
-#### Branch Distribution
-
-#### Areas for Improvement
-
-#### Training Volume (Last 30 Days)
-
-#### Detailed Statistics
-342
-Total SRS Reviews
-47
-Scenarios Completed
-24h
-Total Training Time
-89%
-Retention Rate
-
-### Settings
-Configure your training environment
-
-#### API Configuration
-
-#### Training Configuration
-
-#### Appearance
-Dark Mode
-Easier on the eyes for night practice
-
-#### Data Management
-
-#### Example Details
-
----
-
 ## PAGE: /p/episode-pipeline/
 
 - LINK: [← All work](/#episode-pipeline)
@@ -5292,7 +5063,6 @@ publishes, so the same work is not done twice.
 - LINK: [LinkedIn](https://www.linkedin.com/in/tami-alabi/)
 - LINK: [GitHub](https://github.com/iamtamilore)
 - LINK: [work](/work/)
-- LINK: [bank](/bank-pwa/)
 
 ---
 
@@ -5785,10 +5555,6 @@ Sourced from the study's own append-only run log. Nothing here was summarised by
 - LINK: [portfolio](/)
 - LINK: [work](/work/)
 - LINK: [rater](/rater/)
-- LINK: [atoms](/atoms/)
-- LINK: [oap](/oap/)
-- LINK: [bank](/bank/)
-- LINK: [jobs](/jobs/)
 You are judging what a generated garment image actually shows, not whether it
       looks good. 85 images, one at a time. Nobody will see your answers and nobody will
       grade you.
@@ -5884,11 +5650,6 @@ The human-rating instrument for the image-generation study. Eighty garments, fou
 The interface and study protocol are published. The independent human evaluation is still pending, so no completion score or evaluation result is claimed here. Per-rater URLs carry a token so each rater's progress lives in their browser. Export is a single JSON file the rater emails back. No backend, no account, no tracking.
 - LINK: [Open rater UI](/rater/)
 - LINK: [mint.py (CLI)](/rater/mint.py)
-- LINK: [Rater](/rater/)
-- LINK: [Atoms](/atoms/)
-- LINK: [OAP](/oap/)
-- LINK: [Bank](/bank/)
-- LINK: [Jobs](/jobs/)
 
 ### Image Generator Live · Tailscale funnel
 Flask app for the image-generation study. Four conditions, gallery of generated images, OCR accuracy feed.

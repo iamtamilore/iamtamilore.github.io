@@ -3,7 +3,7 @@
 
 The route set is explicit because publication is an editorial decision. A
 tracked HTML file is not automatically public: `/404.html` is a fallback and
-`/jobs/` remains blocked by robots.txt and excluded from the sitemap.
+is excluded from the sitemap.
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 BASE = "https://iamtamilore.github.io"
-EXCLUDED_HTML = {"404.html", "jobs/index.html"}
+EXCLUDED_HTML = {"404.html"}
 EXTRA_URLS = ["/Alabi_Taiwo_CV.pdf"]
 
 

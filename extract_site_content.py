@@ -30,7 +30,6 @@ PRIORITY = [
     "process/index.html",
     "gallery/index.html",
     "skim/index.html",
-    "jobs/index.html",
     "study/index.html",
     "study/eeai/index.html",
     "p/termsguard/index.html",

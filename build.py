@@ -291,8 +291,7 @@ TEMPLATE = """<!DOCTYPE html>
   <div>Taiwo Alabi &middot; <a href="mailto:newalabitaiwo625@gmail.com">newalabitaiwo625@gmail.com</a>
    &middot; <a href="https://www.linkedin.com/in/tami-alabi/">LinkedIn</a>
    &middot; <a href="https://github.com/iamtamilore">GitHub</a></div>
-  <div class="util-footer"><a href="/work/">work</a>
-   &middot; <a href="/bank-pwa/">bank</a></div>
+  <div class="util-footer"><a href="/work/">work</a></div>
 </footer>
 </div>
 

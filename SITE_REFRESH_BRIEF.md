@@ -15,7 +15,7 @@ Turn the portfolio into one coherent instrument. A reader should move from ident
 3. Homepage evidence sequence: production machine, delivery gate, one gateway and one ledger, published case studies, evaluation instrument, contact.
 4. Recruiter routes: work, case studies, process, gallery, CV, skim, how, logs, tools, episodes, channels, corpus.
 5. Detail routes: case studies, episode blueprints, workflow records, contact sheets and standalone episode pages.
-6. Secondary tools family: Rater, Atoms, OAP, Bank and Jobs, kept distinct from the recruiter spine.
+6. Secondary tools family: Rater, kept distinct from the recruiter spine.
 
 ## Copy rules
 State the claim, then defend it. Numbers are measurements and carry an observation date. Each system begins with the failure it catches. Keep sentences short and concrete. No generic AI vocabulary, no unverified superlatives, and no language implying that the pending human-rater evaluation is complete.
@@ -30,7 +30,6 @@ State the claim, then defend it. Numbers are measurements and carry an observati
 ## Must not
 - Add new colours, fonts, weights, rounded cards or decorative imagery.
 - Hand-edit generated project pages.
-- Publish or unblock `/jobs/` without separate approval.
 - Present the Rater interface as proof that the independent evaluation has completed.
 - Push before the final diff and verification evidence receive approval.
 

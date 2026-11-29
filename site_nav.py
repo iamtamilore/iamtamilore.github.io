@@ -28,17 +28,9 @@ SECONDARY_NAV = [
     ("portfolio", "/"),
     ("work", "/work/"),
     ("rater", "/rater/"),
-    ("atoms", "/atoms/"),
-    ("oap", "/oap/"),
-    ("bank", "/bank/"),
-    ("jobs", "/jobs/"),
 ]
 
 EXPERIMENTAL_HTML = {
-    "atoms/index.html",
-    "bank/index.html",
-    "bank-pwa/index.html",
-    "oap/index.html",
     "rater/index.html",
 }
 
@@ -56,7 +48,6 @@ RECRUITER_HTML = {
     "products/index.html",
     "channels/index.html",
     "corpus/index.html",
-    "jobs/index.html",
     "404.html",
 }
 
