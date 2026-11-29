@@ -253,6 +253,7 @@ def main() -> None:
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="/assets/css/design-system.css">
 <link rel="stylesheet" href="/assets/css/mark-zero.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230f0e0c'/><text y='73' x='50' font-size='64' text-anchor='middle' fill='%23c45a1f' font-family='monospace'>T</text></svg>">
 <style>
   .work-intro {{ max-width: 72ch; }}
   .glossary {{ margin: var(--space-8) 0 var(--space-10); padding: var(--space-5); border: 1px solid var(--border); background: var(--surface); }}

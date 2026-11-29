@@ -16,31 +16,31 @@ body { color: var(--text); font-family: 'Quicksand', var(--font); line-height: 1
 .ch-topbar { display: flex; justify-content: space-between; align-items: center; padding: var(--space-4) 0; margin-bottom: var(--space-6); border-bottom: 1px solid var(--border); }
 .ch-topbar a { color: var(--text-3); font-size: var(--text-sm); text-decoration: none; border-bottom: none; }
 h1 { font-size: var(--text-3xl); font-weight: 700; margin-bottom: var(--space-2); }
-h2 { font-size: var(--text-2xl); font-weight: 700; color: #5B9BD5; margin-top: var(--space-10); margin-bottom: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); }
+h2 { font-size: var(--text-2xl); font-weight: 700; color: var(--accent); margin-top: var(--space-10); margin-bottom: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); }
 h3 { font-size: var(--text-lg); font-weight: 700; color: var(--text); margin-top: var(--space-6); margin-bottom: var(--space-2); }
 p { font-size: var(--text-sm); color: var(--text-2); line-height: 1.6; margin-bottom: var(--space-3); }
 .ch-lede { font-size: var(--text-base); color: var(--text-2); margin-bottom: var(--space-8); max-width: 65ch; }
 
 /* Gallery: each channel is a 2-column card - video on left, info on right */
 .ch-gallery { display: grid; grid-template-columns: 1fr; gap: var(--space-6); margin-top: var(--space-6); }
-.ch-card { display: grid; grid-template-columns: 240px 1fr; gap: var(--space-5); padding: var(--space-5); background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; align-items: start; }
+.ch-card { display: grid; grid-template-columns: 240px 1fr; gap: var(--space-5); padding: var(--space-5); background: var(--surface-1); border: 1px solid var(--border); border-radius: 0; align-items: start; }
 .ch-card .video-wrap { width: 240px; }
-.ch-card video { width: 240px; height: 426px; object-fit: cover; border-radius: 4px; display: block; background: #000; }
+.ch-card video { width: 240px; height: 426px; object-fit: cover; border-radius: 0; display: block; background: #000; }
 .ch-card .info .name { font-family: var(--font-mono); font-size: var(--text-base); color: var(--text); margin-bottom: var(--space-1); }
 .ch-card .info .handle { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-3); margin-bottom: var(--space-3); }
 .ch-card .info .identity { font-size: var(--text-sm); color: var(--text-2); line-height: 1.5; margin-bottom: var(--space-3); }
 .ch-card .info .proof { font-size: var(--text-sm); color: var(--text); margin-bottom: var(--space-3); }
 .ch-card .info .proof strong { color: #c45a1f; font-weight: 700; }
 .ch-card .info .stat { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-3); border-top: 1px solid var(--border); padding-top: var(--space-2); margin-top: var(--space-3); }
-.ch-card .info .breakdown { display: inline-block; margin-top: var(--space-3); padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; font-size: var(--text-xs); color: var(--text); text-decoration: none; }
+.ch-card .info .breakdown { display: inline-block; margin-top: var(--space-3); padding: 6px 14px; border: 1px solid var(--border); border-radius: 0; font-size: var(--text-xs); color: var(--text); text-decoration: none; }
 .ch-card .info .breakdown:hover { background: var(--surface-1); border-color: #c45a1f; color: #c45a1f; }
 .ch-card.empty { grid-template-columns: 240px 1fr; }
-.ch-card.empty .placeholder { width: 240px; height: 426px; background: var(--bg-3); border: 1px dashed var(--border); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-3); }
+.ch-card.empty .placeholder { width: 240px; height: 426px; background: var(--bg-3); border: 1px dashed var(--border); border-radius: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-3); }
 
 /* Pipeline diagram */
-.ch-pipeline-img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; margin: var(--space-4) 0; display: block; }
+.ch-pipeline-img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 0; margin: var(--space-4) 0; display: block; }
 .ch-stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); margin: var(--space-3) 0 var(--space-6); }
-.ch-stage { padding: var(--space-3); background: var(--surface-1); border: 1px solid var(--border); border-radius: 4px; text-align: center; }
+.ch-stage { padding: var(--space-3); background: var(--surface-1); border: 1px solid var(--border); border-radius: 0; text-align: center; }
 .ch-stage .stage-name { font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 700; color: var(--text); }
 .ch-stage .stage-rule { font-size: var(--text-xs); color: var(--text-3); margin-top: var(--space-1); }
 .ch-stage.gate { border-color: #c45a1f; }
@@ -55,9 +55,9 @@ p { font-size: var(--text-sm); color: var(--text-2); line-height: 1.6; margin-bo
 
 strong { color: var(--text); font-weight: 600; }
 em { color: var(--text); font-style: italic; }
-code { font-family: var(--font-mono); font-size: 0.92em; padding: 1px 4px; background: var(--surface-1); border-radius: 3px; }
+code { font-family: var(--font-mono); font-size: 0.92em; padding: 1px 4px; background: var(--surface-1); border-radius: 0; }
 
-.ch-cta { display: inline-block; padding: 10px 18px; border-radius: 999px; background: #5B9BD5; color: #0c1018 !important; font-weight: 700; text-decoration: none; border-bottom: none; margin-right: var(--space-3); }
+.ch-cta { display: inline-block; padding: 10px 18px; border-radius: 0; background: var(--accent); color: var(--bg) !important; font-weight: 700; text-decoration: none; border-bottom: none; margin-right: var(--space-3); }
 .ch-cta.ghost { background: transparent; color: var(--text) !important; border: 1px solid var(--border); }
 
 @media (max-width: 700px) {
@@ -80,19 +80,24 @@ code { font-family: var(--font-mono); font-size: 0.92em; padding: 1px 4px; backg
 <div class="ch-wrap">
 
 <nav class="util" aria-label="Site">
- <a href="/">index</a>
- <a href="/cv/">cv</a>
- <a href="/skim/">skim</a>
- <a href="/how/">how</a>
- <a href="/provenance/">logs</a>
- <a href="/tools/">tools</a>
- <a href="/products/">episodes</a>
- <a href="/channels/" aria-current="page">channels</a>
+  <a href="/">index</a>
+  <a href="/work/">work</a>
+  <a href="/case-studies/">cases</a>
+  <a href="/process/">process</a>
+  <a href="/gallery/">gallery</a>
+  <a href="/cv/">cv</a>
+  <a href="/skim/">skim</a>
+  <a href="/how/">how</a>
+  <a href="/provenance/">logs</a>
+  <a href="/tools/">tools</a>
+  <a href="/products/">episodes</a>
+  <a href="/channels/" aria-current="page">channels</a>
+  <a href="/corpus/">corpus</a>
 </nav>
 
 <header>
 <h1>Channels</h1>
-<p class="ch-lede">Five channels. One pipeline. Every episode is auditable end to end, the brief, the frames, the gate, the post. Three publish at volume. Whybit is a fourth with one public short, not publishing at volume. Anime Hive is a test-bed where the format is the work.</p>
+<p class="ch-lede">Five channels. One pipeline. Every episode is auditable end to end, the brief, the frames, the gate, the post. Three publish at volume. Whybit is a fourth with three public shorts, not publishing at volume. Anime Hive is a test-bed where the format is the work.</p>
 </header>
 
 <h2>Watch the channels</h2>
@@ -148,15 +153,15 @@ code { font-family: var(--font-mono); font-size: 0.92em; padding: 1px 4px; backg
 
  <article class="ch-card empty">
  <div class="video-wrap">
- <div class="placeholder">1 public short</div>
+ <div class="placeholder">3 public shorts</div>
  </div>
  <div class="info">
  <div class="name">whybit</div>
  <div class="handle">@whybitai · YouTube only</div>
  <p class="identity"><em>How the technology works.</em> One question per short: why a model is confidently wrong, why a GPU beats a CPU, how attention cost grows with context.</p>
- <p class="proof"><strong>One public short, 3 views.</strong> It runs the same eight stages and the same two gates as the three volume channels. It is not publishing at volume, and the numbers are stated here rather than left out.</p>
- <p class="stat">FOURTH CHANNEL · 1 published on YouTube · 4 scheduled and private · 6 removed by the uploader</p>
- <a href="https://www.youtube.com/shorts/cWfzugD3mUE" class="breakdown">Watch the one public short &rarr;</a>
+ <p class="proof"><strong>Three public shorts.</strong> It runs the same eight stages and the same two gates as the three volume channels. It is not publishing at volume, and the numbers are stated here rather than left out.</p>
+ <p class="stat">FOURTH CHANNEL · 3 published on YouTube · 1 scheduled · 7 other recorded ids</p>
+ <a href="https://www.youtube.com/shorts/cWfzugD3mUE" class="breakdown">Watch a public short &rarr;</a>
  </div>
  </article>
 

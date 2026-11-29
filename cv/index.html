@@ -46,10 +46,13 @@
   <a href="/process/">process</a>
   <a href="/gallery/">gallery</a>
   <a href="/cv/" aria-current="page">cv</a>
-  <a href="/products/">episodes</a>
+  <a href="/skim/">skim</a>
   <a href="/how/">how</a>
   <a href="/provenance/">logs</a>
   <a href="/tools/">tools</a>
+  <a href="/products/">episodes</a>
+  <a href="/channels/">channels</a>
+  <a href="/corpus/">corpus</a>
 </nav>
 <main class="cv-wrap">
   <div class="cv-actions">
@@ -104,7 +107,7 @@ response cache keyed on model, messages and parameters, a per-call
 budget guard, a daily cumulative ceiling read from the ledger, and a
 detector that quarantines a response where completion tokens equal
 reasoning tokens and content is empty.</li>
-<li>Result: The ledger held 53,376 calls on 24 November 2026, with token
+<li>Result: The ledger held 77,604 calls on 29 November 2026, with token
 counts, endpoint and cost. The registry separates vendor facts, which a
 fetch overwrites, from user facts, which are hand-kept, so a scheduled
 catalogue sync cannot silently drop a routing decision.</li>
@@ -136,7 +139,7 @@ dependency.</li>
 orchestration with a verification ledger</a></strong>: bash, Python,
 JSONL ledger, systemd</p>
 <ul>
-<li>Problem: 27 scheduled jobs could fail without anyone noticing. A job
+<li>Problem: 41 scheduled jobs could fail without anyone noticing. A job
 that fires and fails and a job that never fires leave identical evidence
 in a log file.</li>
 <li>Action: I routed every crontab line through one runner with a job
@@ -146,8 +149,9 @@ failure modes are distinguishable. It self-heals the one repairable
 drift, and notifications fire only on a state change, because a monitor
 that repeats a known-bad state every fifteen minutes trains the reader
 to ignore it.</li>
-<li>Result: 27 jobs under one registry and 10,383 ledger records, with
-the exit code visible to anything watching it, 0 healthy and 1 not.</li>
+<li>Result: 41 jobs under one registry and 13,770 ledger records,
+measured 29 November 2026, with the exit code visible to anything
+watching it.</li>
 </ul>
 <p><strong><a href="https://iamtamilore.github.io/products/">Short-form
 video production pipeline</a></strong>: Python, ffmpeg, ffprobe, SQLite,
@@ -162,11 +166,11 @@ crop, checking every shot need has a usable candidate and that no two
 frames share a source picture. A post-render gate runs five checks on
 the finished file, four by reading the media with ffprobe at zero model
 cost, and refuses the episode with a non-zero exit if any fails.</li>
-<li>Result: 68 videos public on three YouTube channels on 24 November
-2026, 12 more scheduled, every one through the same gates. The gate
-earns its place: on 22 October 2026 a GOJO episode built and looked
-finished, the selector had written verdicts for only 3 of 16 needs, and
-the builder repeated three stills across sixteen shots. Nothing in the
+<li>Result: 70 videos public on three YouTube channels on 29 November
+2026, 5 more scheduled, every one through the same gates. The gate earns
+its place: on 22 October 2026 a GOJO episode built and looked finished,
+the selector had written verdicts for only 3 of 16 needs, and the
+builder repeated three stills across sixteen shots. Nothing in the
 pipeline noticed. A person looking at the frames did.</li>
 <li>Limit: The video count is not an audience measure. The gates have
 thresholds but no measured pass rate, the visual check is one model call

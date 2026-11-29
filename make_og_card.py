@@ -2,7 +2,7 @@
 
 LinkedIn fetches the og:image of a linked page and shows it as a near-square
 tile on a project card. It crops to fill that tile, so the 1200x900 landscape
-card lost its first digit: "68 videos published" rendered as "8 videos
+card lost its first digit: "70 videos published" rendered as "8 videos
 published". A wrong number on a public profile is a false claim, so the card
 is drawn square and the content is kept inside the band that survives both
 crops LinkedIn applies:
@@ -57,7 +57,7 @@ CARDS = [
         "metric": "37",
         "metric_label": "verified systems",
         "title": "Portfolio index",
-        "sub": "Indexed in public. 68 videos, 53,376 model calls, all dated.",
+        "sub": "Indexed in public. 70 videos, 77,604 model calls, all dated.",
         "foot": "iamtamilore.github.io",
     },
     {

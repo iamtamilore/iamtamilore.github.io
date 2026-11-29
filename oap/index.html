@@ -573,13 +573,14 @@
 <body>
 
 <!-- Site nav -->
-<nav class="util">
-  <a href="/">Home</a>
-  <a href="/cv/">CV</a>
-  <a href="/work/">Work</a>
-  <a href="/atoms/">Atoms</a>
-  <a href="/oap/">OAP</a>
-  <a href="/bank/">Bank</a>
+<nav class="util" aria-label="Instruments">
+  <a href="/">portfolio</a>
+  <a href="/work/">work</a>
+  <a href="/rater/">rater</a>
+  <a href="/atoms/">atoms</a>
+  <a href="/oap/" aria-current="page">oap</a>
+  <a href="/bank/">bank</a>
+  <a href="/jobs/">jobs</a>
 </nav>
 
 <button class="theme-toggle" id="site-theme-toggle" aria-label="Toggle theme">◐</button>
@@ -1172,9 +1173,16 @@ let backendAvailable = false;
 // worked. This only ever succeeds when the backend is actually running on
 // this machine; checkBackend()'s existing timeout/catch handles it being
 // down exactly as before.
-const API_BASE = 'http://localhost:8000';
+const API_BASE = location.hostname.endsWith('.github.io') ? '' : 'http://localhost:8000';
 
 async function checkBackend() {
+    if (!API_BASE) {
+        backendAvailable = false;
+        const banner = document.getElementById('backend-status');
+        banner.style.display = 'flex';
+        banner.classList.add('unavailable');
+        return false;
+    }
     try {
         const ctrl = new AbortController();
         ctrl.timeout = setTimeout(() => ctrl.abort(), 3000);

@@ -68,6 +68,8 @@ python3 build_work_index.py     # /work/ from the verified inventory
 python3 build_indexes.py        # /case-studies/, /process/, /gallery/
 python3 build_cv_page.py        # /cv/ from the same master Markdown
 python3 build.py                # project pages and 404.html
+python3 sync_site_nav.py        # one canonical recruiter and instruments nav
+python3 build_sitemap.py        # approved public route inventory
 
 # The full-site content export is a snapshot of the built HTML, so it is
 # regenerated here, after the build. Regenerating it in the same command is
@@ -155,7 +157,8 @@ cd "$SITE"
 # staged. Untracked directories (rater_v2/, rater_v2_deploy/) are untouched.
 git add -u
 git add Alabi_Taiwo_CV.pdf assets/Taiwo_Alabi_CV.pdf SITE_CONTENT_EXPORT.md \
-  build_cv_page.py build.py extract_site_content.py update_cv.sh
+  build_cv_page.py build.py build_sitemap.py extract_site_content.py \
+  site_nav.py sync_site_nav.py update_cv.sh sitemap.xml
 if ! git diff --cached --quiet; then
   git commit -m "Refresh the CV and the published indexes"
   echo "site repo committed"

@@ -8,7 +8,7 @@ LinkedIn project covers are shown wide, so these are 1200x627 (1.91:1), which
 is the aspect LinkedIn crops to without losing the metric line.
 
 Every number here is a measured fact from the pipeline, the gateway ledger or
-the cron ledger, read on 24 November 2026.
+the cron ledger, read on 29 November 2026.
 
 The layout is measured, not guessed. Every text run is wrapped to the usable
 width using the renderer's own extents, and the rows are stacked downward from
@@ -92,7 +92,7 @@ def render(spec) -> Path:
         msize -= 4
     put(cursor, metric, msize, "bold", ORANGE)
     metric_h = msize * 100 / 72 * 0.72          # digit cap height in px
-    # the comma in 53,376 descends below the baseline, so the gap below the
+    # the comma in 77,604 descends below the baseline, so the gap below the
     # metric has to clear a descender, not just the cap height
     cursor += metric_h + (30 if "," in metric else 14)
 
@@ -128,20 +128,20 @@ THUMBNAILS = [
     {
         "file": "li-thumb-pipeline.jpg",
         "square_file": "li-thumb-pipeline-sq.jpg",
-        "metric": "68",
+        "metric": "70",
         "metric_label": "videos published",
         "title": "Multi-channel short-form video pipeline",
         "sub": "Eight stages in a fixed order, then two gates that can refuse the episode.",
-        "foot": "Read from each channel's own Shorts listing, 24 November 2026",
+        "foot": "Read from each channel's own Shorts listing, 29 November 2026",
     },
     {
         "file": "li-thumb-gateway.jpg",
         "square_file": "li-thumb-gateway-sq.jpg",
-        "metric": "53,376",
+        "metric": "77,604",
         "metric_label": "model calls logged",
         "title": "Multi-model LLM gateway and MCP agent layer",
         "sub": "One chokepoint for every call, with a response cache, a budget guard and a daily ceiling.",
-        "foot": "Ledger read on 24 November 2026",
+        "foot": "Ledger read on 29 November 2026",
     },
     {
         "file": "li-thumb-termsguard.jpg",

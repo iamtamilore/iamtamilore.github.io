@@ -99,7 +99,7 @@ CASE_BODY = '''
     <h3>The decision</h3>
     <p>One driver runs eight stages in a fixed order, and two gates refuse the episode when they fail. The gates sit inside the driver, so a refusal stops the build instead of producing a file.</p>
     <h3>The evidence</h3>
-    <ul><li>68 videos public on YouTube across the three channels that publish at volume, read from each channel's Shorts listing on 24 November 2026</li><li>12 more scheduled, each through the same eight stages</li><li>Five checks on the rendered file: audio, caption track, on-screen captions, visual, frame loop</li></ul>
+    <ul><li>70 videos public on YouTube across the three channels that publish at volume, read from each channel's Shorts listing on 29 November 2026</li><li>5 more scheduled, each through the same eight stages</li><li>Five checks on the rendered file: audio, caption track, on-screen captions, visual, frame loop</li></ul>
     <a class="cta cta-ghost" href="/p/episode-pipeline/">Read the case study</a>
   </article>
   <p class="group-label">Earlier work</p>

@@ -19,23 +19,23 @@ body { color: var(--text); font-family: 'Quicksand', var(--font); line-height: 1
 .frm-topbar a { color: var(--text-3); font-size: var(--text-sm); text-decoration: none; border-bottom: none; }
 .frm-h1 { font-size: var(--text-3xl); font-weight: 700; margin-bottom: var(--space-2); }
 .frm-tagline { font-size: var(--text-base); color: var(--text-2); margin-bottom: var(--space-4); }
-.scene-card { border: 1px solid var(--border); border-radius: 12px; padding: var(--space-5); margin-bottom: var(--space-6); background: var(--surface-1); }
+.scene-card { border: 1px solid var(--border); border-radius: 0; padding: var(--space-5); margin-bottom: var(--space-6); background: var(--surface-1); }
 .scene-card h2 { font-size: var(--text-2xl); margin-bottom: var(--space-3); }
 .scene-card .meta { color: var(--text-3); font-size: var(--text-sm); margin-bottom: var(--space-3); }
 .frame-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); margin-bottom: var(--space-4); }
 .frame-grid figure { margin: 0; }
-.frame-grid img { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+.frame-grid img { width: 100%; border-radius: 0; border: 1px solid var(--border); }
 .frame-grid figcaption { font-size: var(--text-xs); color: var(--text-3); margin-top: var(--space-1); text-align: center; }
 .qa-table { width: 100%; border-collapse: collapse; margin-bottom: var(--space-4); font-size: var(--text-sm); }
 .qa-table th.qa-table td { padding: var(--space-2); text-align: left; border-bottom: 1px solid var(--border); }
 .qa-table th { color: var(--text-3); font-weight: 600; }
 .qa-table .pass { color: #3a8; }
-.qa-table .fail { color: #c54; }
-.q-msg { padding: var(--space-4); background: var(--surface-1); border-left: 3px solid #5B9BD5; margin-bottom: var(--space-4); font-size: var(--text-sm); border-radius: 0 8px 8px 0; }
+.qa-table .fail { color: var(--accent); }
+.q-msg { padding: var(--space-4); background: var(--surface-1); border-left: 3px solid var(--accent); margin-bottom: var(--space-4); font-size: var(--text-sm); border-radius: 0; }
 .prompt-stack { display: grid; grid-template-columns: 130px 1fr; gap: var(--space-2) var(--space-4); font-family: var(--font-mono); font-size: var(--text-xs); margin-bottom: var(--space-3); }
 .prompt-stack dt { color: var(--text-3); }
 .prompt-stack dd { margin: 0; word-break: break-word; }
-.frm-cta { display: inline-block; padding: 10px 18px; border-radius: 999px; background: #5B9BD5; color: #0c1018 !important; font-weight: 700; text-decoration: none; border-bottom: none; }
+.frm-cta { display: inline-block; padding: 10px 18px; border-radius: 0; background: var(--accent); color: var(--bg) !important; font-weight: 700; text-decoration: none; border-bottom: none; }
 .frm-cta.ghost { background: transparent; color: var(--text) !important; border: 1px solid var(--border); }
 </style>
 <link rel="canonical" href="https://iamtamilore.github.io/products/ep_speedmaster/">
@@ -82,7 +82,7 @@ body { color: var(--text); font-family: 'Quicksand', var(--font); line-height: 1
  <tr><td>f98 (t=98%)</td><td>0.3292</td><td>0.3202</td><td class="pass">PASS</td></tr>
  </tbody>
  </table></div>
- <video src="s1_establish.mp4" controls style="width:100%; border-radius:8px; margin-bottom: var(--space-4);"></video>
+ <video src="s1_establish.mp4" controls style="width:100%; border-radius:0; margin-bottom: var(--space-4);"></video>
  </section>
 
  <section class="scene-card">
@@ -102,7 +102,7 @@ body { color: var(--text); font-family: 'Quicksand', var(--font); line-height: 1
  <tr><td>f98</td><td>0.3692</td><td>0.3617</td><td class="pass">PASS (drift within tolerance)</td></tr>
  </tbody>
  </table></div>
- <video src="s2_deepen.mp4" controls style="width:100%; border-radius:8px; margin-bottom: var(--space-4);"></video>
+ <video src="s2_deepen.mp4" controls style="width:100%; border-radius:0; margin-bottom: var(--space-4);"></video>
  </section>
 
  <section class="scene-card">
@@ -122,7 +122,7 @@ body { color: var(--text); font-family: 'Quicksand', var(--font); line-height: 1
  <tr><td>f98</td><td>0.2111</td><td>0.2130</td><td class="pass">PASS</td></tr>
  </tbody>
  </table></div>
- <video src="s3_exit.mp4" controls style="width:100%; border-radius:8px; margin-bottom: var(--space-4);"></video>
+ <video src="s3_exit.mp4" controls style="width:100%; border-radius:0; margin-bottom: var(--space-4);"></video>
  </section>
 
  <section class="scene-card">
@@ -130,7 +130,7 @@ body { color: var(--text); font-family: 'Quicksand', var(--font); line-height: 1
  <p>Every scene was measured against two reference images by the gate that ran on this episode on 4 July 2026, <code>qa_selector.py</code> (ResNet50 cosine similarity, threshold M16.8, 16.9 calibrated on a reference bank held out from the active training run). This page is kept as the record of that run. The channels do not use this gate now: the live pipeline checks coverage, provenance, shot length and five properties of the rendered file instead.</p>
  <p>The pass/fail criterion is: both <em>vs-seed</em> and <em>vs-hero</em> stay within the calibrated band for the scene type. Catastrophic divergence triggers an automatic regenerate; stylistic drift within tolerance does not. The <a href="/products/blueprint.html">blueprint page</a> describes the pipeline that runs now, and the <a href="/p/episode-pipeline/">episode pipeline case study</a> covers the gates that run on every published episode.</p>
  <h3>Raw QA JSON</h3>
- <pre style="font-family: var(--font-mono); font-size: var(--text-xs); background: var(--surface-1); padding: var(--space-4); border-radius: 8px; overflow-x: auto;">{
+ <pre style="font-family: var(--font-mono); font-size: var(--text-xs); background: var(--surface-1); padding: var(--space-4); border-radius: 0; overflow-x: auto;">{
  "s1_establish": [
  {"pos": 0.00, "vs_seed": 0.3248, "vs_hero": 0.3175},
  {"pos": 0.50, "vs_seed": 0.3244, "vs_hero": 0.3158},

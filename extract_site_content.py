@@ -48,7 +48,7 @@ def tracked_pages():
     pages = [
         p
         for p in out
-        if p.endswith("index.html") or p == "404.html"
+        if p.endswith(".html")
     ]
     rank = {p: i for i, p in enumerate(PRIORITY)}
     return sorted(pages, key=lambda p: (rank.get(p, len(PRIORITY)), p))
@@ -57,9 +57,9 @@ def tracked_pages():
 def route(rel: str) -> str:
     if rel == "index.html":
         return "/"
-    if rel == "404.html":
-        return "/404.html"
-    return "/" + rel[: -len("index.html")]
+    if rel.endswith("/index.html"):
+        return "/" + rel[: -len("index.html")]
+    return "/" + rel
 
 
 def extract(path: Path):

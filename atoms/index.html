@@ -308,13 +308,14 @@ button{font-family:inherit}
 <body>
 
 <!-- Site nav -->
-<nav class="util">
-  <a href="/">Home</a>
-  <a href="/cv/">CV</a>
-  <a href="/work/">Work</a>
-  <a href="/atoms/">Atoms</a>
-  <a href="/oap/">OAP</a>
-  <a href="/bank/">Bank</a>
+<nav class="util" aria-label="Instruments">
+  <a href="/">portfolio</a>
+  <a href="/work/">work</a>
+  <a href="/rater/">rater</a>
+  <a href="/atoms/" aria-current="page">atoms</a>
+  <a href="/oap/">oap</a>
+  <a href="/bank/">bank</a>
+  <a href="/jobs/">jobs</a>
 </nav>
 
 <button class="theme-toggle" id="site-theme-toggle" aria-label="Toggle theme">◐</button>
@@ -722,20 +723,8 @@ dropzoneBox.addEventListener('dragleave',()=>dropzoneBox.classList.remove('drago
 dropzoneBox.addEventListener('drop',e=>{e.preventDefault();dropzoneBox.classList.remove('dragover');if(e.dataTransfer.files.length)loadDB(e.dataTransfer.files[0])});
 dropzoneBox.addEventListener('click',e=>{if(e.target!==filePickerBtn)fileInput.click()});
 
-// ─── AUTO-LOAD (local dev/staging only) ───
-// A page cannot reach into an arbitrary local path like ~/Downloads on its own;
-// this only works because reels_db.sqlite is symlinked into this page's own
-// folder, so a same-origin fetch of a relative filename picks it up like any
-// other static asset when served locally. On the deployed public site (no
-// symlink present, and GitHub Pages won't serve a local path a symlink points
-// to) this fetch 404s and the page falls back to the manual dropzone below,
-// exactly as it did before this was added.
-(async function tryAutoLoadDB(){
-  try{
-    const res=await fetch('reels_db.sqlite',{cache:'no-store'});
-    if(res.ok)await loadDB(res);
-  }catch(e){}
-})();
+// The deployed page has no bundled database. The visitor supplies one with
+// the file picker or dropzone above. Do not probe for a missing asset on load.
 
 async function loadDB(file){
   try{

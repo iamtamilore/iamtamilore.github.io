@@ -154,7 +154,7 @@ def main() -> None:
     arrow(ax, 930, y3, 930, y4 + hf)
 
     # ----------------------------------------------------------------- footer
-    ax.text(35, 40, "68 videos published across three channels, read on 24 November 2026.",
+    ax.text(35, 40, "70 videos published across three channels, read on 29 November 2026.",
             fontsize=FOOT_PT, color=MUTED, ha="left", va="center", family=MONO)
     ax.text(1501, 40, "Taiwo Alabi", fontsize=SIG_PT, color=MUTED, ha="right",
             va="center", family=MONO)

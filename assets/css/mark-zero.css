@@ -518,10 +518,7 @@ footer {
 /*,, - masthead: the portrait is a plate, not a circular hero,, - */
 
 .masthead {
- display: grid;
- grid-template-columns: 210px minmax(0, 1fr);
- gap: var(--space-8);
- align-items: start;
+ display: block;
  padding-top: var(--space-8);
 }
 

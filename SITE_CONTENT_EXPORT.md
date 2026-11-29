@@ -1,7 +1,7 @@
 # Full site content export, all live pages
 
 
-Generated on 2026-11-24 directly from the built HTML in this repo, which is the source of truth for what's actually live. This is a snapshot: regenerate it with `python3 extract_site_content.py` after any copy change.
+Generated on 2026-11-29 directly from the built HTML in this repo, which is the source of truth for what's actually live. This is a snapshot: regenerate it with `python3 extract_site_content.py` after any copy change.
 
 
 ---
@@ -24,22 +24,13 @@ Generated on 2026-11-24 directly from the built HTML in this repo, which is the 
 MSc Artificial Intelligence, NCI  ·  graduating January 2027
 
 ## I make AI output verifiable before it ships.
+Every system below names the failure it defends against before the thing it adds. That order
+        is the argument, and it is the reason this site has a log page instead of a testimonials section.
 - LINK: [View the CV](/cv/)
 - LINK: [Download the PDF](/Alabi_Taiwo_CV.pdf)
 - LINK: [Email me](mailto:newalabitaiwo625@gmail.com?subject=Graduation%20role%20enquiry)
 Open to 2027 graduate and early-career roles in Dublin and remote. One email, I reply with two times that work.
-Every system below names the failure it defends against before the thing it adds. That order
-      is the argument, and it is the reason this site has a log page instead of a testimonials section.
 Stack Python  ·  SQL  ·  FastAPI  ·  Flask  ·  Docker  ·  ffmpeg  ·  ffprobe  ·  cron  ·  Kubernetes  ·  PostgreSQL  ·  pgvector  ·  FAISS  ·  RAG  ·  LangGraph  ·  sentence-transformers  ·  scikit-learn  ·  TensorFlow/Keras  ·  LLM evaluation  ·  confidence calibration  ·  Power BI  ·  BPMN 2.0  ·  GDPR data lineage
-Browse all 37 systems Case studies See the CV Episodes Channels Workflow blueprint How I build things The raw logs
-- LINK: [Browse all 37 systems](/work/)
-- LINK: [Case studies](/case-studies/)
-- LINK: [See the CV](/cv/)
-- LINK: [Episodes](/products/)
-- LINK: [Channels](/channels/)
-- LINK: [Workflow blueprint](/products/blueprint.html)
-- LINK: [How I build things](/how/)
-- LINK: [The raw logs](/provenance/)
 
 ### The production machine
 
@@ -70,8 +61,8 @@ A gate that lives in a document is a warning, a gate that lives in the driver is
 #### One gateway and one ledger
 Every model call goes through a single gateway that applies a spend ceiling,
           caches repeated answers, routes the job to a model and a fallback, and writes
-          one record per call. 27 scheduled jobs run under one registry and write to an
-          append-only ledger, 10,378 records so far, so a job that failed is different
+          one record per call. 41 scheduled jobs run under one registry and write to an
+          append-only ledger, 13,770 records so far, so a job that failed is different
           from a job that never ran.
 - LINK: [The system records →](/work/)
 - LINK: [The raw logs →](/provenance/)
@@ -134,14 +125,15 @@ Browse all 37 systems The five case studies How the pipelines run The evidence g
 ### The thing nobody else publishes
 
 #### 80 images, four conditions, a frozen rubric
-Everyone building on image models shows you the good outputs. So I ran the opposite test.
-          Eighty garment images across four generation conditions, presented to human raters in a
-          seeded shuffle, with condition and filenames masked and the rubric frozen before anyone
-          rated anything. The rubric gates on one question first: is this image clear enough to
-          judge at all. If the answer is no, the rest is skipped rather than guessed.
-The interesting part is not the score. It is that an automatic OCR score and a human
-          judgement disagree often enough to matter, and the only way to find out which one is right
-          is to ask a person who cannot see the pipeline.
+Everyone building on image models shows you the good outputs. So I built the opposite test.
+          Eighty garment images across four generation conditions sit in a seeded shuffle, with
+          condition and filenames masked and the rubric frozen before anyone rates anything. The
+          rubric gates on one question first: is this image clear enough to judge at all. If the
+          answer is no, the rest is skipped rather than guessed. The interface and protocol are
+          published. The independent human run is still pending, so no result is claimed here.
+The point is not a score. It is to separate an automatic OCR measurement from a human
+          judgement without letting the person rating see the pipeline. That comparison remains
+          pending until the independent run is complete.
 - LINK: [The instrument →](/tools/)
 - LINK: [Every call behind it →](/provenance/)
 
@@ -156,10 +148,19 @@ Email me 60-second skim CV as PDF
 - LINK: [linkedin.com/in/tami-alabi](https://www.linkedin.com/in/tami-alabi/)
 - LINK: [github.com/iamtamilore](https://github.com/iamtamilore)
 - LINK: [+353 87 004 2838](https://wa.me/353870042838?text=Hi%20Taiwo%2C%20I%20saw%20your%20portfolio)
+- LINK: [index](/)
+- LINK: [work](/work/)
+- LINK: [cases](/case-studies/)
+- LINK: [process](/process/)
+- LINK: [gallery](/gallery/)
 - LINK: [cv](/cv/)
+- LINK: [skim](/skim/)
 - LINK: [how](/how/)
 - LINK: [logs](/provenance/)
 - LINK: [tools](/tools/)
+- LINK: [episodes](/products/)
+- LINK: [channels](/channels/)
+- LINK: [corpus](/corpus/)
 
 ---
 
@@ -171,10 +172,13 @@ Email me 60-second skim CV as PDF
 - LINK: [process](/process/)
 - LINK: [gallery](/gallery/)
 - LINK: [cv](/cv/)
-- LINK: [episodes](/products/)
+- LINK: [skim](/skim/)
 - LINK: [how](/how/)
 - LINK: [logs](/provenance/)
 - LINK: [tools](/tools/)
+- LINK: [episodes](/products/)
+- LINK: [channels](/channels/)
+- LINK: [corpus](/corpus/)
 - LINK: [Download the Agent Foundations PDF](/Alabi_Taiwo_CV.pdf)
 - LINK: [Browse all 37 systems](/work/)
 How to read this CV
@@ -224,7 +228,7 @@ response cache keyed on model, messages and parameters, a per-call
 budget guard, a daily cumulative ceiling read from the ledger, and a
 detector that quarantines a response where completion tokens equal
 reasoning tokens and content is empty.
-Result: The ledger held 53,376 calls on 24 November 2026, with token
+Result: The ledger held 77,604 calls on 29 November 2026, with token
 counts, endpoint and cost. The registry separates vendor facts, which a
 fetch overwrites, from user facts, which are hand-kept, so a scheduled
 catalogue sync cannot silently drop a routing decision.
@@ -256,7 +260,7 @@ orchestration with a verification ledger : bash, Python,
 JSONL ledger, systemd
 - LINK: [Cron
 orchestration with a verification ledger](https://iamtamilore.github.io/work/)
-Problem: 27 scheduled jobs could fail without anyone noticing. A job
+Problem: 41 scheduled jobs could fail without anyone noticing. A job
 that fires and fails and a job that never fires leave identical evidence
 in a log file.
 Action: I routed every crontab line through one runner with a job
@@ -266,8 +270,9 @@ failure modes are distinguishable. It self-heals the one repairable
 drift, and notifications fire only on a state change, because a monitor
 that repeats a known-bad state every fifteen minutes trains the reader
 to ignore it.
-Result: 27 jobs under one registry and 10,383 ledger records, with
-the exit code visible to anything watching it, 0 healthy and 1 not.
+Result: 41 jobs under one registry and 13,770 ledger records,
+measured 29 November 2026, with the exit code visible to anything
+watching it.
 Short-form
 video production pipeline : Python, ffmpeg, ffprobe, SQLite,
 YouTube Data API
@@ -282,11 +287,11 @@ crop, checking every shot need has a usable candidate and that no two
 frames share a source picture. A post-render gate runs five checks on
 the finished file, four by reading the media with ffprobe at zero model
 cost, and refuses the episode with a non-zero exit if any fails.
-Result: 68 videos public on three YouTube channels on 24 November
-2026, 12 more scheduled, every one through the same gates. The gate
-earns its place: on 22 October 2026 a GOJO episode built and looked
-finished, the selector had written verdicts for only 3 of 16 needs, and
-the builder repeated three stills across sixteen shots. Nothing in the
+Result: 70 videos public on three YouTube channels on 29 November
+2026, 5 more scheduled, every one through the same gates. The gate earns
+its place: on 22 October 2026 a GOJO episode built and looked finished,
+the selector had written verdicts for only 3 of 16 needs, and the
+builder repeated three stills across sixteen shots. Nothing in the
 pipeline noticed. A person looking at the frames did.
 Limit: The video count is not an audience measure. The gates have
 thresholds but no measured pass rate, the visual check is one model call
@@ -404,10 +409,13 @@ permit.
 - LINK: [process](/process/)
 - LINK: [gallery](/gallery/)
 - LINK: [cv](/cv/)
-- LINK: [episodes](/products/)
+- LINK: [skim](/skim/)
 - LINK: [how](/how/)
 - LINK: [logs](/provenance/)
 - LINK: [tools](/tools/)
+- LINK: [episodes](/products/)
+- LINK: [channels](/channels/)
+- LINK: [corpus](/corpus/)
 Complete engineering index
 
 ## Every system starts with the failure it defends against.
@@ -435,7 +443,7 @@ BUILD uses ffmpeg to create the final video. The fixed order is enforced by the 
 
 #### What the measurements mean
 
-##### 68 published videos, 12 more scheduled, and 140 rendered EP_*.mp4 files on disk, measured 24 November 2026
+##### 70 published videos, 5 more scheduled, and 151 rendered EP_*.mp4 files on disk, measured 29 November 2026
 What was measured: The published figure is 68 distinct public video ids read from the three channels' own Shorts listings on 24 November 2026, with 12 further episodes scheduled and not yet public. The episode folder also holds 140 finished files whose names match the EP_*.mp4 pattern, of which some are gate proxies written during quality checks rather than published episodes.
 What it supports: It directly supports that 140 rendered episode files, covering 118 distinct episodes, existed in the checked location on that date.
 What it does not prove: It does not prove that every file was watched, published, error-free, unique, or produced without any human work before the render stage.
@@ -445,7 +453,7 @@ What was measured: The pipeline holds 6 channel configurations. Four of them hav
 What it supports: It directly supports that the pipeline carries six channel configurations and that three of them are live on YouTube with published videos.
 What it does not prove: It does not prove that the three configurations which are not publishing yet are finished, scheduled or approved to launch.
 
-##### 486 commits, measured 24 November 2026
+##### 604 commits, measured 29 November 2026
 What was measured: This counted the saved changes in the pipeline repository's Git history. Git records versions of files over time, and a commit is one saved group of changes. The count was taken on 24 November 2026.
 What it supports: It directly supports that the repository history contains 486 commits at that measurement point.
 What it does not prove: It does not measure video quality, reliability, team size, or the amount of useful work in each commit.
@@ -466,7 +474,7 @@ Current status: Production. Episodes, workflow and channels are published.
 Some scheduled jobs were failing without making it clear whether they had run and failed or had never run at all. This system prevents that specific loss of evidence by recording a separate result for each expected job run.
 
 #### What the system does
-A cron job is a task that a computer starts at a planned time, and each of the 27 registered jobs first passes through a small script that gives the run a known name. An orchestrator is a program that checks whether the expected jobs are running, and a registry is a list of those expected jobs. A ledger is a record that only adds new entries, so this system writes one JSONL record, meaning one JSON object per line, for each observed job outcome. The system can repair a drifted copy of one document, sends a notification only when the overall condition changes, and returns exit code 0 when healthy or 1 when not healthy.
+A cron job is a task that a computer starts at a planned time, and each of the 41 registered jobs first passes through a small script that gives the run a known name. An orchestrator is a program that checks whether the expected jobs are running, and a registry is a list of those expected jobs. A ledger is a record that only adds new entries, so this system writes one JSONL record, meaning one JSON object per line, for each observed job outcome. The system can repair a drifted copy of one document, sends a notification only when the overall condition changes, and returns exit code 0 when healthy or 1 when not healthy.
 
 #### How it works
 First, every scheduled job is routed through the common runner script with the job name as its first argument. This gives later checks one consistent name for identifying the job.
@@ -479,17 +487,17 @@ Finally, it returns 0 for a healthy check and 1 for an unhealthy check. This let
 
 #### What the measurements mean
 
-##### 28 crontab lines, 27 registered jobs, measured 24 November 2026
+##### 53 crontab lines, 41 registered jobs, measured 29 November 2026
 What was measured: The crontab has 28 lines that are not comments or blank, and the job registry the orchestrator compares against holds 27 named jobs. Both were counted on 24 November 2026. The two numbers are not the same thing: a crontab line can run something that is not a registered job.
 What it supports: It directly supports that the machine runs 28 scheduled lines and that the orchestrator tracks 27 named jobs.
 What it does not prove: It does not prove that every registered job runs on time, that every line succeeds, or that the extra lines are intentionally outside the registry.
 
-##### 10,383 append-only ledger records, measured 24 November 2026
+##### 13,770 append-only ledger records, measured 29 November 2026
 What was measured: The ledger contains 10,349 recorded lines. Each line is an added record of an observed event or job outcome, and append-only means existing records are not replaced by newer ones. The count was taken on 24 November 2026.
 What it supports: It directly supports that 10,349 ledger records existed when counted.
 What it does not prove: It does not prove that every record corresponds to a successful run, or that a job that never fired is distinguishable without the registry.
 
-##### registry names: auto_enqueue, cron_orchestrator, ff_crosspost, hub_card_art, ingest_findings, ingest_transcripts, modelwatch, outreach_pre_send_gate, outreach_reply_check, perfume_stock, platform_truth_sync, pt_ig_queue, release_watch, supervisor, sync_kie_catalog, sync_registry, sync_zenpai_docs, sync_zenpai_repo, termsguard, verify_llm, zenpai_analytics, zenpai_attribution, zenpai_instagram, zenpai_outreach, zenpai_replenish, zenpai_trending, zenpai_upload
+##### registry names: auto_enqueue, cron_orchestrator, csep_morning_brief, csep_update, engineering_inventory_sync, ep_preview, episode_products, ff_crosspost, ff_snapshot72, hub_card_art, ig_hygiene_watchdog, income_update, ingest_findings, ingest_transcripts, ireland_jobs_scan, linkedin_365, linkedin_network, modelwatch, outreach_pre_send_gate, outreach_reply_check, perfume_stock, platform_truth_sync, pt_ig_queue, release_watch, reply_upload_bus, supervisor, sync_kie_catalog, sync_registry, sync_zenpai_docs, sync_zenpai_repo, termsguard, verify_llm, zenpai_analytics, zenpai_attribution, zenpai_instagram, zenpai_outreach, zenpai_replenish, zenpai_snapshot72, zenpai_trending, zenpai_upload, zenpai_variant_drafter
 What was measured: This lists the job names the orchestrator knows about, read from the registry file on 24 November 2026.
 What it supports: It directly supports that the registry held those 27 job names at that date.
 What it does not prove: It does not prove that each job is healthy, that each one is still needed, or that no job runs outside the registry.
@@ -558,12 +566,12 @@ Finally, the gateway stores the request outcome, token counts, cost, and endpoin
 
 #### What the measurements mean
 
-##### 53,376 logged calls, measured 24 November 2026
+##### 77,604 logged calls, measured 29 November 2026
 What was measured: The gateway ledger holds one row per model call: the model, the tokens, the endpoint and the cost. The count was taken on 24 November 2026 and it grows with every call, so the figure is a dated snapshot rather than a total.
 What it supports: It directly supports that the database contained 53,113 recorded model call events at that measurement point.
 What it does not prove: It does not prove that every call returned a useful answer, that the token counts are exact, or that the cost column matches any invoice.
 
-##### 988 media jobs and 58 uploads logged
+##### 1,103 media jobs and 58 uploads logged, measured 29 November 2026
 What was measured: The same ledger holds 988 media jobs, of which 942 succeeded and 46 failed, and 58 uploads. Each figure was counted on 24 November 2026 and grows with use, so they are a dated snapshot rather than a total.
 What it supports: The database contains those counts of media jobs and uploads.
 What it does not prove: It does not prove that the jobs or uploads completed successfully, produced acceptable media, or represent all media activity outside the system.
@@ -2041,7 +2049,13 @@ Current status: Production. Five checks refuse an episode when one check fails.
 - LINK: [process](/process/)
 - LINK: [gallery](/gallery/)
 - LINK: [cv](/cv/)
+- LINK: [skim](/skim/)
+- LINK: [how](/how/)
+- LINK: [logs](/provenance/)
+- LINK: [tools](/tools/)
 - LINK: [episodes](/products/)
+- LINK: [channels](/channels/)
+- LINK: [corpus](/corpus/)
 cases
 
 ## Case studies
@@ -2060,8 +2074,8 @@ A short video published with the wrong frame or a missing caption track cannot b
 One driver runs eight stages in a fixed order, and two gates refuse the episode when they fail. The gates sit inside the driver, so a refusal stops the build instead of producing a file.
 
 #### The evidence
-68 videos public on YouTube across the three channels that publish at volume, read from each channel's Shorts listing on 24 November 2026
-12 more scheduled, each through the same eight stages
+70 videos public on YouTube across the three channels that publish at volume, read from each channel's Shorts listing on 29 November 2026
+5 more scheduled, each through the same eight stages
 Five checks on the rendered file: audio, caption track, on-screen captions, visual, frame loop
 - LINK: [Read the case study](/p/episode-pipeline/)
 Earlier work
@@ -2134,7 +2148,13 @@ Confidence threshold of 0.55 before human escalation
 - LINK: [process](/process/)
 - LINK: [gallery](/gallery/)
 - LINK: [cv](/cv/)
+- LINK: [skim](/skim/)
+- LINK: [how](/how/)
+- LINK: [logs](/provenance/)
+- LINK: [tools](/tools/)
 - LINK: [episodes](/products/)
+- LINK: [channels](/channels/)
+- LINK: [corpus](/corpus/)
 process
 
 ## Process walkthroughs
@@ -2191,7 +2211,13 @@ Why model agreement is not the same as validity
 - LINK: [process](/process/)
 - LINK: [gallery](/gallery/)
 - LINK: [cv](/cv/)
+- LINK: [skim](/skim/)
+- LINK: [how](/how/)
+- LINK: [logs](/provenance/)
+- LINK: [tools](/tools/)
 - LINK: [episodes](/products/)
+- LINK: [channels](/channels/)
+- LINK: [corpus](/corpus/)
 gallery
 
 ## Evidence gallery
@@ -2256,6 +2282,7 @@ Shows which ticket categories the classifier confused during the held-out evalua
 - LINK: [tools](/tools/)
 - LINK: [episodes](/products/)
 - LINK: [channels](/channels/)
+- LINK: [corpus](/corpus/)
 skim  ·  60 seconds
 
 ## Five systems, what each one prevents going wrong.
@@ -2315,6 +2342,10 @@ This is not: an alternative to the homepage. The homepage is the project card gr
 ## PAGE: /jobs/
 
 - LINK: [index](/)
+- LINK: [work](/work/)
+- LINK: [cases](/case-studies/)
+- LINK: [process](/process/)
+- LINK: [gallery](/gallery/)
 - LINK: [cv](/cv/)
 - LINK: [skim](/skim/)
 - LINK: [how](/how/)
@@ -2322,6 +2353,7 @@ This is not: an alternative to the homepage. The homepage is the project card gr
 - LINK: [tools](/tools/)
 - LINK: [episodes](/products/)
 - LINK: [channels](/channels/)
+- LINK: [corpus](/corpus/)
 
 ## Applications
 Sending an application is not an outcome. Record what came back, and the rate tells you whether
@@ -3323,7 +3355,13 @@ test images.
 - LINK: [process](/process/)
 - LINK: [gallery](/gallery/)
 - LINK: [cv](/cv/)
+- LINK: [skim](/skim/)
+- LINK: [how](/how/)
+- LINK: [logs](/provenance/)
+- LINK: [tools](/tools/)
 - LINK: [episodes](/products/)
+- LINK: [channels](/channels/)
+- LINK: [corpus](/corpus/)
 404
 
 ## That page is not here.
@@ -3340,19 +3378,20 @@ Care Agent below 0.55 a human decides. 95.2% on the 40 of 42 it routed
 - LINK: [Care Agent](/p/care-agent/)
 Image QA Gate against pixel difference at F1 0.59 and kNN at 0.26. Reached 0.90
 - LINK: [Image QA Gate](/p/image-qa/)
-Video Production Pipeline on YouTube across three channels, read from each channel's Shorts listing on 24 November 2026
+Video Production Pipeline on YouTube across three channels, read from each channel's Shorts listing on 29 November 2026
 - LINK: [Video Production Pipeline](/p/episode-pipeline/)
 
 ---
 
 ## PAGE: /atoms/
 
-- LINK: [Home](/)
-- LINK: [CV](/cv/)
-- LINK: [Work](/work/)
-- LINK: [Atoms](/atoms/)
-- LINK: [OAP](/oap/)
-- LINK: [Bank](/bank/)
+- LINK: [portfolio](/)
+- LINK: [work](/work/)
+- LINK: [rater](/rater/)
+- LINK: [atoms](/atoms/)
+- LINK: [oap](/oap/)
+- LINK: [bank](/bank/)
+- LINK: [jobs](/jobs/)
 No atoms match your filters
 
 ### Atom Comparison
@@ -3376,12 +3415,13 @@ Something you liked. Save it here, sort it later.
 
 ## PAGE: /bank/
 
-- LINK: [Home](/)
-- LINK: [CV](/cv/)
-- LINK: [Work](/work/)
-- LINK: [Atoms](/atoms/)
-- LINK: [OAP](/oap/)
-- LINK: [Bank](/bank/)
+- LINK: [portfolio](/)
+- LINK: [work](/work/)
+- LINK: [rater](/rater/)
+- LINK: [atoms](/atoms/)
+- LINK: [oap](/oap/)
+- LINK: [bank](/bank/)
+- LINK: [jobs](/jobs/)
 
 ## Idea Bank
 Private. Your captures live in the iamtamilore/idea_bank GitHub
@@ -3399,6 +3439,10 @@ New captures land in inbox/ from bank-pwa . This page is
 ## PAGE: /channels/
 
 - LINK: [index](/)
+- LINK: [work](/work/)
+- LINK: [cases](/case-studies/)
+- LINK: [process](/process/)
+- LINK: [gallery](/gallery/)
 - LINK: [cv](/cv/)
 - LINK: [skim](/skim/)
 - LINK: [how](/how/)
@@ -3406,9 +3450,10 @@ New captures land in inbox/ from bank-pwa . This page is
 - LINK: [tools](/tools/)
 - LINK: [episodes](/products/)
 - LINK: [channels](/channels/)
+- LINK: [corpus](/corpus/)
 
 ## Channels
-Five channels. One pipeline. Every episode is auditable end to end, the brief, the frames, the gate, the post. Three publish at volume. Whybit is a fourth with one public short, not publishing at volume. Anime Hive is a test-bed where the format is the work.
+Five channels. One pipeline. Every episode is auditable end to end, the brief, the frames, the gate, the post. Three publish at volume. Whybit is a fourth with three public shorts, not publishing at volume. Anime Hive is a test-bed where the format is the work.
 
 ### Watch the channels
 Dark history. The events, regimes and people history skipped over.
@@ -3423,9 +3468,9 @@ Demon Slayer lore, vertical narration-driven. Hard cuts on beat boundaries, not 
 26 episodes published on YouTube , so the pipeline ships a single franchise to format and the format holds. Subject ratios measured on the reference channel's 366-video census: Tengen 3.77x, Sanemi 1.91x, Upper Moons 1.47x.
 LIVE · 26 published on YouTube · 4 scheduled on Instagram
 How the technology works. One question per short: why a model is confidently wrong, why a GPU beats a CPU, how attention cost grows with context.
-One public short, 3 views. It runs the same eight stages and the same two gates as the three volume channels. It is not publishing at volume, and the numbers are stated here rather than left out.
-FOURTH CHANNEL · 1 published on YouTube · 4 scheduled and private · 6 removed by the uploader
-- LINK: [Watch the one public short →](https://www.youtube.com/shorts/cWfzugD3mUE)
+Three public shorts. It runs the same eight stages and the same two gates as the three volume channels. It is not publishing at volume, and the numbers are stated here rather than left out.
+FOURTH CHANNEL · 3 published on YouTube · 1 scheduled · 7 other recorded ids
+- LINK: [Watch a public short →](https://www.youtube.com/shorts/cWfzugD3mUE)
 Format research. 3.00-second grid, blur-whip transitions, one red word at 140px. The opposite of Zenpai, on purpose.
 4 episode folders (Gojo, Madara, Sukuna, Ben 10), the format itself is the experiment. No subject catalogue yet ; building it is the next move.
 R&D · EP_GOJO · 48.0s · 4 experimental episodes
@@ -4666,6 +4711,10 @@ The score is a measurement of one document at one point in time, not a verdict.
 ## PAGE: /how/
 
 - LINK: [index](/)
+- LINK: [work](/work/)
+- LINK: [cases](/case-studies/)
+- LINK: [process](/process/)
+- LINK: [gallery](/gallery/)
 - LINK: [cv](/cv/)
 - LINK: [skim](/skim/)
 - LINK: [how](/how/)
@@ -4673,6 +4722,7 @@ The score is a measurement of one document at one point in time, not a verdict.
 - LINK: [tools](/tools/)
 - LINK: [episodes](/products/)
 - LINK: [channels](/channels/)
+- LINK: [corpus](/corpus/)
 
 ## I can show you every step, not just the result
 Here is one short video I made, from an empty folder to a finished file. The script, the timings,
@@ -4792,12 +4842,13 @@ This page routes to a single QR on a phone lock screen. Scannable at 60cm, in ev
 
 ## PAGE: /oap/
 
-- LINK: [Home](/)
-- LINK: [CV](/cv/)
-- LINK: [Work](/work/)
-- LINK: [Atoms](/atoms/)
-- LINK: [OAP](/oap/)
-- LINK: [Bank](/bank/)
+- LINK: [portfolio](/)
+- LINK: [work](/work/)
+- LINK: [rater](/rater/)
+- LINK: [atoms](/atoms/)
+- LINK: [oap](/oap/)
+- LINK: [bank](/bank/)
+- LINK: [jobs](/jobs/)
 
 ## O.A.P. Trainer
 Social Dynamics Lab
@@ -4925,11 +4976,11 @@ One pipeline builds every episode on three channels publishing at
 volume, and a gate refuses any episode that fails it.
 Built by Taiwo Alabi. Production system, Dublin,
 Ireland · October to November 2026
-68 videos public on YouTube across three channels on 24
-November 2026, with 12 more scheduled, every one through eight build
+70 videos public on YouTube across three channels on 29
+November 2026, with 5 more scheduled, every one through eight build
 stages and two gates that can refuse the episode. A fourth
-channel, Whybit, runs the same pipeline on YouTube only and has one
-public short.
+channel, Whybit, runs the same pipeline on YouTube only and has three
+public shorts.
 Three channels publish vertical short-form videos on a schedule, and
 every episode is assembled from source images, narration and captions by
 machine. The system exists because the work is repetitive at scale and
@@ -5127,10 +5178,10 @@ output
 Three channels publish on YouTube, and the same episodes also run on
 TikTok, Instagram and Facebook.
 Counts are distinct public video ids read from each channel's own
-Shorts listing on 24 November 2026. A further 12 episodes were scheduled
+Shorts listing on 29 November 2026. A further 5 episodes were scheduled
 and not yet public. A fourth channel, Whybit, runs the same pipeline on
-YouTube only: one public short, four scheduled and private, and six ids
-the uploader removed.
+YouTube only: three public shorts, one scheduled and seven other ids,
+and six ids the uploader removed.
 One episode is documented in full on this site as a worked example of
 the gate: Forgotten Fronts EP_MUSASHI, 40.1 seconds, 19 frames, 15
 claims verified against the source and 2 cut, shipped on 27 October
@@ -5143,7 +5194,7 @@ Publishing is scheduled work, and scheduled work fails quietly. Two
 mechanisms cover that.
 A registry and a ledger. 27 named scheduled jobs run
 under one registry, so every expected run has a known name. Each run
-writes one append-only record to a JSONL ledger, 10,378 records so far.
+writes one append-only record to a JSONL ledger, 13,770 records so far.
 A job that fired and failed therefore leaves different evidence from a
 job that never ran, which is the only way to tell those two apart after
 the fact.
@@ -5169,7 +5220,7 @@ same request has already been made, retries one known transport failure,
 quarantines a response that burned reasoning tokens and returned no
 content, and writes one record per call with the job, the model, the
 token counts and the cost where the provider returned it.
-Measured on the ledger on 24 November 2026:
+Measured on the ledger on 29 November 2026:
 That is what makes the rest of the system auditable. A stage that ran
 a model can be read back after the fact: which model, which prompt, how
 many tokens, what it cost, and whether the answer was accepted or
@@ -5245,6 +5296,187 @@ publishes, so the same work is not done twice.
 
 ---
 
+## PAGE: /products/blueprint.html
+
+- LINK: [← How I make an episode](/how/)
+- LINK: [Worked example: EP_SPEEDMASTER →](/products/ep_speedmaster/)
+
+## Workflow Blueprint
+The eight-stage build behind every episode that ships on the channels, the gates that can refuse one, and six hard-won rules, one per failure that cost real time or money, that the pipeline enforces automatically. The proof is in the gates's actual behaviour, not in this write-up.
+
+### The nine stages
+Plan and Post sit around the eight-stage build that the driver runs. Every episode that ships on the channels goes through these nine steps in this order. The order is not a preference: rotation correction after selection cannot converge, so it has to happen first. Each step has its own scripts, its own inputs and its own failure modes. The rules at the bottom are the ones that were learned by getting a step wrong, and they are enforced automatically, not by convention.
+
+### Stage 1, Plan
+
+#### Inputs
+The source article (the source of every claim), the narration audio ( voice.wav , words.json , beats.json ), and the subject pick from the channel's subject_catalog.json .
+
+#### Scripts
+gate_brief_pile.py, gate_beat_alignment.py, gate_claims.py
+
+#### What it does
+Writes brief.json : which shots must cover which beats, and the source queries each shot need will use. Three gates run before the first paid call. The brief pile gate refuses a brief that has drifted from the batch, the beat alignment gate refuses a brief whose shot needs do not match the narration, and the claims gate refuses a claim the source does not state.
+
+#### Failure mode
+Hand-writing N beats when the TTS produces N±2. The builder then rescales every shot to fit, and the pictures drift ahead of the captions until they are seconds out of place.
+
+#### Hard rule
+Narrate first, then write the brief. The brief must be written AGAINST the audio, not before it. Estimate N beats, hand-write N t values, the TTS pauses somewhere you did not predict. The builder reads the audio, not the brief. (Tengen 2: brief 19, audio 21. Tengen 3: brief 19, audio 17, both broken until brief was rewritten from the actual audio.)
+
+### Stage 2, Source
+
+#### Inputs
+brief.json , and the source queries each shot need carries.
+
+#### Script
+ask.py source
+
+#### What it does
+Fetches candidate images for each shot need, one folder per need, using that need's own queries. This is the only paid stage in the front half of the build, which is why the gates run before it and not after.
+
+#### Failure mode
+Generic queries that produce the same 50 jpgs for every need. The selector dedups globally, so needs 7 to 16 silently get nothing and the build cycles a few stills across all 16 shots.
+
+#### Hard rule
+Five queries per need, character name first, plus a per-need verb. Identical queries across needs put the same 50 jpgs in every folder. The selector dedups globally, so needs 7 to 16 silently get nothing and the build cycles a few stills across all 16 shots. (EP_GOJO rebuild, 2026-10-22, ~$1.50 wasted before this rule.)
+
+### Stage 3, Prefilter
+
+#### Inputs
+The sourced candidates.
+
+#### Script
+prefilter.py
+
+#### What it does
+A geometry gate over the candidates. Arithmetic only, no model. A candidate is rejected when no acceptable 1080x1920 frame can come out of it. It runs twice: once on the raw candidates, and again after the rotation check has corrected the shortlist.
+
+#### Failure mode
+The first rule was a height floor, which assumed every usable candidate was portrait. A landscape frame of the right character came back from a raw fetch and was rejected as too small before the selector ever saw it. The crop was never the problem: the crop already takes the largest 9:16 rectangle that fits, and a landscape image has more width to work with than a portrait one.
+
+#### Hard rule
+Pixel maths never goes to a model. The threshold on the short side is a number in the script, not a sentence in a prompt. (EP_GIYU need 6, five source rounds and about 200 candidates, one good frame lost to a height floor.)
+
+### Stage 4, Rotcheck
+
+#### Inputs
+The prefiltered candidates, then the cropped frames at the end of the build.
+
+#### Script
+rotcheck.py
+
+#### What it does
+A forced-choice rotation check. The image is rendered at 0, 90, 180 and 270 degrees into a labelled 2x2 sheet and the model picks the upright panel. It runs on the shortlist before selection, and again on the final cropped frames.
+
+#### Failure mode
+Two rotated frames shipped in a finished episode. The selector scored both as upright while describing their content correctly, and the EXIF orientation was 1 on both, so neither defence fired. Vision encoders are trained with rotation augmentation, so a rotated landscape still looks like a landscape to the embedding.
+
+#### Hard rule
+Ask which of these four is upright, never is this upright. The comparison has to look at the same content four ways, so the answer cannot come from the caption. Panel A is always the original pixels, so "A" means upright and anything else names the rotation.
+
+### Stage 5, Select
+
+#### Inputs
+brief.json and the prefiltered candidates.
+
+#### Script
+select_frames.py
+
+#### What it does
+The model reads the brief and picks one candidate per shot need. The division of labour is fixed: the model says where the meaning lives and whether the beat and the subject are right, and the code does every piece of arithmetic. Three verdicts, not two, so a good image that is wrongly shaped or partly occluded is surfaced for review instead of silently dropped.
+
+#### Failure mode
+A reject rule that says "no modern product photography" lets a modern Speedmaster through anyway because the rule was not specific enough to bite. Blanket NEVER rules applied where the forbidden thing IS the subject.
+
+#### Hard rule
+Every NEVER names its beat. Blanket "no Kanao" rejected all 12 candidates for the need whose line is "Then he met Kanao." "no romance" rejected all 12 for the need whose line is "He fell in love with her." Both blanket rules applied where the forbidden thing WAS the subject. Every NEVER names its beat. Hard character constraints stay absolute. (EP_OBANAI rebuild, 2x re-SELECT.)
+A human decision outlives the machine. A rejection made by eye is recorded in overrides.json and is read on the next run, so re-judging the batch does not quietly undo it.
+
+### Stage 6, Crop
+
+#### Inputs
+The accepted candidate per shot need, with the model's normalised safe_crop_box .
+
+#### Script
+crop_frames.py
+
+#### What it does
+Turns each accepted candidate into a 1080x1920 frame. The crop is the largest 9:16 rectangle that fits inside the source and contains the safe box, centred on the safe box and clamped to the image. Frames are deduplicated by content hash across needs, not by filename, because the same picture arrives under different names in different need folders.
+
+#### Failure mode
+A need with no usable verdict is skipped, and the build fills the gap by repeating a frame it already has. The episode still renders, so the loss is invisible unless something checks it.
+
+#### Hard rule
+A lost crop is flagged, not silent. When the safe box is wider than 9:16 the rectangle cannot contain it, so the crop keeps the safe box's centre and accepts the loss, and the frame is marked so the loss is visible rather than silent.
+
+### Stage 7, Verify
+
+#### Inputs
+The verdicts, the brief, the cropped frames and the shot list.
+
+#### Scripts
+gate_frames.py, episode_shot_gate.py, rotcheck.py
+
+#### What it does
+Three checks, and each one can stop the build. The coverage pass runs after selection and refuses an episode where a shot need has no usable candidate in its own verdicts. The provenance pass runs after cropping and refuses a frame that does not come from its need's accepted candidate, a frame that shares a source picture with another frame, or a frame count that does not cover the needs. The shot gate reads the shot list and refuses a shot longer than 3.5 seconds, exactly 3.5 passes, and explicit card shots are excluded because they are meant to sit still.
+
+#### Failure mode
+The GOJO episode built and looked finished. It was not. The selector wrote verdicts for only 3 of 16 needs, the cropper skipped every need it had no usable candidate for and carried on, and the build cycled those 3 stills across 16 shots. Frame 06 was the wrong character. Nothing in the pipeline noticed. A human looking at the frames noticed.
+
+#### Hard rule
+A gate that lives in a document is a warning. A gate that lives in the driver is a gate. These checks run inside the build, they return a failure code, and the driver stops on it. A false positive is fixed by a human decision in gate_accepted.json , a file no tool rewrites.
+
+### Stage 8, Build
+
+#### Inputs
+frames/ , shots.json , the narration ( voice.wav ), the brief.
+
+#### Scripts
+build_episode.py, align_words_to_script.py, caption_sync_gate.py
+
+#### What it does
+Cuts the episode to the narration, burns the captions in, lays the music bed, and writes the mp4. The caption alignment gate refuses a caption track that does not match the spoken words, so a silent caption change cannot ship.
+
+#### Failure mode
+The picture ran ahead of the caption. The beat file carries only the spoken span of each line, so 7.72s of pauses sat between the beats of a 40.02s narration. The shot list was built from the beats alone, spanned 32.30s, and the builder rescaled every shot by 1.2391 to fit the audio. At 25.6s the caption read "130 DECIBELS" over a hot-fire test that belongs to the next line, and the pictures were 7.7s out of place by the end.
+
+#### Hard rule
+Anchor every shot boundary to the words. A shot may get shorter only down to where the next line starts, and longer only up to where its own line ends. The opening ramp is floored at the next line for the same reason. (Measured on the Speedmaster episode, fixed in the planner and the builder, then verified on all 23 shots.)
+
+### Stage 9, Post
+
+#### Inputs
+The finished mp4, the channel copy, the thumbnail and the pinned comment.
+
+#### Script
+scripts/posting/post.py
+
+#### What it does
+Queues the video and its copy for the channel, writes the posted record, and keeps the channel's own tracking file up to date so a title cannot be posted twice. The posting layer takes a lease before it publishes, so a scheduled run and a manual run cannot both claim the same episode.
+
+#### Failure mode
+Caption claims that are unsourced. A caption that asserts "Musashi arrived late and that upset his opponent" passes review because it sounds plausible, but the source says he arrived late to unbalance his opponent's composure: different mechanism, different cause, same conclusion.
+
+#### Hard rule
+Every claim matches the source verbatim. Two claims were cut from the Musashi caption for being unsourced, and one claim was added to the Speedmaster caption because it WAS sourced (three brands officially considered: Rolex, Longines-Wittnauer and Omega). The verification record is in the channel's POSTING_VERIFICATION.md .
+
+### The gate on the finished file
+The gates above judge the project files. The last gate judges the rendered video, because a still cannot show the cut rhythm, the framing or the pacing of a shot. It makes one vision model call, and the other four checks are free.
+When the gate fails, the driver does not publish and it does not give up. It parses the failure, rejects the source frame behind that shot, re-sources it, and rebuilds, for up to five iterations, and every iteration is written to a file next to the episode.
+
+### The six hard-won rules, summarised
+
+### What this blueprint proves to a brand
+A brand evaluating this work signs off on "the video is what the brief asked for", not on the mechanism. The blueprint is the proof that the work is auditable : every claim traces to a source, every frame traces to the source image it was cropped from, every NEVER rule has a name and a beat it applies to, and every failure mode is documented with the cost it took to learn it.
+The gate on a real episode is documented with its mistakes as well as its findings. The worked example is a shipping episode with its own measured defects: a picture running 7.7 seconds ahead of its captions, an apostrophe dropped by the renderer, and four wrong-era frames caught by eye.
+- LINK: [worked example](/products/ep_speedmaster/)
+- LINK: [See the worked example](/products/ep_speedmaster/)
+- LINK: [How I make an episode](/how/)
+- LINK: [All episodes](/products/)
+
+---
+
 ## PAGE: /products/ep_speedmaster/
 
 - LINK: [← How I make an episode](/how/)
@@ -5284,6 +5516,37 @@ For brands that want to see the mechanism, to verify the work is auditable, not 
 - LINK: [All episodes](/products/)
 - LINK: [See the blueprint](/products/blueprint.html)
 - LINK: [How I make an episode](/how/)
+
+---
+
+## PAGE: /products/forgotten-fronts/ep_musashi.html
+
+- LINK: [← Forgotten Fronts channel](/products/forgotten-fronts/)
+- LINK: [Workflow →](/products/workflow/)
+
+## EP_MUSASHI, the reverse-engineered episode
+The full source of one forgotten_fronts episode: the Wikipedia article, the 19-shot contact sheet, the audio, the claims audit, the drift bug and its fix. Every artefact the channel would want to see.
+
+### The contact sheet, every shot, the line, the timestamp
+This is what the audience sees, frame by frame. 19 stills from the Wikipedia article, each captioned with the line the narrator says during that shot and the timestamp window. The same JSON the build pipeline used to generate the MP4, rendered as a single page.
+Image URLs point to the raw GitHub repo so the brand can verify each shot independently against the source.
+
+### The claims audit, what the source actually says
+Every factual claim in the episode was checked against the Wikipedia article on 2026-10-25. 33 confirmed , 16 dropped (cut before the caption was finalised, because the source did not support them).
+This is the audit gate in action: a claim only goes in if the source states it. Two drops means the caption got 2.6% more honest. The Wikipedia MCP at get_article_summary was the source pull, canonical URL + revision id, zero credits per call.
+
+### The drift bug, and its fix
+The first build ( EP_MUSASHI_pre-drift-fix.mp4 ) shipped with the same caption/picture drift bug that EP_SPEEDMASTER hit. plan_shots.py built the shot list from the spoken-span only, 5.16 seconds of pauses were missing, and the builder rescaled every shot by 1.1479 to fit. The pictures walked ahead of the captions until they were 2.7 seconds out by the end of the video.
+7 of 19 shots showed the wrong picture under the caption. Segment 2's frame showed "instead of steel? In 1612," which is two different lines than shot 2's own. The fix: plan_shots.py gives each shot the pause in front of it; the builder anchors every boundary to the words. scripts/common/repair_drift.py re-plans and rebuilds an episode. This file documents one re-plan, one re-build, and a clean gate.
+
+### The QA gate reliability, what actually happened
+One pass. Two findings. Both false positives.
+Same pattern as Speedmaster: the gate misreads period artwork as modern, and treats woodblock prints as "infographics." No real defects were found in the rebuilt MP4. Open the frame before acting on any "modern" finding.
+
+### The closing promise, the next episode on the channel
+The closing caption of this episode points at the next subject: The Book of Five Rings (EP_BOOK_OF_FIVE_RINGS.mp4, built, ready to ship, 2.4 MB). The next-subject signal lives in EP_MUSASHI/closing_next in the brief JSON.
+- LINK: [Back to channel](/products/forgotten-fronts/)
+- LINK: [Workflow blueprint](/products/workflow/)
 
 ---
 
@@ -5330,6 +5593,10 @@ EP_MUSASHI took 40.1 seconds to ship a real fact-checked history episode with 65
 ## PAGE: /products/
 
 - LINK: [index](/)
+- LINK: [work](/work/)
+- LINK: [cases](/case-studies/)
+- LINK: [process](/process/)
+- LINK: [gallery](/gallery/)
 - LINK: [cv](/cv/)
 - LINK: [skim](/skim/)
 - LINK: [how](/how/)
@@ -5337,6 +5604,7 @@ EP_MUSASHI took 40.1 seconds to ship a real fact-checked history episode with 65
 - LINK: [tools](/tools/)
 - LINK: [episodes](/products/)
 - LINK: [channels](/channels/)
+- LINK: [corpus](/corpus/)
 
 ## Episodes
 The workflow blueprint and the three channels behind it. Every episode on the channels runs through the same eight stages and the same six hard-won rules.
@@ -5374,6 +5642,50 @@ Status: TEST-BED. anime_hive is the format R&D playground (4 experimental episod
 ### What the brand sees
 The brand signs off on "the character looks like the character", not on the mechanism. The blueprint is the proof that the work is auditable : every claim traces to a Wikipedia source, every frame is gated against a reference, every NEVER rule has a name and a beat it applies to, and every failure mode is documented with the cost it took to learn it.
 The pipeline is a private repository. The 6 hard-won rules in its operating manual are the record. The worked example here (EP_SPEEDMASTER) is one of 18 shipped Proof Tested episodes, but it's the one that shows the QA gate's actual measurements end-to-end so a brand can verify the work without taking anyone's word for it.
+
+---
+
+## PAGE: /products/workflow/contact-sheets.html
+
+- LINK: [← Workflow](/products/workflow/)
+- LINK: [All products](/products/)
+
+## Contact Sheets - how a beat becomes a still
+Stage 5 of the eight-stage build. The selector takes a shot need, writes five queries, fetches candidate stills from the source, and picks one per need within the reject rules. Every step has a measured cost and a rule that closes one class of failures.
+
+### Stage 5: Select - from shot need to chosen still
+For each shot need in the brief, the selector pulls candidate stills from the source and judges them against the brief itself: is this the right subject, does it carry this beat, does it break a reject rule. The model reads, the code counts. Three verdicts, not two, so a good image that is wrongly shaped or partly occluded is put up for review instead of being dropped quietly.
+
+#### The five-query rule
+Identical queries across needs put the same 50 jpgs in every folder. The selector dedups globally, so half the needs see nothing. Five queries per need, character name first, plus a per-need verb:
+
+#### What the model decides and what the code decides
+The model says where the meaning lives and whether the beat and the subject are right. Every piece of arithmetic stays in code: aspect ratio, the largest 9:16 rectangle that fits inside the model's safe box, pixel conversion. Models are unreliable at pixel maths and reliable at semantics, so the split is not a preference.
+
+#### The reject rules - never generic, always named to the beat
+A blanket rule like "no Kanao" or "no romance" rejected the wrong needs - the very need where the forbidden character IS the subject, or where romance IS the subject. Every NEVER names its beat. Hard character constraints stay absolute but the constraint is per-beat, not global:
+Pixel review must be at full 1080×1920. Two rejects of 23 shots were false positives at 640px thumbnail - at full resolution they passed cleanly. Confirm any "wrong character" call by opening the source PNG.
+
+### What a contact sheet actually looks like
+The EP_MUSASHI contact sheet shows 19 frames, each captioned with the line the narrator says during that shot and the timestamp window. Same data the build pipeline used to generate the MP4, rendered as a single page so a brand can verify each shot independently against the source.
+- LINK: [EP_MUSASHI contact sheet](/products/forgotten-fronts/ep_musashi.html#contact-sheet)
+
+### The drift bug - and its fix
+The first build of the Musashi episode had the right 19 frames for the right 19 lines, but the stills were 5.16 seconds shorter than the audio. The builder rescaled every shot to fit, and the pictures walked ahead of the captions until they were 2.7 seconds out by the end of the video. 7 of 19 shots showed the wrong picture under the caption.
+The fix: each shot is given the pause in front of it, so the builder anchors every boundary to the words rather than to the spoken-span-only. After the fix, the same 19 frames against the same audio produced a clean gate with zero defects.
+The contact-sheet rules on this page are what prevent the drift from happening in the first place. The drift fix is the recovery path when it does.
+
+### The strongest title pattern
+Subject carries the claim, not the title pattern. Across 1,297 videos measured against the channel median, the patterns that lift on every channel are:
+These are per-channel medians against the channel median. The pooled-median math that suggested "STRONGEST = 1.65x" hides the truth: STRONGEST is the only pattern that lifts on every channel measured. Pick on the ratio, not on intuition.
+
+### The three rules this stage enforces
+These are the rules that belong specifically to the select stage. The other three live on the main workflow page.
+Identical queries put the same 50 jpgs in every folder; the selector dedups globally, so half the needs see nothing.
+"No Kanao" rejected the very need whose line is "Then he met Kanao." Constraints are per-beat, not global.
+Six frames passed at 640px and failed at full resolution. Confirm any "wrong character" call by opening the source PNG.
+- LINK: [See EP_MUSASHI breakdown](/products/forgotten-fronts/ep_musashi.html)
+- LINK: [Master workflow](/products/workflow/)
 
 ---
 
@@ -5423,6 +5735,10 @@ A brand evaluating this work signs off on "the video is what the brief asked for
 ## PAGE: /provenance/
 
 - LINK: [index](/)
+- LINK: [work](/work/)
+- LINK: [cases](/case-studies/)
+- LINK: [process](/process/)
+- LINK: [gallery](/gallery/)
 - LINK: [cv](/cv/)
 - LINK: [skim](/skim/)
 - LINK: [how](/how/)
@@ -5430,6 +5746,7 @@ A brand evaluating this work signs off on "the video is what the brief asked for
 - LINK: [tools](/tools/)
 - LINK: [episodes](/products/)
 - LINK: [channels](/channels/)
+- LINK: [corpus](/corpus/)
 
 ## Every image shows its own receipt
 This is the raw record behind every published short on the channels: each generation call, the model
@@ -5466,9 +5783,12 @@ Sourced from the study's own append-only run log. Nothing here was summarised by
 ## PAGE: /rater/
 
 - LINK: [portfolio](/)
-- LINK: [tools](/tools/)
-- LINK: [corpus](/corpus/)
-- LINK: [home](/)
+- LINK: [work](/work/)
+- LINK: [rater](/rater/)
+- LINK: [atoms](/atoms/)
+- LINK: [oap](/oap/)
+- LINK: [bank](/bank/)
+- LINK: [jobs](/jobs/)
 You are judging what a generated garment image actually shows, not whether it
       looks good. 85 images, one at a time. Nobody will see your answers and nobody will
       grade you.
@@ -5518,6 +5838,10 @@ Garment construction detail study. Conditions, item order and filenames are mask
 ## PAGE: /tools/
 
 - LINK: [index](/)
+- LINK: [work](/work/)
+- LINK: [cases](/case-studies/)
+- LINK: [process](/process/)
+- LINK: [gallery](/gallery/)
 - LINK: [cv](/cv/)
 - LINK: [skim](/skim/)
 - LINK: [how](/how/)
@@ -5525,6 +5849,7 @@ Garment construction detail study. Conditions, item order and filenames are mask
 - LINK: [tools](/tools/)
 - LINK: [episodes](/products/)
 - LINK: [channels](/channels/)
+- LINK: [corpus](/corpus/)
 
 ## Tools
 The tools behind the work. Each one is something you can click right now to see the engineering, not read about it.
@@ -5555,10 +5880,15 @@ The main personal site. Project write-ups, the five case studies, the channel wo
 - LINK: [Every call log](/provenance/)
 
 ### OCR Rater UI Static · github.io
-Rater UI for the image-generation study. Eighty garments, four conditions, human-rated, blind.
-Per-rater URLs carry a token so each rater's progress lives in their browser. Export is a single JSON file the rater emails back. No backend, no account, no tracking.
+The human-rating instrument for the image-generation study. Eighty garments, four conditions, a frozen rubric and masked conditions.
+The interface and study protocol are published. The independent human evaluation is still pending, so no completion score or evaluation result is claimed here. Per-rater URLs carry a token so each rater's progress lives in their browser. Export is a single JSON file the rater emails back. No backend, no account, no tracking.
 - LINK: [Open rater UI](/rater/)
 - LINK: [mint.py (CLI)](/rater/mint.py)
+- LINK: [Rater](/rater/)
+- LINK: [Atoms](/atoms/)
+- LINK: [OAP](/oap/)
+- LINK: [Bank](/bank/)
+- LINK: [Jobs](/jobs/)
 
 ### Image Generator Live · Tailscale funnel
 Flask app for the image-generation study. Four conditions, gallery of generated images, OCR accuracy feed.

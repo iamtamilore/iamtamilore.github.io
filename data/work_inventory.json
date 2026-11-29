@@ -18,7 +18,7 @@
       ],
       "metrics": [
         {
-          "value": "68 published videos, 12 more scheduled, and 140 rendered EP_*.mp4 files on disk, measured 24 November 2026",
+          "value": "70 published videos, 5 more scheduled, and 151 rendered EP_*.mp4 files on disk, measured 29 November 2026",
           "explanation": "The published figure is 68 distinct public video ids read from the three channels' own Shorts listings on 24 November 2026, with 12 further episodes scheduled and not yet public. The episode folder also holds 140 finished files whose names match the EP_*.mp4 pattern, of which some are gate proxies written during quality checks rather than published episodes.",
           "proves": "It directly supports that 140 rendered episode files, covering 118 distinct episodes, existed in the checked location on that date.",
           "does_not_prove": "It does not prove that every file was watched, published, error-free, unique, or produced without any human work before the render stage."
@@ -30,7 +30,7 @@
           "does_not_prove": "It does not prove that the three configurations which are not publishing yet are finished, scheduled or approved to launch."
         },
         {
-          "value": "486 commits, measured 24 November 2026",
+          "value": "604 commits, measured 29 November 2026",
           "explanation": "This counted the saved changes in the pipeline repository's Git history. Git records versions of files over time, and a commit is one saved group of changes. The count was taken on 24 November 2026.",
           "proves": "It directly supports that the repository history contains 486 commits at that measurement point.",
           "does_not_prove": "It does not measure video quality, reliability, team size, or the amount of useful work in each commit."
@@ -54,7 +54,7 @@
       "category": "orchestration",
       "category_label": "Orchestration",
       "decision": "Some scheduled jobs were failing without making it clear whether they had run and failed or had never run at all. This system prevents that specific loss of evidence by recording a separate result for each expected job run.",
-      "what_it_does": "A cron job is a task that a computer starts at a planned time, and each of the 27 registered jobs first passes through a small script that gives the run a known name. An orchestrator is a program that checks whether the expected jobs are running, and a registry is a list of those expected jobs. A ledger is a record that only adds new entries, so this system writes one JSONL record, meaning one JSON object per line, for each observed job outcome. The system can repair a drifted copy of one document, sends a notification only when the overall condition changes, and returns exit code 0 when healthy or 1 when not healthy.",
+      "what_it_does": "A cron job is a task that a computer starts at a planned time, and each of the 41 registered jobs first passes through a small script that gives the run a known name. An orchestrator is a program that checks whether the expected jobs are running, and a registry is a list of those expected jobs. A ledger is a record that only adds new entries, so this system writes one JSONL record, meaning one JSON object per line, for each observed job outcome. The system can repair a drifted copy of one document, sends a notification only when the overall condition changes, and returns exit code 0 when healthy or 1 when not healthy.",
       "mechanism": [
         "First, every scheduled job is routed through the common runner script with the job name as its first argument. This gives later checks one consistent name for identifying the job.",
         "Next, the runner records whether that named job actually started and what happened during the run. This matters because a failed run must leave different evidence from a run that never started.",
@@ -66,19 +66,19 @@
       ],
       "metrics": [
         {
-          "value": "28 crontab lines, 27 registered jobs, measured 24 November 2026",
+          "value": "53 crontab lines, 41 registered jobs, measured 29 November 2026",
           "explanation": "The crontab has 28 lines that are not comments or blank, and the job registry the orchestrator compares against holds 27 named jobs. Both were counted on 24 November 2026. The two numbers are not the same thing: a crontab line can run something that is not a registered job.",
           "proves": "It directly supports that the machine runs 28 scheduled lines and that the orchestrator tracks 27 named jobs.",
           "does_not_prove": "It does not prove that every registered job runs on time, that every line succeeds, or that the extra lines are intentionally outside the registry."
         },
         {
-          "value": "10,383 append-only ledger records, measured 24 November 2026",
+          "value": "13,770 append-only ledger records, measured 29 November 2026",
           "explanation": "The ledger contains 10,349 recorded lines. Each line is an added record of an observed event or job outcome, and append-only means existing records are not replaced by newer ones. The count was taken on 24 November 2026.",
           "proves": "It directly supports that 10,349 ledger records existed when counted.",
           "does_not_prove": "It does not prove that every record corresponds to a successful run, or that a job that never fired is distinguishable without the registry."
         },
         {
-          "value": "registry names: auto_enqueue, cron_orchestrator, ff_crosspost, hub_card_art, ingest_findings, ingest_transcripts, modelwatch, outreach_pre_send_gate, outreach_reply_check, perfume_stock, platform_truth_sync, pt_ig_queue, release_watch, supervisor, sync_kie_catalog, sync_registry, sync_zenpai_docs, sync_zenpai_repo, termsguard, verify_llm, zenpai_analytics, zenpai_attribution, zenpai_instagram, zenpai_outreach, zenpai_replenish, zenpai_trending, zenpai_upload",
+          "value": "registry names: auto_enqueue, cron_orchestrator, csep_morning_brief, csep_update, engineering_inventory_sync, ep_preview, episode_products, ff_crosspost, ff_snapshot72, hub_card_art, ig_hygiene_watchdog, income_update, ingest_findings, ingest_transcripts, ireland_jobs_scan, linkedin_365, linkedin_network, modelwatch, outreach_pre_send_gate, outreach_reply_check, perfume_stock, platform_truth_sync, pt_ig_queue, release_watch, reply_upload_bus, supervisor, sync_kie_catalog, sync_registry, sync_zenpai_docs, sync_zenpai_repo, termsguard, verify_llm, zenpai_analytics, zenpai_attribution, zenpai_instagram, zenpai_outreach, zenpai_replenish, zenpai_snapshot72, zenpai_trending, zenpai_upload, zenpai_variant_drafter",
           "explanation": "This lists the job names the orchestrator knows about, read from the registry file on 24 November 2026.",
           "proves": "It directly supports that the registry held those 27 job names at that date.",
           "does_not_prove": "It does not prove that each job is healthy, that each one is still needed, or that no job runs outside the registry."
@@ -151,13 +151,13 @@
       ],
       "metrics": [
         {
-          "value": "53,376 logged calls, measured 24 November 2026",
+          "value": "77,604 logged calls, measured 29 November 2026",
           "explanation": "The gateway ledger holds one row per model call: the model, the tokens, the endpoint and the cost. The count was taken on 24 November 2026 and it grows with every call, so the figure is a dated snapshot rather than a total.",
           "proves": "It directly supports that the database contained 53,113 recorded model call events at that measurement point.",
           "does_not_prove": "It does not prove that every call returned a useful answer, that the token counts are exact, or that the cost column matches any invoice."
         },
         {
-          "value": "988 media jobs and 58 uploads logged",
+          "value": "1,103 media jobs and 58 uploads logged, measured 29 November 2026",
           "explanation": "The same ledger holds 988 media jobs, of which 942 succeeded and 46 failed, and 58 uploads. Each figure was counted on 24 November 2026 and grows with use, so they are a dated snapshot rather than a total.",
           "proves": "The database contains those counts of media jobs and uploads.",
           "does_not_prove": "It does not prove that the jobs or uploads completed successfully, produced acceptable media, or represent all media activity outside the system."
