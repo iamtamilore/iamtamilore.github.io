@@ -238,7 +238,7 @@ right, `--text-sm`. `.topbar`.
 All in `assets/css/design-system.css`.
 
 `.cta` primary action, `.cta-ghost` secondary, `.cta-cv-bridge` the
-blue bridge to the CV page, `.callcta` the booking ask under the hero
+accent bridge to the CV page, `.callcta` the booking ask under the hero
 headline, `.callcta-note` its mono note, `.card`, `.cardlinks`, `.metric`,
 `.metric-label`, `.eyebrow`, `.claim-display`, `.identity`,
 `.proof`, `.anchor`, `.anchor-num`, `.anchor-label`, `.exp`, `.when`,
@@ -272,6 +272,12 @@ horizontal overflow. That rule makes three things load bearing.
   either, so `h1` to `h4` break inside a long token.
 - **Tap targets are 44px.** Under 768px the CTA classes get
   `min-height: 44px`. A recruiter on a phone should not have to aim.
+- **The theme toggle is docked in the utility bar.** Under 768px the
+  44x44 `tw-theme` control sits in the fixed top `.util` bar's right
+  slot instead of floating over the document. It must never cover a
+  paragraph or a footer link. The scrollable nav keeps clear space
+  after its last link and fades at the right edge with a
+  `var(--space-5)` mask so text is not sliced mid-letter.
 
 ## Image generation
 

@@ -248,6 +248,23 @@ a:hover {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    padding-right: var(--space-5);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--space-5)), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--space-5)), transparent);
+  }
+
+  /* Keep the last nav link clear of the docked theme control. */
+  .util::after {
+    content: "";
+    flex: 0 0 52px;
+  }
+
+  /* On a phone the toggle lives in the fixed utility bar, not over the
+     document. It can no longer cover a paragraph or a footer link. */
+  .theme-toggle {
+    top: 6px;
+    right: var(--edge);
+    bottom: auto;
   }
 
   .util::-webkit-scrollbar {
@@ -353,16 +370,19 @@ pre code {
 
 /* Buttons */
 .cta {
-  display: inline-flex;
+  display: inline-flex !important;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-2) var(--space-4) !important;
+  min-height: 44px !important;
   background: var(--accent);
   color: var(--bg) !important;
   font-weight: 500;
   font-size: var(--text-sm);
-  border: 1px solid var(--accent);
-  border-bottom: none !important;
+  text-align: center;
+  border: 1px solid var(--accent) !important;
+  border-radius: 0 !important;
   cursor: pointer;
   transition: background var(--motion-duration) var(--motion-ease), transform var(--motion-duration) var(--motion-ease);
 }
@@ -375,7 +395,8 @@ pre code {
 .cta-ghost {
   background: transparent;
   color: var(--accent) !important;
-  border: 1px solid var(--border-2);
+  border: 1px solid var(--border-2) !important;
+  border-radius: 0 !important;
 }
 
 .cta-ghost:hover {
