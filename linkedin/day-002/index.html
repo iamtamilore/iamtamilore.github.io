@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 002: a missing image must stop the build | Taiwo Alabi</title>
+<meta name="description" content="A documented build failure and the rule that now refuses to render incomplete episodes.">
+<script>document.documentElement.setAttribute("data-theme",localStorage.getItem("tw-theme")||"g5")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/assets/css/design-system.css">
+<link rel="canonical" href="https://iamtamilore.github.io/linkedin/day-002/">
+</head>
+<body>
+<div class="topbar"><a href="/linkedin/">LinkedIn 365</a></div>
+<main class="wrap">
+  <hr class="rule">
+  <p class="eyebrow">LINKEDIN 365 / DAY 002 / 365</p>
+  <h1>Day 002: a missing image must stop the build</h1>
+  <p class="lede">The episode looked finished, but most planned moments had no approved image. The build continued anyway.</p>
+
+<figure>
+  <video controls poster="/products/channels/posters/ep_obanai.jpg" preload="metadata">
+    <source src="/products/channels/zenpai/ep_obanai.mp4" type="video/mp4">
+    Your browser cannot play the published episode. Watch it on YouTube: https://www.youtube.com/shorts/WrPIViUJGeo
+  </video>
+  <figcaption>OBANAI, a different episode built by the same production system.</figcaption>
+</figure>
+<section>
+  <h2>The failure</h2>
+  <p>Only 3 of 16 planned moments had an approved image. The build still reached render. A later content-hash inspection found 16 distinct source images, and one frame showed the wrong character.</p>
+</section>
+<section>
+  <h2>The rule now</h2>
+  <p>Missing image -> BUILD REFUSED. The build stops before rendering when any planned moment lacks an approved image.</p>
+</section>
+<section>
+  <h2>Published proof</h2>
+  <p>The Obanai episode was built by the same production system. Watch the episode and follow the build guide.</p>
+  <p><a class="cta" href="/products/channels/zenpai/ep_obanai.mp4">Play the episode</a></p>
+</section>
+
+  <div class="endnav">
+    <a class="cta cta-ghost" href="/linkedin/">All LinkedIn 365 guides</a>
+    <a class="cta cta-ghost" href="/">Portfolio</a>
+  </div>
+  <footer><div>Taiwo Alabi &middot; <a href="mailto:newalabitaiwo625@gmail.com">newalabitaiwo625@gmail.com</a></div></footer>
+</main>
+</body>
+</html>

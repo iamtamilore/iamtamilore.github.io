@@ -8,6 +8,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import linkedin_guides
+
 ROOT = Path(__file__).resolve().parent
 # where the project READMEs live locally; override with SYMPLICITY_SRC if needed
 SRC = Path(os.environ.get("SYMPLICITY_SRC", Path.home() / "Desktop/NCI/CV VARIANTS/symplicity"))
@@ -468,7 +470,9 @@ def main():
         print(f"  built /p/{p['slug']}/")
 
     update_index_cards()
+    linkedin_guides.build()
     write_404()
+    print("  built /linkedin/day-002/ and /linkedin/")
     print(f"published: {len(published())}  |  hidden: {', '.join(hidden) or 'none'}")
 
 
