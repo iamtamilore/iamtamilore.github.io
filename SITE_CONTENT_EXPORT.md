@@ -1,7 +1,7 @@
 # Full site content export, all live pages
 
 
-Generated on 2026-11-29 directly from the built HTML in this repo, which is the source of truth for what's actually live. This is a snapshot: regenerate it with `python3 extract_site_content.py` after any copy change.
+Generated on 2026-11-30 directly from the built HTML in this repo, which is the source of truth for what's actually live. This is a snapshot: regenerate it with `python3 extract_site_content.py` after any copy change.
 
 
 ---
@@ -3413,16 +3413,18 @@ The score is the mean cosine confidence of the flagged clauses, range 0 to 1.
 Flagged = matches the unfair reference set Cleared = matches the fair reference set Uncertain = no confident match
 
 ### Latest scores
-All 20 companies with a successful fetch. Score is the mean cosine
+All 22 companies with a successful fetch. Score is the mean cosine
       confidence of the policy's flagged (non-ethical) clauses, range
-      0-1. Higher means more concerning clauses with higher model
-      confidence. Last fetched 2026-10-29.
+      0-1. Higher means more concerning clauses with higher cosine
+      confidence. Free NVIDIA NIM checks the confident candidates in both
+      directions. Last fetched 2026-11-29.
 - LINK: [Google](https://policies.google.com/privacy)
 - LINK: [Apple](https://www.apple.com/legal/privacy/)
 - LINK: [Microsoft](https://privacy.microsoft.com/privacystatement)
 - LINK: [Amazon](https://www.amazon.com/gp/help/customer/display.html?nodeId=201909010)
 - LINK: [TikTok](https://www.tiktok.com/legal/privacy-policy?lang=en)
 - LINK: [Deutsche Bank](https://www.db.com/legal-resources/privacy-notice?language_id=1)
+- LINK: [ING](https://www.ing.com/Privacy-Statement.htm)
 - LINK: [UniCredit](https://www.unicredit.eu/privacy)
 - LINK: [Rabobank](https://www.rabobank.com/privacy)
 - LINK: [Allianz](https://www.allianz.com/en/privacy-statement.html)
@@ -3436,6 +3438,7 @@ All 20 companies with a successful fetch. Score is the mean cosine
 - LINK: [Vodafone](https://www.vodafone.com/site-services/privacy-and-cookies)
 - LINK: [Booking.com](https://www.booking.com/content/privacy.html)
 - LINK: [Telefónica](https://www.telefonica.com/en/privacy-policy)
+- LINK: [Orange](https://www.orange.com/en/privacy-policy)
 - LINK: [Adyen](https://www.adyen.com/privacy-policy)
 
 ### Per-company detail
@@ -3443,10 +3446,10 @@ All 20 companies with a successful fetch. Score is the mean cosine
 #### Google Big Tech
 policy source
 - LINK: [policy source](https://policies.google.com/privacy)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score -0.003 · flagged -3 · cleared -3 · 0 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This is a medium risk policy with purpose limitation concerns, cookie and consent issues, and disputed claims about international transfers and territorial scope. The dominant matches are Article 5(1)(b) Purpose Limitation, with 53 flagged clauses, followed by no basis match in 43 clauses and ePrivacy Directive combinations with Article 5(1)(b) or Article 7 Conditions for Consent. The engine also flags Article 44 International Transfers and Article 3 Territorial Scope.
+TermsGuard's reading: TermsGuard reads a policy with medium risk driven by lawful basis and storage behaviour. TermsGuard reads 481 clauses and flags 170, with Article 5(1)(b) Purpose Limitation as the dominant flagged basis. Article 6 Lawfulness of processing also appears in the flagged set alongside Article 5(1)(e) Storage Limitation.
 
 ##### How this was scored
 How this was scored: 481 clauses were extracted from the
@@ -3454,45 +3457,52 @@ How this was scored: 481 clauses were extracted from the
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 173 flagged clauses
+      article was attached to the flag. The score is the mean confidence of the 170 flagged clauses
       , most of them under Art.5(1)(b) Purpose Limitation violation .
-      No model verification on this run; cosine + GDPR retrieval only.
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 4 of 173 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
-We don’t share information that personally identifies you with advertisers, such as your name or email, unless you ask us to.
-Art.5(1)(b) Purpose Limitation confidence 0.72
-Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
-Data protection laws vary among countries, with some providing more protection than others.
-Art.44 International Transfers confidence 0.72
-Retrieved context: [GDPR Art. 44] General principle for transfers 1. Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if, subject to the other provisions of this Regulation, the condi...
-This Privacy Policy doesn’t apply to services that have separate privacy policies that do not incorporate this Privacy Policy.
-Art.3 Territorial Scope unlawful claim confidence 0.72
-Retrieved context: [GDPR Art. 3] Territorial scope 1. This Regulation applies to the processing of personal data in the context of the activities of an establishment of a controller or a processor in the Union, regardless of whether the processing takes place in the Union or not. 2. This Regulation applies to the proc...
-For example, we use cookies to analyze how people interact with our services.
-ePrivacy Directive violation + Art.7 Consent confidence 0.72
-Retrieved context: [GDPR Recital 58] The Principle of Transparency 1. The principle of transparency requires that any information addressed to the public or to the data subject be concise, easily accessible and easy to understand, and that clear and plain language and, additionally, where appropriate, visualisation be...
-
-##### Cleared clauses · what TermsGuard reads as protective
-Top 4 of 84 by confidence. These are the clauses the engine read as GDPR-compliant.
-To delete your information, you can:
-Art.17 Right to Erasure confidence 0.77
-Retrieved context: [GDPR Art. 17] Right to erasure (‘right to be forgotten’) (4) the personal data have been unlawfully processed; (5) the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject; (6) the personal data have been collected in...
+Top 4 of 170 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
 And some data we retain for longer periods of time when necessary for legitimate business or legal purposes, such as security, fraud and abuse prevention, or financial record-keeping.
 Art.5(1)(e) Storage Limitation confidence 0.76
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
+We change this Privacy Policy from time to time.
+Art.13/14 Right to be Informed confidence 0.74
+Retrieved context: [GDPR Art. 7] Conditions for consent 1. Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data. 1. If the data subject’s consent is given in the context of a written declaration which also concer...
+For example, we use cookies to analyze how people interact with our services.
+Art.7 Consent confidence 0.72
+Retrieved context: [GDPR Recital 58] The Principle of Transparency 1. The principle of transparency requires that any information addressed to the public or to the data subject be concise, easily accessible and easy to understand, and that clear and plain language and, additionally, where appropriate, visualisation be...
+We also collect information about the interaction of your apps, browsers, and devices with our services, including IP address, crash reports, system activity, and the date, time, and referrer URL of your request.
+Art.6 Lawful Basis confidence 0.70
+Retrieved context: [GDPR Recital 61] Time of Information Where the origin of the personal data cannot be provided to the data subject because various sources have been used, general information should be provided. * This title is an unofficial description....
+
+##### Cleared clauses · what TermsGuard reads as protective
+Top 4 of 81 by confidence. These are the clauses the engine read as GDPR-compliant.
+To delete your information, you can:
+Art.17 Right to Erasure confidence 0.77
+Retrieved context: [GDPR Art. 17] Right to erasure (‘right to be forgotten’) (4) the personal data have been unlawfully processed; (5) the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject; (6) the personal data have been collected in...
 However, some website features or services may not function properly without cookies.
 ePrivacy Directive + Art.5(1)(b) confidence 0.76
 Retrieved context: [GDPR Recital 64] Identity Verification 1. The controller should use all reasonable measures to verify the identity of a data subject who requests access, in particular in the context of online services and online identifiers. 2. A controller should not retain personal data for the sole purpose of b...
-We change this Privacy Policy from time to time.
-Art.7 Conditions for Consent + Art.13 confidence 0.74
-Retrieved context: [GDPR Art. 7] Conditions for consent 1. Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data. 1. If the data subject’s consent is given in the context of a written declaration which also concer...
+We will not reduce your rights under this Privacy Policy without your explicit consent.
+Art.7 Conditions for Consent + Art.13 confidence 0.73
+Retrieved context: [GDPR Art. 7] Conditions for consent It shall be as easy to withdraw as to give consent. 8. When assessing whether consent is freely given, utmost account shall be taken of whether, inter alia, the performance of a contract, including the provision of a service, is conditional on consent to the proc...
+Some data you can delete whenever you like, such as your personal info or the content you create or upload, like photos and documents.
+Art.17 Right to Erasure confidence 0.72
+Retrieved context: [GDPR Art. 17] Right to erasure (‘right to be forgotten’) (4) the personal data have been unlawfully processed; (5) the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject; (6) the personal data have been collected in...
 
 ##### Overall analysis
-Of 481 clauses analysed, 173 were flagged and 84 were cleared, so the policy contains valid privacy controls alongside a larger set of detected concerns. The flagged examples cover advertiser sharing, cookie analytics, a statement that data protection varies between countries, and exclusion of services with separate privacy policies. The cleared examples cover deletion requests, longer retention for stated business or legal purposes, cookie-related service limits
+The flagged list includes retention for legitimate business or legal purposes, cookie analysis, and collection of IP addresses, crash reports, system activity, and referrer URLs. The cleared list includes deletion instructions, cookie dependency notices, a clause requiring explicit consent to reduce rights, and user-initiated deletion of personal info and content. TermsGuard reads flagged clauses where retention or processing lacks a stated basis, while cleared clauses include erasure mechanics and consent protections. The totals show 170 flagged clauses, 81 cleared clauses, and 230 clauses with no disposition listed.
+
+##### What changed since last run
+Score is unchanged at 0.52 . The flagged-clause count moved by -3, the cleared-clause count by -3; the two changes cancelled in the score mean.
+GDPR articles newly appearing in the flagged set: Art.13/14, Art.6 GDPR articles no longer in the flagged set: Art.3
+The cleared-clause article set is unchanged.
+Verdict: the score did not move, but the flagged set grew. The engine is reading more clauses as concerning than before, just with similar confidence.
 
 ##### Notes and caveats
-224 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+230 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
@@ -3506,10 +3516,10 @@ No snapshot yet.
 #### Apple Big Tech
 policy source
 - LINK: [policy source](https://www.apple.com/legal/privacy/)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score -0.585 · flagged -2 · cleared +0 · 0 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This policy presents a medium risk of consent and access compliance problems. The engine flagged a general privacy commitment under Article 7 Conditions for Consent and an instruction to visit Manage your Apple account under Article 15 Right of Access. The flagged clauses have a mean confidence of 0.58.
+TermsGuard's reading: TermsGuard read seven clauses from this policy. No clauses were flagged and one clause was cleared. The cleared clause relates to Article 15 Right of Access.
 
 ##### How this was scored
 How this was scored: 7 clauses were extracted from the
@@ -3517,18 +3527,14 @@ How this was scored: 7 clauses were extracted from the
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 2 flagged clauses
-      , most of them under Art.7 Conditions for Consent violation .
-      No model verification on this run; cosine + GDPR retrieval only.
+      article was attached to the flag. The score is the mean confidence of the 0 flagged clauses
+      .
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 2 of 2 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
-Apple is committed to your privacy.
-Art.7 Conditions for Consent confidence 0.59
-Retrieved context: [GDPR Art. 7] Conditions for consent It shall be as easy to withdraw as to give consent. 8. When assessing whether consent is freely given, utmost account shall be taken of whether, inter alia, the performance of a contract, including the provision of a service, is conditional on consent to the proc...
-To access and manage your Apple data please visit Manage your Apple account.
-Art.15 Right of Access confidence 0.58
-Retrieved context: [GDPR Art. 15] Right of access by the data subject 1. The data subject shall have the right to obtain from the controller confirmation as to whether or not personal data concerning him or her are being processed, and, where that is the case, access to the personal data and the following information:...
+Top 0 of 0 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+No clauses were flagged.
 
 ##### Cleared clauses · what TermsGuard reads as protective
 Top 1 of 1 by confidence. These are the clauses the engine read as GDPR-compliant.
@@ -3537,10 +3543,17 @@ Art.15 Right of Access confidence 0.49
 Retrieved context: [GDPR Art. 15] Right of access by the data subject 1. The data subject shall have the right to obtain from the controller confirmation as to whether or not personal data concerning him or her are being processed, and, where that is the case, access to the personal data and the following information:...
 
 ##### Overall analysis
-Of seven clauses analysed, two were flagged and one was cleared. The flagged set covers one clause under Article 7 and one under Article 15, while the cleared clause also concerns Article 15 and directs users to Contact Privacy for corrections or general enquiries. This shows mixed treatment of access-related language, with the account-management instruction flagged and the contact instruction cleared. Four analysed clauses are not represented in the supplied flagged or cleared lists.
+The flagged list is empty. The cleared list contains one item about contact for corrections or general enquiries. The score is 0.00 and the risk level is Low. The policy presents low privacy risk based on this read.
+
+##### What changed since last run
+Score moved from 0.58 to 0.00 ( -0.585 ). Flagged-clause count moved by -2, cleared-clause count by +0.
+GDPR articles no longer in the flagged set: Art.15, Art.7
+The cleared-clause article set is unchanged.
+Verdict: this week is a slight loosening of the engine's reading, not a policy overhaul.
 
 ##### Notes and caveats
-4 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+6 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+No clauses were flagged. The score is the mean confidence of the cleared-clause set; treat as a low-noise baseline.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
@@ -3549,41 +3562,39 @@ No diff yet (first snapshot).
 #### Microsoft Big Tech
 policy source
 - LINK: [policy source](https://privacy.microsoft.com/privacystatement)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score -0.001 · flagged +2 · cleared -1 · -24 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This is a medium-risk policy with data-use, cookie-consent, purpose-limitation, and international-transfer concerns. The engine most often flagged Article 5(1)(b) Purpose Limitation, followed by no basis matches, and also identified ePrivacy Directive and Article 7 Conditions for Consent issues. It also flagged an Article 44 International Transfers clause, with a mean confidence of 0.52 across flagged clauses.
+TermsGuard's reading: TermsGuard reads a policy that presents medium cross-border and consent risk. The dominant flagged articles are Purpose Limitation under Article 5 and Consent under Article 7, supported by flagged International Transfers clauses that name countries without adequate protection. We read flagged clauses involving cookies for personalised ads and fraud prevention alongside storage periods that vary by data type and interaction context. The score reflects a mean confidence of 0.52 across 288 flagged clauses out of 1446 analysed.
 
 ##### How this was scored
-How this was scored: 1462 clauses were extracted from the
+How this was scored: 1446 clauses were extracted from the
       policy and matched against the 102 hand-labelled reference clauses
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 286 flagged clauses
+      article was attached to the flag. The score is the mean confidence of the 288 flagged clauses
       , most of them under Art.5(1)(b) Purpose Limitation violation .
-      No model verification on this run; cosine + GDPR retrieval only.
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 4 of 286 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
-Browsing activity includes your browse history, favourites, usage data, and web content.
-ePrivacy Directive violation + Art.5(1)(b) confidence 0.79
-Retrieved context: [GDPR Recital 18] Not Applicable to Personal or Household Activities 1. This Regulation does not apply to the processing of personal data by a natural person in the course of a purely personal or household activity and thus with no connection to a professional or commercial activity. 2. Personal or ...
+Top 4 of 288 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
 We transfer personal data from the country of origin to other countries, including those that may not offer the same level of data protection as determined by the European Commission or your local data protection authority.
 Art.44 International Transfers confidence 0.78
 Retrieved context: [GDPR Art. 44] General principle for transfers 1. Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if, subject to the other provisions of this Regulation, the condi...
 We use cookies to store your preferences and settings, help with sign-in, provide personalised ads and analyse site operations.
-ePrivacy Directive violation + Art.7 Consent confidence 0.77
+Art.5(1)(b) Purpose Limitation confidence 0.77
 Retrieved context: [GDPR Recital 30] Online Identifiers for Profiling and Identification 1. Natural persons may be associated with online identifiers provided by their devices, applications, tools and protocols, such as internet protocol addresses, cookie identifiers or other identifiers such as radio frequency identi...
+Because these needs can vary for different data types and the context of our interactions with you or your use of our products, actual retention periods can vary significantly.
+Art.5(1)(e) Storage Limitation confidence 0.77
+Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
 We use cookies and similar technologies to store and honour your preferences and settings, enable you to sign-in, provide personalised advertising, combat fraud, analyse how our products perform, and fulfil other legitimate purposes described below.
-ePrivacy Directive violation + Art.7 Consent confidence 0.76
+Art.5(1)(b) Purpose Limitation confidence 0.76
 Retrieved context: [GDPR Recital 64] Identity Verification 1. The controller should use all reasonable measures to verify the identity of a data subject who requests access, in particular in the context of online services and online identifiers. 2. A controller should not retain personal data for the sole purpose of b...
 
 ##### Cleared clauses · what TermsGuard reads as protective
-Top 4 of 372 by confidence. These are the clauses the engine read as GDPR-compliant.
-Because these needs can vary for different data types and the context of our interactions with you or your use of our products, actual retention periods can vary significantly.
-Art.5(1)(e) Storage Limitation + Art.13 confidence 0.77
-Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
+Top 4 of 371 by confidence. These are the clauses the engine read as GDPR-compliant.
 You provide some of this data directly, and we get other data by collecting information about your interactions, use, and experiences with our products.
 Art.5(1)(a) Transparency confidence 0.75
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
@@ -3593,82 +3604,96 @@ Retrieved context: [GDPR Art. 7] Conditions for consent 1. Where processing is b
 Parents or guardians (“parents”) can change or revoke consent at any time.
 Art.7(3) Right to Withdraw Consent confidence 0.74
 Retrieved context: [GDPR Art. 7] Conditions for consent 1. Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data. 1. If the data subject’s consent is given in the context of a written declaration which also concer...
+Some data is provided directly by you, while we collect other data based on how you use our products and communicate with us.
+Art.5(1)(a) Transparency confidence 0.73
+Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
 
 ##### Overall analysis
-Of 1,462 clauses analysed, 286 were flagged and 372 were cleared. The flagged examples describe browsing activity collection, cookies used for settings, sign-in, personalised advertising, fraud prevention, and analysis, plus transfers to countries that may not provide the same level of protection. The cleared examples describe variable retention periods, data provided directly or collected from product interactions, and parents' ability to change or revoke consent. The shape is mixed: the policy contains provisions the engine reads as transparent or consent-supporting, alongside broader data-use and transfer language that contributes to the medium score.
+TermsGuard reads cleared clauses that cover transparency about data sources and parental consent withdrawal rights, alongside flagged clauses that expand cookie purposes to include personalised advertising and other legitimate uses. The cleared set identifies direct user input and observational data collection but does not resolve the flagged gaps in cross-border transfer safeguards or fixed retention limits. The shape of the policy shows routine data collection practices cleared under transparency provisions while advertising analytics and transfers remain flagged. TermsGuard finds no empty cleared set because 371 cleared clauses exist alongside 288 flagged clauses.
+
+##### What changed since last run
+Score is unchanged at 0.52 . The flagged-clause count moved by +2, the cleared-clause count by -1; the two changes cancelled in the score mean.
+The set of GDPR articles in the flagged clauses did not change.
+The cleared-clause article set is unchanged.
+Verdict: the score did not move, but the flagged set grew. The engine is reading more clauses as concerning than before, just with similar confidence.
 
 ##### Notes and caveats
-804 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+787 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
-No diff yet (first snapshot).
 
 #### Amazon Big Tech
 policy source
 - LINK: [policy source](https://www.amazon.com/gp/help/customer/display.html?nodeId=201909010)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score +0.039 · flagged +32 · cleared +0 · -125 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This policy presents a medium risk of purpose limitation and consent problems, especially around cookies, identifiers, browsing history, legal compliance, and third-party providers. The flagged set is dominated by Article 5(1)(b) Purpose Limitation, ePrivacy Directive violations, and Article 7 Consent, with one Article 5(1)(a) Transparency violation and five clauses with no basis match.
+TermsGuard's reading: TermsGuard read an Amazon privacy policy dated 2026-11-29. The score of 0.52 indicates medium risk driven by behavioural tracking and international data transfers. The dominant flagged articles are Article 5(1)(b) Purpose Limitation and Article 6 Lawful Basis.
 
 ##### How this was scored
-How this was scored: 54 clauses were extracted from the
+How this was scored: 108 clauses were extracted from the
       policy and matched against the 102 hand-labelled reference clauses
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 14 flagged clauses
+      article was attached to the flag. The score is the mean confidence of the 46 flagged clauses
       .
-      No model verification on this run; cosine + GDPR retrieval only.
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 4 of 14 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
-You can edit Your Browsing History, as well.
-ePrivacy Directive violation + Art.5(1)(b) confidence 0.65
-Retrieved context: [GDPR Recital 66] Right to be Forgotten 1. To strengthen the right to be forgotten in the online environment, the right to erasure should also be extended in such a way that a controller who has made the personal data public should be obliged to inform the controllers which are processing such perso...
-Amazon Services, we use cookies and other identifiers.
-ePrivacy Directive violation + Art.7 Consent confidence 0.63
-Retrieved context: [GDPR Recital 30] Online Identifiers for Profiling and Identification 1. Natural persons may be associated with online identifiers provided by their devices, applications, tools and protocols, such as internet protocol addresses, cookie identifiers or other identifiers such as radio frequency identi...
-In certain cases, we collect and use your personal information to comply with laws.
-Art.5(1)(b) Purpose Limitation confidence 0.59
+Top 4 of 46 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+This notice describes our privacy policy.
+no basis match confidence 0.68
+Retrieved context: [GDPR Art. 7] Conditions for consent It shall be as easy to withdraw as to give consent. 8. When assessing whether consent is freely given, utmost account shall be taken of whether, inter alia, the performance of a contract, including the provision of a service, is conditional on consent to the proc...
+We may also use browser data such as cookies, Flash cookies (also known as Flash Local Shared Objects), or similar data on certain parts of our Web site for fraud prevention and other purposes.
+Art.5(1)(b) Purpose Limitation confidence 0.67
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
-Third-Party Service Providers: We employ other companies and individuals to perform functions on our behalf.
-Art.5(1)(b) Purpose Limitation confidence 0.48
-Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (6) processed in a manner that ensures appropriate security of the personal data, including protection against unauthorised or unlawful processing and against accidental loss, destruction or damage, using appropriate technical or organ...
+If we transfer personal information received under the Privacy Shield to a third party, the third party's access, use, and disclosure of the personal data must also be in compliance with our Privacy Shield obligations, and we will remain liable under the Privacy Shield for any failure to do so by the third party unless we prove we are not responsible for the event giving rise to the damage.
+Art.44 International Transfers confidence 0.66
+Retrieved context: [GDPR Art. 82] Right to compensation and liability 1. Any person who has suffered material or non-material damage as a result of an infringement of this Regulation shall have the right to receive compensation from the controller or processor for the damage suffered. 1. Any controller involved in pro...
+Information from Other Sources: We might receive information about you from other sources and add it to our account information.
+Art.6 Lawful Basis confidence 0.66
+Retrieved context: [GDPR Art. 15] Right of access by the data subject 1. The data subject shall have the right to obtain from the controller confirmation as to whether or not personal data concerning him or her are being processed, and, where that is the case, access to the personal data and the following information:...
 
 ##### Cleared clauses · what TermsGuard reads as protective
 Top 4 of 15 by confidence. These are the clauses the engine read as GDPR-compliant.
-Information from Other Sources: We might receive information about you from other sources.
-Art.15 Right of Access confidence 0.68
-Retrieved context: [GDPR Art. 15] Right of access by the data subject 1. The data subject shall have the right to obtain from the controller confirmation as to whether or not personal data concerning him or her are being processed, and, where that is the case, access to the personal data and the following information:...
-You provide information to us when you:
-Art.15 Right of Access confidence 0.68
-Retrieved context: [GDPR Art. 15] Right of access by the data subject 1. The data subject shall have the right to obtain from the controller confirmation as to whether or not personal data concerning him or her are being processed, and, where that is the case, access to the personal data and the following information:...
-See examples of information we collect or receive.
-Art.5(1)(a) Transparency confidence 0.61
+With Your Consent: Other than as set out above, you will receive notice when information about you might go to third parties, and you will have an opportunity to choose not to share the information.
+Art.7 Conditions for Consent confidence 0.69
+Retrieved context: [GDPR Art. 7] Conditions for consent It shall be as easy to withdraw as to give consent. 8. When assessing whether consent is freely given, utmost account shall be taken of whether, inter alia, the performance of a contract, including the provision of a service, is conditional on consent to the proc...
+Examples of the information we collect and analyze include the Internet protocol (IP) address used to connect your computer to the Internet; login; e-mail address; password; computer and connection information such as browser type, version, and time zone setting, browser plug-in types and versions, operating system, and platform; purchase history, which we sometimes aggregate with similar information from other customers to create features like Top Sellers ; the full Uniform Resource Locator (URL) clickstream to, through, and from our Web site, including date and time; cookie number; products you viewed or searched for; and the phone number you used to call our 800 number.
+Art.5(1)(a) Transparency confidence 0.68
+Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
+You provide most such information when you search, buy, post, participate in a contest or questionnaire, or communicate with customer service.
+Art.5(1)(a) Transparency confidence 0.63
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
-You may adjust your personalized advertising preferences by visiting Your Ads Privacy Choices.
-Art.25 Privacy by Design & Default confidence 0.59
-Retrieved context: [GDPR Art. 25] Data protection by design and by default The controller shall implement appropriate technical and organisational measures for ensuring that, by default, only personal data which are necessary for each specific purpose of the processing are processed. 2. That obligation applies to the ...
+We work to protect the security of your information during transmission by using Secure Sockets Layer (SSL) software, which encrypts information you input.
+Art.32 Security of Processing confidence 0.58
+Retrieved context: [GDPR Art. 32] Security of processing (1) the pseudonymisation and encryption of personal data; (2) the ability to ensure the ongoing confidentiality, integrity, availability and resilience of processing systems and services; (3) the ability to restore the availability and access to personal data in...
 
 ##### Overall analysis
-The engine flagged 14 of 54 analysed clauses and cleared 15. Flagged clauses describe editing browsing history, using cookies and other identifiers, collecting information to comply with laws, and using third-party service providers; cleared clauses describe information sources, user-provided information, collection examples, and advertising preference controls. The cleared set therefore covers access, transparency, and preference controls, while the flagged set concentrates on processing purposes and consent. The score is 0.48, based on the mean confidence of flagged clauses.
+The flagged clauses cover third party data sources, cookie based fraud prevention, and Privacy Shield liability. The cleared clauses cover consent notices, transparency around collected data, and SSL security during transmission. TermsGuard analysed 108 clauses and flagged 46 while clearing 15.
+
+##### What changed since last run
+Score moved from 0.48 to 0.52 ( +0.039 ). Flagged-clause count moved by +32, cleared-clause count by +0.
+GDPR articles newly appearing in the flagged set: Art.44, Art.5(1)(e), Art.6, Art.82
+The cleared-clause set gained new articles: Art.32, Art.5(1)(b), Art.7, ePrivacy The cleared-clause set lost: Art.17, Art.25, Art.5(1)(f), Art.8
+Verdict: this week is a slight tightening of the engine's reading, not a policy overhaul.
 
 ##### Notes and caveats
-25 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+47 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
-No diff yet (first snapshot).
 
 #### TikTok Big Tech
 policy source
 - LINK: [policy source](https://www.tiktok.com/legal/privacy-policy?lang=en)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score +0.005 · flagged +2 · cleared -3 · 0 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This is a medium risk profile centered on tracking, consent, and broad information sharing. The dominant signal is Article 5(1)(b) Purpose Limitation, including clauses also mapped to Article 28, with additional flags for Article 7 Conditions for Consent and the ePrivacy Directive. The engine reads the policy as allowing collection through the in-app browser and cookies, and sharing information with service providers, partners, and other third parties.
+TermsGuard's reading: TermsGuard reads TikTok's privacy policy and flags medium risk behavior around tracking and sharing personal information. The engine identifies purpose limitation and consent conditions as the dominant GDPR bases in flagged clauses. Cleared clauses cover consent withdrawal and data deletion rights.
 
 ##### How this was scored
 How this was scored: 268 clauses were extracted from the
@@ -3676,27 +3701,28 @@ How this was scored: 268 clauses were extracted from the
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 78 flagged clauses
+      article was attached to the flag. The score is the mean confidence of the 80 flagged clauses
       , most of them under Art.5(1)(b) Purpose Limitation violation .
-      No model verification on this run; cosine + GDPR retrieval only.
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 4 of 78 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+Top 4 of 80 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
 We also collect information about your interactions with websites when you use our in-app browser.
-ePrivacy Directive violation + Art.5(1)(b) confidence 0.76
+Art.5(1)(b) Purpose Limitation confidence 0.76
 Retrieved context: [GDPR Recital 71] Profiling Automated decision-making and profiling based on special categories of personal data should be allowed only under specific conditions. * This title is an unofficial description....
+We may amend or update this Privacy Policy from time to time.
+Art.13/14 Right to be Informed confidence 0.76
+Retrieved context: [GDPR Art. 7] Conditions for consent 1. Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data. 1. If the data subject’s consent is given in the context of a written declaration which also concer...
 We use cookies and similar tracking technologies to operate and provide the Platform.
-ePrivacy Directive violation + Art.7 Consent confidence 0.73
+Art.7 Consent confidence 0.73
 Retrieved context: [GDPR Recital 30] Online Identifiers for Profiling and Identification 1. Natural persons may be associated with online identifiers provided by their devices, applications, tools and protocols, such as internet protocol addresses, cookie identifiers or other identifiers such as radio frequency identi...
 We share “What Information We Collect” with service providers, partners and other third party entities, as described in “How We Share Your Information”.
-Art.5(1)(b) Purpose Limitation + Art.28 confidence 0.72
-Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
-We share Information You Provide, Automatically Collected Information, and Information From Other Sources with these service providers as necessary to enable them to provide their services.
-Art.5(1)(b) Purpose Limitation + Art.28 confidence 0.69
+Art.5(1)(b) Purpose Limitation confidence 0.72
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
 
 ##### Cleared clauses · what TermsGuard reads as protective
-Top 4 of 54 by confidence. These are the clauses the engine read as GDPR-compliant.
+Top 4 of 51 by confidence. These are the clauses the engine read as GDPR-compliant.
 Your rights: Whenever we use your information based on your consent, you can withdraw your consent at any time.
 Art.7(3) Right to Withdraw Consent confidence 0.84
 Retrieved context: [GDPR Art. 7] Conditions for consent 1. Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data. 1. If the data subject’s consent is given in the context of a written declaration which also concer...
@@ -3711,11 +3737,16 @@ Art.5(1)(e) Storage Limitation + Art.13 confidence 0.77
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
 
 ##### Overall analysis
-The flagged clauses describe collection and sharing practices, while the cleared clauses describe consent withdrawal, erasure, and retention periods. Of 268 clauses analysed, 78 were flagged and 54 were cleared, with a mean flagged-clause confidence of 0.53. The policy therefore combines stated user rights and retention disclosures with clauses the engine associates with purpose limitation, consent, and tracking concerns.
-[auto-filed as T-0038 - pass --task next time to group it]
+TermsGuard analyzed 268 clauses and flagged 80 while clearing 51. The flagged clauses cover interactions with websites, policy amendments, cookie use, and third-party sharing. The cleared clauses state that users can withdraw consent at any time and can delete their information. This mix shows that user rights exist alongside broad data collection and sharing practices.
+
+##### What changed since last run
+Score is unchanged at 0.54 . The flagged-clause count moved by +2, the cleared-clause count by -3; the two changes cancelled in the score mean.
+GDPR articles newly appearing in the flagged set: Art.13/14 GDPR articles no longer in the flagged set: Art.15
+The cleared-clause article set is unchanged.
+Verdict: the score did not move, but the flagged set grew. The engine is reading more clauses as concerning than before, just with similar confidence.
 
 ##### Notes and caveats
-136 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+137 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
@@ -3724,10 +3755,10 @@ No diff yet (first snapshot).
 #### Deutsche Bank Banking
 policy source
 - LINK: [policy source](https://www.db.com/legal-resources/privacy-notice?language_id=1)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score -0.043 · flagged -5 · cleared -1 · 0 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This is a medium-risk privacy policy with potential consent, cookie purpose, and data security concerns. The engine primarily flags ePrivacy Directive requirements and GDPR Article 7 Consent, followed by Article 5(1)(b) Purpose Limitation and one clause linked to Article 32 and Article 5(1)(f). It reads the policy as describing cookies that activate on visits and persist after browsing, while leaving questions about how information is retained, protected, and used.
+TermsGuard's reading: TermsGuard reads a low risk policy with purpose limitation as the dominant issue. The flagged clauses show data collection through social plugins, cookies, and session timing. The engine sees Article 5(1)(b) Purpose Limitation and Article 13/14 Right to be Informed as the most cited GDPR bases in the flagged set.
 
 ##### How this was scored
 How this was scored: 73 clauses were extracted from the
@@ -3735,27 +3766,28 @@ How this was scored: 73 clauses were extracted from the
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 12 flagged clauses
-      , most of them under ePrivacy Directive violation + Art.7 Consent .
-      No model verification on this run; cosine + GDPR retrieval only.
+      article was attached to the flag. The score is the mean confidence of the 7 flagged clauses
+      , most of them under Art.5(1)(b) Purpose Limitation .
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 4 of 12 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
-Some cookies allow you to take full advantage of the functionality of our website.
-ePrivacy Directive violation + Art.7 Consent confidence 0.74
-Retrieved context: [GDPR Recital 64] Identity Verification 1. The controller should use all reasonable measures to verify the identity of a data subject who requests access, in particular in the context of online services and online identifiers. 2. A controller should not retain personal data for the sole purpose of b...
-They are activated each time you visit the website that created that particular cookie.
-ePrivacy Directive violation + Art.7 Consent confidence 0.61
+Top 4 of 7 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+We have no influence on the data that social networking sites collect via an active plugin or via a link.
+Art.13/14 Right to be Informed confidence 0.63
+Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
+We record the duration of your visit by processing when your visit started and came to an end as well as the network activity time, pop-up display time and the time that any errors occurred.
+Art.5(1)(b) Purpose Limitation confidence 0.54
+Retrieved context: [GDPR Recital 61] Time of Information Where the origin of the personal data cannot be provided to the data subject because various sources have been used, general information should be provided. * This title is an unofficial description....
+While this is happening, the social networking site receives information concerning your visit to our website, as well as further data such as your IP address.
+Art.5(1)(b) Purpose Limitation confidence 0.53
+Retrieved context: [GDPR Art. 15] Right of access by the data subject 1. The data subject shall have the right to obtain from the controller confirmation as to whether or not personal data concerning him or her are being processed, and, where that is the case, access to the personal data and the following information:...
+An example is a cookie set by a specialist website analytics company that provides the website owner with data on the numbers of people visiting its website (Cookies for range and usage analysis).
+Art.5(1)(b) Purpose Limitation confidence 0.51
 Retrieved context: [GDPR Recital 30] Online Identifiers for Profiling and Identification 1. Natural persons may be associated with online identifiers provided by their devices, applications, tools and protocols, such as internet protocol addresses, cookie identifiers or other identifiers such as radio frequency identi...
-How is information retained, protected, and used?
-Art.32 + Art.5(1)(f) confidence 0.60
-Retrieved context: [GDPR Art. 32] Security of processing (1) the pseudonymisation and encryption of personal data; (2) the ability to ensure the ongoing confidentiality, integrity, availability and resilience of processing systems and services; (3) the ability to restore the availability and access to personal data in...
-So-called “persistent cookies” remain on your device even after you close your internet browser.
-ePrivacy Directive violation + Art.7 Consent confidence 0.60
-Retrieved context: [GDPR Recital 66] Right to be Forgotten 1. To strengthen the right to be forgotten in the online environment, the right to erasure should also be extended in such a way that a controller who has made the personal data public should be obliged to inform the controllers which are processing such perso...
 
 ##### Cleared clauses · what TermsGuard reads as protective
-Top 4 of 20 by confidence. These are the clauses the engine read as GDPR-compliant.
+Top 4 of 19 by confidence. These are the clauses the engine read as GDPR-compliant.
 You can set your web browser to disable cookies.
 ePrivacy Directive + Art.5(1)(b) confidence 0.71
 Retrieved context: [GDPR Recital 64] Identity Verification 1. The controller should use all reasonable measures to verify the identity of a data subject who requests access, in particular in the context of online services and online identifiers. 2. A controller should not retain personal data for the sole purpose of b...
@@ -3770,10 +3802,16 @@ ePrivacy Directive + Art.5(1)(b) confidence 0.65
 Retrieved context: [GDPR Recital 66] Right to be Forgotten 1. To strengthen the right to be forgotten in the online environment, the right to erasure should also be extended in such a way that a controller who has made the personal data public should be obliged to inform the controllers which are processing such perso...
 
 ##### Overall analysis
-The policy contains 12 flagged clauses and 20 cleared clauses among 73 analysed, with a mean flagged-clause confidence of 0.55. The flagged clauses describe cookies used for website functionality, activation on visits, and persistence after the browser closes; the cleared clauses describe browser controls, transparency about collection and use, and the stated absence of marketing cookies requiring consent. This gives the policy a mixed profile, with cookie and information-handling language triggering concerns while several disclosure and control statements are read as compliant.
+The shape of the policy shows 7 flagged clauses and 19 cleared clauses out of 73 analysed. Cleared clauses include browser cookie controls and the statement that marketing cookies requiring consent are not used. Flagged clauses cover visit duration, network activity, and third party data receipt. This contrast indicates disclosed user controls alongside tracked behaviours that lack a clear purpose basis.
+
+##### What changed since last run
+Score moved from 0.55 to 0.51 ( -0.043 ). Flagged-clause count moved by -5, cleared-clause count by -1.
+GDPR articles newly appearing in the flagged set: Art.13/14 GDPR articles no longer in the flagged set: Art.32, ePrivacy
+The cleared-clause article set is unchanged.
+Verdict: this week is a slight loosening of the engine's reading, not a policy overhaul.
 
 ##### Notes and caveats
-41 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+47 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
@@ -3782,15 +3820,62 @@ No diff yet (first snapshot).
 #### ING Banking
 policy source
 - LINK: [policy source](https://www.ing.com/Privacy-Statement.htm)
-No snapshot yet.
+Last fetched 2026-11-29 · first snapshot
+
+##### Analyst summary
+TermsGuard's reading: TermsGuard reads a policy with medium risk centred on cross-border disclosures and consent mechanics. The flagged clauses involve Article 5 Purpose Limitation, Article 44 International Transfers, and Article 7 Consent. The engine sees visitor data being collected, transferred through social media cookies, and stored for survey preferences without a cleared basis for those transfers.
+
+##### How this was scored
+How this was scored: 32 clauses were extracted from the
+      policy and matched against the 102 hand-labelled reference clauses
+      ( 52 fair, 50 unfair). The top match for each
+      clause was checked against the 550 -chunk reference index of the actual GDPR text
+      ( 99 articles + 173 recitals), and the matching
+      article was attached to the flag. The score is the mean confidence of the 3 flagged clauses
+      , most of them under Art.5(1)(b) Purpose Limitation .
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
+
+##### Flagged clauses · what TermsGuard thinks you should read
+Top 3 of 3 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+This website collects and stores some visitor information about how this website is used, such as date and time of day you access our website, browser type, browser language, the Internet Protocol (IP) address of the computer you are using, number of hits, the pages visited, previous/subsequent sites visited and length of user session.
+Art.5(1)(b) Purpose Limitation confidence 0.68
+Retrieved context: [GDPR Recital 61] Time of Information Where the origin of the personal data cannot be provided to the data subject because various sources have been used, general information should be provided. * This title is an unofficial description....
+YouTube or Social Media platform functionalities on the site (Facebook, Twitter or LinkedIn) can install a cookie that is used to store user data.
+Art.44 International Transfers confidence 0.64
+Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
+This cookie is used for the Metrixlab survey preferences of the visitor.
+Art.7 Consent confidence 0.55
+Retrieved context: [GDPR Recital 30] Online Identifiers for Profiling and Identification 1. Natural persons may be associated with online identifiers provided by their devices, applications, tools and protocols, such as internet protocol addresses, cookie identifiers or other identifiers such as radio frequency identi...
+
+##### Cleared clauses · what TermsGuard reads as protective
+Top 3 of 3 by confidence. These are the clauses the engine read as GDPR-compliant.
+If you have adjusted your cookie settings so that websites are not permitted to place cookies on your computer, this website may not be able to download the cookie which remembers whether or not you consented to the placing of cookies.
+ePrivacy Directive + Art.5(1)(b) confidence 0.67
+Retrieved context: [GDPR Recital 32] Conditions for Consent If the data subject’s consent is to be given following a request by electronic means, the request must be clear, concise and not unnecessarily disruptive to the use of the service for which it is provided. * This title is an unofficial description....
+If you do not wish to be asked about your cookie preferences each time you visit this website, you need to adjust your browser’s cookie settings.
+ePrivacy Directive + Art.5(1)(b) confidence 0.65
+Retrieved context: [GDPR Recital 64] Identity Verification 1. The controller should use all reasonable measures to verify the identity of a data subject who requests access, in particular in the context of online services and online identifiers. 2. A controller should not retain personal data for the sole purpose of b...
+This cookie saves the country preference.
+no basis match confidence 0.43
+Retrieved context: ...
+
+##### Overall analysis
+TermsGuard read 32 clauses and flagged 3 while clearing 3. The flagged clauses address collection and transfer; the cleared clauses address cookie setting controls and country preference storage. The cleared set is not empty. This split shows the policy contains both conduct that TermsGuard flagged for medium risk and conduct that TermsGuard read as acceptable under the tested bases.
+
+##### Notes and caveats
+26 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
+This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
+Latest diff
 
 #### UniCredit Banking
 policy source
 - LINK: [policy source](https://www.unicredit.eu/privacy)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score +0.070 · flagged -2 · cleared +0 · 508 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This policy presents a medium consent and cookie compliance risk, centered on profiling cookies, third-party cookies, and advertising based on user preferences. The dominant basis is the ePrivacy Directive and Article 7 Consent, with two flagged clauses stating that profiling cookie installation requires prior consent. A separate purpose statement received no basis match.
+TermsGuard's reading: TermsGuard reads one flagged clause involving third-party technical, analytics, and profiling cookies under Article 5(1)(b) Purpose Limitation. The risk is cookie profiling without a stated lawful basis.
 
 ##### How this was scored
 How this was scored: 13 clauses were extracted from the
@@ -3798,21 +3883,16 @@ How this was scored: 13 clauses were extracted from the
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 3 flagged clauses
-      , most of them under ePrivacy Directive violation + Art.7 Consent .
-      No model verification on this run; cosine + GDPR retrieval only.
+      article was attached to the flag. The score is the mean confidence of the 1 flagged clauses
+      , most of them under Art.5(1)(b) Purpose Limitation .
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 3 of 3 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+Top 1 of 1 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
 This website uses technical, analytics and profiling Cookies, also installed by third parties (so called Third-Party Cookies).
-ePrivacy Directive violation + Art.7 Consent confidence 0.63
+Art.5(1)(b) Purpose Limitation confidence 0.63
 Retrieved context: [GDPR Recital 30] Online Identifiers for Profiling and Identification 1. Natural persons may be associated with online identifiers provided by their devices, applications, tools and protocols, such as internet protocol addresses, cookie identifiers or other identifiers such as radio frequency identi...
-Profiling Cookies are used in order to offer you advertising messages in line with your preferences; their installation requires your prior consent.
-ePrivacy Directive violation + Art.7 Consent confidence 0.62
-Retrieved context: [GDPR Art. 4] Definitions ‘profiling’ means any form of automated processing of personal data consisting of the use of personal data to evaluate certain personal aspects relating to a natural person, in particular to analyse or predict aspects concerning that natural person’s performance at work, ec...
-Our purpose is to empower communities to progress, delivering the best-in-class for all stakeholders, unlocking the potential of our clients and our people across Europe.
-no basis match confidence 0.43
-Retrieved context: ...
 
 ##### Cleared clauses · what TermsGuard reads as protective
 Top 2 of 2 by confidence. These are the clauses the engine read as GDPR-compliant.
@@ -3824,22 +3904,27 @@ ePrivacy Directive + Art.5(1)(b) confidence 0.62
 Retrieved context: [GDPR Recital 72] Guidance of the European Data Protection Board Regarding Profiling 1. Profiling is subject to the rules of this Regulation governing the processing of personal data, such as the legal grounds for processing or data protection principles. 2. The European Data Protection Board establ...
 
 ##### Overall analysis
-The engine flagged three clauses and cleared two of the 13 analysed clauses. The flagged set describes technical, analytics, and profiling cookies, profiling-based advertising, and a broad stakeholder purpose statement. The cleared clauses describe refusing consent through a link and continuing navigation without profiling cookies by clicking the X. This pattern shows that the policy contains stated consent and refusal mechanisms, while the cookie and profiling language still triggered the main risk signals.
+The policy contains thirteen analysed clauses, with one flagged and two cleared. The flagged clause covers third-party cookies, while the cleared clauses concern consent refusal and navigation without profiling cookies. The cleared set is not empty.
+
+##### What changed since last run
+Score moved from 0.56 to 0.63 ( +0.070 ). Flagged-clause count moved by -2, cleared-clause count by +0.
+GDPR articles newly appearing in the flagged set: Art.5(1)(b) GDPR articles no longer in the flagged set: ePrivacy
+The cleared-clause article set is unchanged.
+Verdict: this week is a slight tightening of the engine's reading, not a policy overhaul.
 
 ##### Notes and caveats
-8 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+10 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
-No diff yet (first snapshot).
 
 #### Rabobank Banking
 policy source
 - LINK: [policy source](https://www.rabobank.com/privacy)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score -0.018 · flagged -6 · cleared -1 · 0 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This policy presents a medium risk of broad or insufficiently bounded data use and sharing. The engine primarily identified Article 5(1)(b) Purpose Limitation violations, including disclosures to external parties, direct transfers, and use based on legitimate interest, with additional matches involving Article 7 Conditions for Consent, Article 28, and Articles 44 and 13 Right to be Informed.
+TermsGuard's reading: TermsGuard reads a medium risk policy driven by vague processing disclosures and incomplete rights transparency. The engine sees Article 6 Lawfulness of processing invoked through legitimate interest without clear specificity. It also sees Article 5(1)(b) Purpose Limitation conflicted by public source use for relationship management and promotional marketing. Article 44 International Transfers is flagged for sharing outside Rabobank Group with government bodies and third parties.
 
 ##### How this was scored
 How this was scored: 159 clauses were extracted from the
@@ -3847,32 +3932,30 @@ How this was scored: 159 clauses were extracted from the
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 36 flagged clauses
-      , most of them under Art.5(1)(b) Purpose Limitation violation .
-      No model verification on this run; cosine + GDPR retrieval only.
+      article was attached to the flag. The score is the mean confidence of the 30 flagged clauses
+      .
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 4 of 36 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
-If you ask us to transfer data directly to another party, we will only be able to do this if it is technically feasible.
-Art.5(1)(b) Purpose Limitation confidence 0.71
-Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
+Top 4 of 30 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+We process your data for various purposes.
+Art.13/14 Right to be Informed confidence 0.73
+Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
 Additionally, we might share your data with parties outside of Rabobank Group, such as the Government/Regulatory bodies or third parties who assist us in the provision of services and where we are legally obliged to do so.
-Art.5(1)(b) Purpose Limitation confidence 0.69
+Art.44 International Transfers confidence 0.69
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
 In that case, we may also use your data based on legitimate interest.
-Art.5(1)(b) Purpose Limitation confidence 0.65
+Art.6 Lawful Basis confidence 0.65
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
-Who do we share your personal data with?
-Art.5(1)(b) Purpose Limitation confidence 0.65
-Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
+But we also use public sources for relationship management and promotional and marketing purposes.
+Art.5(1)(b) Purpose Limitation confidence 0.60
+Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
 
 ##### Cleared clauses · what TermsGuard reads as protective
-Top 4 of 35 by confidence. These are the clauses the engine read as GDPR-compliant.
+Top 4 of 34 by confidence. These are the clauses the engine read as GDPR-compliant.
 We do not sell your personal data.
 Art.5(1)(b) Purpose Limitation confidence 0.83
-Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
-We process your data for various purposes.
-Art.5(1)(a) Transparency confidence 0.73
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
 For example, we may receive your data from:
 Art.15(3) Right of Access confidence 0.69
@@ -3880,13 +3963,21 @@ Retrieved context: [GDPR Art. 15] Right of access by the data subject 1. The dat
 You may request that we erase data concerning yourself that we have recorded.
 Art.17 Right to Erasure confidence 0.69
 Retrieved context: [GDPR Art. 17] Right to erasure (‘right to be forgotten’) (4) the personal data have been unlawfully processed; (5) the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject; (6) the personal data have been collected in...
+We can use your personal data for a purpose other than that for which we received it only when new purpose is compatible with the original one.
+Art.20 Right to Data Portability confidence 0.68
+Retrieved context: [GDPR Art. 20] Right to data portability 1. The data subject shall have the right to receive the personal data concerning him or her, which he or she has provided to a controller, in a structured, commonly used and machine-readable format and have the right to transmit those data to another controll...
 
 ##### Overall analysis
-The engine flagged 36 of 159 analysed clauses and cleared 35, with a mean flagged-clause confidence of 0.53. The flagged set is led by 15 Article 5(1)(b) Purpose Limitation violations and includes 9 clauses with no basis match. The cleared clauses state that Rabobank does not sell personal data and describe processing purposes, data sources, and erasure requests. The policy therefore contains both clear rights and transparency language and clauses that the engine reads as leaving data-sharing purposes or legal grounds insufficiently bounded.
-[auto-filed as T-0039 - pass --task next time to group it]
+TermsGuard reads 159 total clauses and flags 30 while clearing 34. The flagged set shows nine clauses with no GDPR basis match and eight Purpose Limitation violations. The cleared set includes a statement that personal data is not sold and portability limited to compatible new purposes. The policy contains both restrictive commitments and broad discretionary language. TermsGuard does not assess remedies or enforcement actions.
+
+##### What changed since last run
+Score moved from 0.53 to 0.52 ( -0.018 ). Flagged-clause count moved by -6, cleared-clause count by -1.
+GDPR articles newly appearing in the flagged set: Art.13/14, Art.6 GDPR articles no longer in the flagged set: Art.44–49, Art.7
+The cleared-clause article set is unchanged.
+Verdict: this week is a slight loosening of the engine's reading, not a policy overhaul.
 
 ##### Notes and caveats
-88 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+95 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
@@ -3895,10 +3986,10 @@ No diff yet (first snapshot).
 #### Allianz Insurance
 policy source
 - LINK: [policy source](https://www.allianz.com/en/privacy-statement.html)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score -0.035 · flagged -5 · cleared -1 · 0 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This is a medium-risk policy with a mixed compliance profile involving tracking controls, purpose limitation, retention, international transfers, and controller liability. The engine most often flags ePrivacy Directive issues paired with Article 5(1)(b) Purpose Limitation, along with clauses with no basis match. It also identifies Article 44 to 49 International Transfers, Article 82 Controller Liability, Article 5(1)(e) Storage Limitation, and Article 17 Right to Erasure concerns.
+TermsGuard's reading: TermsGuard read an Allianz privacy policy fetched on 2026-11-29. The medium risk level reflects flagged clauses concerning consent mechanisms, international data transfers, and the right to be informed under Articles 7, 44, and 13/14 of the GDPR. The engine identified behavioural patterns involving tracking technologies and cross-border data movement to countries with lower data protection levels.
 
 ##### How this was scored
 How this was scored: 99 clauses were extracted from the
@@ -3906,27 +3997,28 @@ How this was scored: 99 clauses were extracted from the
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 20 flagged clauses
-      , most of them under ePrivacy Directive violation + Art.5(1)(b) .
-      No model verification on this run; cosine + GDPR retrieval only.
+      article was attached to the flag. The score is the mean confidence of the 15 flagged clauses
+      .
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 4 of 20 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
-We will not retain your personal data for longer than is necessary and we will hold it only for the purposes for which it was obtained.
-Art.5(1)(e) Storage Limitation + Art.17 confidence 0.79
-Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
+Top 4 of 15 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
 In many cases you can also control tracking technologies using your browser.
-ePrivacy Directive violation + Art.5(1)(b) confidence 0.66
+Art.7 Consent confidence 0.66
 Retrieved context: [GDPR Recital 24] Applicable to Controllers/Processors Not Established in the Union if Data Subjects Within the Union are Profiled 1. The processing of personal data of data subjects who are in the Union by a controller or processor not established in the Union should also be subject to this Regulat...
-For the stated purposes, we may also share your personal data with the following parties who operate as data processors under our instruction:
-Art.5(1)(b) Purpose Limitation confidence 0.66
-Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
+We will also collect and process various types of personal data, including:
+Art.13/14 Right to be Informed confidence 0.66
+Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
 Even if both sender and receiver are located in the same country, information sent via the Internet may be transmitted across international borders and be forwarded to a country with a lower data protection level than in your country of residence.
-Art.44-49 International Transfers confidence 0.64
+Art.44 International Transfers confidence 0.64
 Retrieved context: [GDPR Art. 44] General principle for transfers 1. Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if, subject to the other provisions of this Regulation, the condi...
+Tracking technology helps us manage and improve the usability of the Allianz Website, for example by detecting whether there has been any contact between your computer and us in the past and to identify the most popular sections of the Allianz Website.
+Art.7 Consent confidence 0.57
+Retrieved context: [GDPR Recital 58] The Principle of Transparency 1. The principle of transparency requires that any information addressed to the public or to the data subject be concise, easily accessible and easy to understand, and that clear and plain language and, additionally, where appropriate, visualisation be...
 
 ##### Cleared clauses · what TermsGuard reads as protective
-Top 4 of 20 by confidence. These are the clauses the engine read as GDPR-compliant.
+Top 4 of 19 by confidence. These are the clauses the engine read as GDPR-compliant.
 Delete your personal data from our records if it is no longer needed for the purposes indicated above;
 Art.17 Right to Erasure confidence 0.81
 Retrieved context: [GDPR Art. 17] Right to erasure (‘right to be forgotten’) (4) the personal data have been unlawfully processed; (5) the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject; (6) the personal data have been collected in...
@@ -3941,23 +4033,27 @@ Art.17 Right to Erasure confidence 0.73
 Retrieved context: [GDPR Art. 17] Right to erasure (‘right to be forgotten’) (4) the personal data have been unlawfully processed; (5) the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject; (6) the personal data have been collected in...
 
 ##### Overall analysis
-Among 99 clauses analysed, 20 were flagged and 20 were cleared, with a mean flagged-clause confidence of 0.53. The flagged set covers retention language, browser-based tracking controls, processor sharing, and the possibility that internet transfers cross borders to countries with lower protection. The cleared set includes deletion when data is no longer needed, withdrawal of consent, limits on
-[auto-filed as T-0040 - pass --task next time to group it]
+The cleared clauses address data erasure, consent withdrawal, and purpose limitation under Articles 17, 7(3), and 5(1)(b). The flagged set includes six clauses with no GDPR basis match, two under Article 7, two combining ePrivacy Directive violations with Article 5(1)(b), one under Articles 13/14, and one under Article 44. No other articles appear in the flagged set.
+
+##### What changed since last run
+Score moved from 0.53 to 0.49 ( -0.035 ). Flagged-clause count moved by -5, cleared-clause count by -1.
+GDPR articles newly appearing in the flagged set: Art.13/14, Art.32, Art.7 GDPR articles no longer in the flagged set: Art.44–49, Art.5(1)(e), Art.82
+The cleared-clause article set is unchanged.
+Verdict: this week is a slight loosening of the engine's reading, not a policy overhaul.
 
 ##### Notes and caveats
-59 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+65 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
-No diff yet (first snapshot).
 
 #### AXA Insurance
 policy source
 - LINK: [policy source](https://www.axa.com/en/privacy-policy)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score -0.443 · flagged -3 · cleared +0 · 0 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This is a medium-risk policy with a concentrated governance and consent-related risk pattern. The engine flagged joint-controller language under Article 5(1)(b) Purpose Limitation and Article 28, AI principles under Article 7(4) Conditional consent prohibition, and a CNIL contact clause with no matched basis.
+TermsGuard's reading: TermsGuard read twenty-three clauses from AXA's privacy policy dated 2026-11-29. The policy presents low risk because the engine flagged zero clauses. The dominant GDPR references in the cleared set are Article 17 Right to Erasure and Article 5(1)(a) Transparency.
 
 ##### How this was scored
 How this was scored: 23 clauses were extracted from the
@@ -3965,21 +4061,14 @@ How this was scored: 23 clauses were extracted from the
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 3 flagged clauses
-      , most of them under Art.5(1)(b) Purpose Limitation + Art.28 .
-      No model verification on this run; cosine + GDPR retrieval only.
+      article was attached to the flag. The score is the mean confidence of the 0 flagged clauses
+      .
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 3 of 3 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
-In some cases, GIE AXA and AXA SA (excluding these subsidiaries) a Société Anonyme, organized under French laws, having its registered office at 25 Avenue Matignon, 75008 Paris, registered with the Registry of Commerce and Companies of Paris under number 572 093 920, act as joint data controllers in the context of the processing of your personal data (i.e., they jointly determine the purposes and means of the processing of your information).
-Art.5(1)(b) Purpose Limitation + Art.28 confidence 0.47
-Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (6) processed in a manner that ensures appropriate security of the personal data, including protection against unauthorised or unlawful processing and against accidental loss, destruction or damage, using appropriate technical or organ...
-When we use artificial intelligence (AI), we are committed to comply with the following principles, which are intended to help ensure that artificial intelligence is trustworthy and ethically sound (see Responsible Usage of Artificial Intelligence): purpose; technical robustness and safety; non-discrimination and fairness; transparency and interpretability; human agency and accountability; privacy and data governance; sustainability.
-Art.7(4) Conditional consent prohibition confidence 0.45
-Retrieved context: [GDPR Art. 7] Conditions for consent 1. Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data. 1. If the data subject’s consent is given in the context of a written declaration which also concer...
-In France, the data protection authority is the Commission Nationale de l'Informatique et des Libertés, or “CNIL” whose postal address is 3 place de Fontenoy - TSA 80715 – 75334 Paris CEDEX 07.
-no basis match confidence 0.41
-Retrieved context: ...
+Top 0 of 0 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+No clauses were flagged.
 
 ##### Cleared clauses · what TermsGuard reads as protective
 Top 4 of 5 by confidence. These are the clauses the engine read as GDPR-compliant.
@@ -3997,11 +4086,17 @@ Art.5(1)(c) Data Minimisation confidence 0.53
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
 
 ##### Overall analysis
-Of 23 clauses analysed, 3 were flagged and 5 were cleared, with a mean flagged-clause confidence of 0.44. The flagged clauses concern controller roles, AI governance principles, and regulatory contact information. The cleared clauses cover erasure rights, transparency, descriptions of AI systems, and limits on processing. The policy therefore contains both targeted flagged provisions and clauses that the engine read as addressing transparency and data subject rights.
-[auto-filed as T-0041 - pass --task next time to group it]
+The flagged clause list is empty while five clauses were cleared. This indicates no high-confidence risk signals were detected in this document. The cleared clauses cover erasure, transparency, and data minimisation topics. TermsGuard assigns a mean confidence score of 0.00 to flagged clauses.
+
+##### What changed since last run
+Score moved from 0.44 to 0.00 ( -0.443 ). Flagged-clause count moved by -3, cleared-clause count by +0.
+GDPR articles no longer in the flagged set: Art.5(1)(b), Art.7(4)
+The cleared-clause article set is unchanged.
+Verdict: this week is a slight loosening of the engine's reading, not a policy overhaul.
 
 ##### Notes and caveats
-15 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+18 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+No clauses were flagged. The score is the mean confidence of the cleared-clause set; treat as a low-noise baseline.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
@@ -4010,10 +4105,10 @@ No diff yet (first snapshot).
 #### IKEA Retail
 policy source
 - LINK: [policy source](https://www.ikea.com/global/en/legal/privacy-cookie-statement/)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score -0.016 · flagged -6 · cleared +0 · 0 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This is a medium-risk policy with signals of broad-purpose data sharing, tracking through cookies, and retention tied to account activity rather than a stated end point. The dominant issues concern Article 5(1)(b) Purpose Limitation, Article 7 Consent, and Article 17 Right to Erasure, with the flagged set also including Article 28 processor provisions. Of 421 clauses analysed, 73 were flagged, with a mean flagged-clause confidence of 0.55.
+TermsGuard's reading: TermsGuard reads a policy with medium risk driven by tracking and sharing behavior. The engine flagged repeated use of cookies and third parties for targeted advertising and campaign management. These flagged clauses engage Article 6 Lawfulness of processing, Article 7 Conditions for Consent, and Article 5(1)(b) Purpose Limitation.
 
 ##### How this was scored
 How this was scored: 421 clauses were extracted from the
@@ -4021,24 +4116,25 @@ How this was scored: 421 clauses were extracted from the
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 73 flagged clauses
-      , most of them under Art.5(1)(b) Purpose Limitation violation .
-      No model verification on this run; cosine + GDPR retrieval only.
+      article was attached to the flag. The score is the mean confidence of the 67 flagged clauses
+      .
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 4 of 73 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+Top 4 of 67 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
 To provide our services to you, we may share your data with third parties providing services to us.
-Art.5(1)(b) Purpose Limitation confidence 0.78
+Art.6 Lawful Basis confidence 0.78
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
 Together with our partners, we use these cookies to collect information about how you interact with our websites—such as time spent, pages visited, geolocation, audience size,  usage patterns, and video usage .
-ePrivacy Directive violation + Art.7 Consent confidence 0.76
+Art.7 Consent confidence 0.76
 Retrieved context: [GDPR Recital 30] Online Identifiers for Profiling and Identification 1. Natural persons may be associated with online identifiers provided by their devices, applications, tools and protocols, such as internet protocol addresses, cookie identifiers or other identifiers such as radio frequency identi...
-Your account data is kept as long as your profile is active.
-Art.5(1)(e) Storage Limitation + Art.17 confidence 0.76
-Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
-When you visit our websites (cookie statement)
-ePrivacy Directive violation + Art.7 Consent confidence 0.73
-Retrieved context: [GDPR Recital 64] Identity Verification 1. The controller should use all reasonable measures to verify the identity of a data subject who requests access, in particular in the context of online services and online identifiers. 2. A controller should not retain personal data for the sole purpose of b...
+We and our partners use these cookies to track visitors across websites with the purpose to display advertisements tailored to your interests so that they are as relevant to you as possible.
+Art.5(1)(b) Purpose Limitation confidence 0.71
+Retrieved context: [GDPR Recital 30] Online Identifiers for Profiling and Identification 1. Natural persons may be associated with online identifiers provided by their devices, applications, tools and protocols, such as internet protocol addresses, cookie identifiers or other identifiers such as radio frequency identi...
+These third parties may use your personal information for targeted advertising, marketing and campaign management purposes.
+Art.5(1)(b) Purpose Limitation confidence 0.69
+Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
 
 ##### Cleared clauses · what TermsGuard reads as protective
 Top 4 of 63 by confidence. These are the clauses the engine read as GDPR-compliant.
@@ -4056,10 +4152,16 @@ Art.15 Right of Access confidence 0.82
 Retrieved context: [GDPR Art. 15] Right of access by the data subject 1. The data subject shall have the right to obtain from the controller confirmation as to whether or not personal data concerning him or her are being processed, and, where that is the case, access to the personal data and the following information:...
 
 ##### Overall analysis
-The highest-confidence flags concern sharing data with service providers, cookie-based tracking, active-profile retention, and a cookie statement. The 63 cleared clauses cover consent withdrawal, limits on erasure where legal or contractual needs apply, and access requests. The shape of the results shows a policy that states several individual rights clearly while still drawing flags for data use, tracking, consent, and retention practices
+TermsGuard reads 421 clauses and flags 67 while clearing 63. The cleared clauses confirm consent withdrawal and data access rights but also note limits on erasure for legal obligations or agreements. The flagged set centers on absence of lawful basis, purpose limitation violations, and ePrivacy Directive issues combined with consent requirements. Cleared clauses address user rights whereas flagged clauses address data collection and sharing.
+
+##### What changed since last run
+Score moved from 0.55 to 0.53 ( -0.016 ). Flagged-clause count moved by -6, cleared-clause count by +0.
+GDPR articles newly appearing in the flagged set: Art.6
+The cleared-clause article set is unchanged.
+Verdict: this week is a slight loosening of the engine's reading, not a policy overhaul.
 
 ##### Notes and caveats
-285 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+291 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
@@ -4073,10 +4175,10 @@ No snapshot yet.
 #### Inditex Retail
 policy source
 - LINK: [policy source](https://www.inditex.com/itxcomweb/es/legal/privacy-policy)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score -0.370 · flagged -1 · cleared +0 · 2 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This is a medium, low-specificity privacy risk centered on vague, non-operational language rather than a stated processing practice. The only flagged text is a community-oriented slogan, and the flagged set has no GDPR basis match, including no identified Article 6 Lawfulness of processing basis.
+TermsGuard's reading: TermsGuard analysed seven clauses from the Inditex policy fetched on 2026-11-29. The engine flagged zero clauses and cleared zero clauses. The score is zero point zero zero mean confidence. The risk level is Unknown.
 
 ##### How this was scored
 How this was scored: 7 clauses were extracted from the
@@ -4084,96 +4186,107 @@ How this was scored: 7 clauses were extracted from the
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 1 flagged clauses
+      article was attached to the flag. The score is the mean confidence of the 0 flagged clauses
       .
-      No model verification on this run; cosine + GDPR retrieval only.
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 1 of 1 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
-A company can make things—but it takes a community to change things.
-no basis match confidence 0.37
-Retrieved context: ...
+Top 0 of 0 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+No clauses were flagged.
 
 ##### Cleared clauses · what TermsGuard reads as protective
 Top 0 of 0 by confidence. These are the clauses the engine read as GDPR-compliant.
 No clauses were cleared.
 
 ##### Overall analysis
-Seven clauses were analysed, with one flagged and none cleared. The policy record therefore provides one flagged example and no cleared comparison set. The 0.37 score is the mean confidence of that single flagged clause.
+The flagged list is empty and the cleared list is empty. This indicates that no clauses were processed by the engine. TermsGuard reads no GDPR articles in this output. TermsGuard sees no behaviour in the flagged set.
+
+##### What changed since last run
+Score moved from 0.37 to 0.00 ( -0.370 ). Flagged-clause count moved by -1, cleared-clause count by +0.
+The set of GDPR articles in the flagged clauses did not change.
+The cleared-clause article set is unchanged.
+Verdict: this week is a slight loosening of the engine's reading, not a policy overhaul.
 
 ##### Notes and caveats
-6 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+7 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+No clauses were flagged. The score is the mean confidence of the cleared-clause set; treat as a low-noise baseline.
 No clauses were cleared. The corpus has no clauses that read as GDPR-compliant by the reference comparison.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
-No diff yet (first snapshot).
 
 #### Decathlon Retail
 policy source
 - LINK: [policy source](https://www.decathlon.com/policies/privacy-policy)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score -0.005 · flagged -3 · cleared -1 · 6 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This is a medium-risk policy with a concentration of purpose limitation concerns around marketing and promotional use, partner use under their own notices, and collection through cookies and similar technologies. The dominant finding is Article 5(1)(b) Purpose Limitation, with 20 flagged clauses and five combined with Article 28, alongside Article 44 International Transfers, the ePrivacy Directive with Article 7 Conditions for Consent, and Article 82 Controller Liability. The flagged material concerns expanded use, processing by partners, international processing, and consent-related collection.
+TermsGuard's reading: TermsGuard reads Decathlon's privacy policy as presenting medium privacy risk driven mainly by marketing processing and third-party sharing behaviour. The engine flags repeated Article 5 Purpose Limitation violations, Article 6 Lawfulness of processing issues, and international transfer disclosures. Flagged clauses cover email text postal marketing online advertisements partner notices and cross-border transfers while cleared clauses cover deletion requests policy updates and general policy descriptions.
 
 ##### How this was scored
-How this was scored: 88 clauses were extracted from the
+How this was scored: 89 clauses were extracted from the
       policy and matched against the 102 hand-labelled reference clauses
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 33 flagged clauses
+      article was attached to the flag. The score is the mean confidence of the 30 flagged clauses
       , most of them under Art.5(1)(b) Purpose Limitation violation .
-      No model verification on this run; cosine + GDPR retrieval only.
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 4 of 33 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+Top 4 of 30 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
 We use your personal information for marketing and promotional purposes, such as to send marketing, advertising and promotional communications by email, text message or postal mail, and to show you online advertisements for products or services on the Services or other websites, including based on items you previously have purchased or added to your cart and other activity on the Services.
 Art.5(1)(b) Purpose Limitation confidence 0.76
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
+Other than the Global Privacy Control, we do not recognize other "Do Not Track" signals that may be sent from your web browser or device.
+Art.13/14 Right to be Informed confidence 0.73
+Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
 Our business and marketing partners will use your information in accordance with their own privacy notices.
-Art.5(1)(b) Purpose Limitation + Art.28 confidence 0.69
+Art.6 Lawful Basis confidence 0.69
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
 Please note that we may transfer, store and process your personal information outside the country you live in.
 Art.44 International Transfers confidence 0.68
 Retrieved context: [GDPR Art. 44] General principle for transfers 1. Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if, subject to the other provisions of this Regulation, the condi...
-Automatically through the Services including from your device when you use our products or services or visit our websites, and through the use of cookies and similar technologies;
-ePrivacy Directive violation + Art.7 Consent confidence 0.67
-Retrieved context: [GDPR Recital 30] Online Identifiers for Profiling and Identification 1. Natural persons may be associated with online identifiers provided by their devices, applications, tools and protocols, such as internet protocol addresses, cookie identifiers or other identifiers such as radio frequency identi...
 
 ##### Cleared clauses · what TermsGuard reads as protective
-Top 4 of 18 by confidence. These are the clauses the engine read as GDPR-compliant.
+Top 4 of 17 by confidence. These are the clauses the engine read as GDPR-compliant.
 You may have a right to request that we delete personal information we maintain about you.
 Art.17 Right to Erasure confidence 0.79
 Retrieved context: [GDPR Art. 17] Right to erasure (‘right to be forgotten’) (4) the personal data have been unlawfully processed; (5) the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject; (6) the personal data have been collected in...
-Other than the Global Privacy Control, we do not recognize other "Do Not Track" signals that may be sent from your web browser or device.
-Art.5(1)(b) Purpose Limitation + ePrivacy Directive confidence 0.73
-Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
 We will post the revised Privacy Policy on this website, update the "Last updated" date and provide notice as required by applicable law.
 Art.7 Conditions for Consent + Art.13 confidence 0.71
 Retrieved context: [GDPR Art. 7] Conditions for consent 1. Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data. 1. If the data subject’s consent is given in the context of a written declaration which also concer...
 Please read this Privacy Policy carefully.
 Art.7 Conditions for Consent + Art.13 confidence 0.69
 Retrieved context: [GDPR Art. 7] Conditions for consent 1. Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data. 1. If the data subject’s consent is given in the context of a written declaration which also concer...
+This Privacy Policy describes how we collect, use, and disclose your personal information when you visit, use, or make a purchase or other transaction using the Services or otherwise communicate with us.
+Art.7 Conditions for Consent + Art.13 confidence 0.64
+Retrieved context: [GDPR Art. 7] Conditions for consent It shall be as easy to withdraw as to give consent. 8. When assessing whether consent is freely given, utmost account shall be taken of whether, inter alia, the performance of a contract, including the provision of a service, is conditional on consent to the proc...
 
 ##### Overall analysis
-Of 88 clauses analysed, 33 were flagged and 18 were cleared, with a mean flagged-clause confidence of 0.59. The cleared examples cover the right to request erasure, treatment of Do Not Track signals, notice of policy changes, and a general instruction to read the policy. This contrast shows that the engine did not flag every rights or notice provision
+The flagged set contains thirty clauses against seventeen cleared clauses so flagged material dominates the analysed corpus. Article 5 Purpose Limitation is the most common GDPR basis in the flagged set with twenty-two clauses across its pure and combined forms. Article 6 Lawfulness of processing appears twice in the flagged list while Article 13 Right to be Informed appears once. Cleared clauses address erasure rights revised policy posting and initial policy descriptions but do not offset the marketing transfer and partner disclosure flags.
+
+##### What changed since last run
+Score is unchanged at 0.59 . The flagged-clause count moved by -3, the cleared-clause count by -1; the two changes cancelled in the score mean.
+GDPR articles newly appearing in the flagged set: Art.13/14, Art.6, Art.7 GDPR articles no longer in the flagged set: Art.5(1)(e), ePrivacy
+The cleared-clause set gained new articles: Art.15
+Verdict: the score did not move, but the flagged set grew. The engine is reading more clauses as concerning than before, just with similar confidence.
 
 ##### Notes and caveats
-37 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+42 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
-No diff yet (first snapshot).
 
 #### SAP Tech & SaaS
 policy source
 - LINK: [policy source](https://www.sap.com/about/legal/privacy.html)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score -0.007 · flagged -4 · cleared +0 · 0 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This is a medium-risk policy with compliance risk focused on international data transfers and use of personal data beyond clearly matched purposes. The engine flagged Article 44 International Transfers violations, Article 5(1)(b) Purpose Limitation violations, Article 82 Controller Liability violations, and clauses with no basis match. It also identified combined Article 5(1)(b) and Article 28 concerns.
+TermsGuard's reading: TermsGuard reads a medium risk profile driven by international transfer behaviour. The engine identified Article 44 International Transfers and Article 5(1)(b) Purpose Limitation as dominant concerns. Cleared provisions support Article 17 Right to Erasure and Article 7 Conditions for Consent. TermsGuard also reads Article 82 Controller Liability as a repeated flagged basis.
 
 ##### How this was scored
 How this was scored: 316 clauses were extracted from the
@@ -4181,12 +4294,13 @@ How this was scored: 316 clauses were extracted from the
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 72 flagged clauses
+      article was attached to the flag. The score is the mean confidence of the 68 flagged clauses
       .
-      No model verification on this run; cosine + GDPR retrieval only.
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 4 of 72 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+Top 4 of 68 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
 Your personal data may be processed globally.
 Art.44 International Transfers confidence 0.77
 Retrieved context: [GDPR Art. 44] General principle for transfers 1. Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if, subject to the other provisions of this Regulation, the condi...
@@ -4216,10 +4330,16 @@ Art.17 Right to Erasure confidence 0.74
 Retrieved context: [GDPR Art. 17] Right to erasure (‘right to be forgotten’) (4) the personal data have been unlawfully processed; (5) the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject; (6) the personal data have been collected in...
 
 ##### Overall analysis
-The policy contains 72 flagged clauses and 74 cleared clauses out of 316 analysed, so its text presents both risk signals and recognised rights language. The flagged examples permit global processing and transfers or storage outside Malaysia, Thailand, or the reader's jurisdiction. The cleared examples state rights to deletion and erasure, and to withdraw consent. The score of 0.54 is the mean confidence of the flagged clauses, while the cleared set is not empty.
+The shape of the policy shows separate treatment for cross-border data movement and user deletion rights. Flagged clauses state personal data may be processed globally and transferred outside Malaysia or Thailand. Cleared clauses cover deletion requests and consent withdrawal under applicable law. TermsGuard found no basis match for sixteen flagged clauses.
+
+##### What changed since last run
+Score is unchanged at 0.54 . The flagged-clause count moved by -4, the cleared-clause count by +0; the two changes cancelled in the score mean.
+GDPR articles no longer in the flagged set: ePrivacy
+The cleared-clause article set is unchanged.
+Verdict: this week's change is within the engine's normal noise band. No material movement.
 
 ##### Notes and caveats
-170 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+174 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
@@ -4228,10 +4348,10 @@ No diff yet (first snapshot).
 #### Spotify Tech & SaaS
 policy source
 - LINK: [policy source](https://www.spotify.com/legal/privacy-policy/)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score +0.005 · flagged +2 · cleared -2 · 0 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This is a medium privacy compliance risk centered on secondary use and retention of personal data, tailored advertising and profiling of minors, international transfers, and consent conditions. The dominant signals are Article 5(1)(b) Purpose Limitation, Article 8 and Article 22 protections concerning profiling of minors, Article 44 International Transfers, and Article 7 Conditions for Consent. It also flags Article 5(1)(e) Storage Limitation and Article 17 Right to Erasure where data may be retained after account deletion.
+TermsGuard's reading: Spotify's policy presents medium risk due to retention and sharing practices. The flagged clauses concern storage limitation, purpose limitation, the right to be informed, and children's consent. The engine sees post-deletion data retention, partner data combination, data acquisition, and advertising age settings.
 
 ##### How this was scored
 How this was scored: 279 clauses were extracted from the
@@ -4239,27 +4359,28 @@ How this was scored: 279 clauses were extracted from the
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 86 flagged clauses
+      article was attached to the flag. The score is the mean confidence of the 88 flagged clauses
       .
-      No model verification on this run; cosine + GDPR retrieval only.
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 4 of 86 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+Top 4 of 88 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
 After your account is deleted, we keep some data for a longer time period but for very limited purposes.
-Art.5(1)(e) Storage Limitation + Art.17 confidence 0.89
+Art.5(1)(e) Storage Limitation confidence 0.89
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
 Our partners may also combine the personal data we share with them with other data they collect about you, e.g. your use of their services.
 Art.5(1)(b) Purpose Limitation confidence 0.80
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
+We may receive data about you from companies we acquire.
+Art.13/14 Right to be Informed confidence 0.73
+Retrieved context: [GDPR Art. 15] Right of access by the data subject 1. The data subject shall have the right to obtain from the controller confirmation as to whether or not personal data concerning him or her are being processed, and, where that is the case, access to the personal data and the following information:...
 Appropriate age for tailored advertising:
-Art.8 + Art.22 profiling of minors (+ likely COPPA exposure) confidence 0.72
-Retrieved context: [GDPR Art. 8] Conditions applicable to child's consent in relation to information society services 1. Where point (a) of Article 6(1) applies, in relation to the offer of information society services directly to a child, the processing of the personal data of a child shall be lawful where the child ...
-You will not be able to 'opt-in' to Tailored Ads if you are under the appropriate age.
-Art.8 + Art.22 profiling of minors (+ likely COPPA exposure) confidence 0.72
+Art.8 Children's Consent confidence 0.72
 Retrieved context: [GDPR Art. 8] Conditions applicable to child's consent in relation to information society services 1. Where point (a) of Article 6(1) applies, in relation to the offer of information society services directly to a child, the processing of the personal data of a child shall be lawful where the child ...
 
 ##### Cleared clauses · what TermsGuard reads as protective
-Top 4 of 55 by confidence. These are the clauses the engine read as GDPR-compliant.
+Top 4 of 53 by confidence. These are the clauses the engine read as GDPR-compliant.
 To withdraw your consent, you can:
 Art.7(3) Right to Withdraw Consent confidence 0.92
 Retrieved context: [GDPR Art. 7] Conditions for consent It shall be as easy to withdraw as to give consent. 8. When assessing whether consent is freely given, utmost account shall be taken of whether, inter alia, the performance of a contract, including the provision of a service, is conditional on consent to the proc...
@@ -4274,7 +4395,13 @@ Art.7(3) Right to Withdraw Consent confidence 0.78
 Retrieved context: [GDPR Art. 7] Conditions for consent It shall be as easy to withdraw as to give consent. 8. When assessing whether consent is freely given, utmost account shall be taken of whether, inter alia, the performance of a contract, including the provision of a service, is conditional on consent to the proc...
 
 ##### Overall analysis
-Across 279 clauses, 86 were flagged and 55 were cleared, with a mean flagged-clause confidence of 0.52. The highest-confidence flags describe retention after deletion and partners combining shared data with data from their services, while other flags address tailored ads for users under the appropriate age. The cleared clauses state that users can withdraw consent and request erasure, so the policy contains rights language alongside clauses the engine reads as purpose, retention, and profiling concerns.
+TermsGuard flagged 88 clauses and cleared 53 clauses out of 279 analysed. The cleared clauses cover withdrawal of consent and the right to erasure. The flagged set includes clauses with no GDPR basis match and articles covering purpose limitation violations and international transfers.
+
+##### What changed since last run
+Score is unchanged at 0.53 . The flagged-clause count moved by +2, the cleared-clause count by -2; the two changes cancelled in the score mean.
+GDPR articles newly appearing in the flagged set: Art.13/14, Consumer
+The cleared-clause article set is unchanged.
+Verdict: the score did not move, but the flagged set grew. The engine is reading more clauses as concerning than before, just with similar confidence.
 
 ##### Notes and caveats
 138 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
@@ -4286,10 +4413,10 @@ No diff yet (first snapshot).
 #### Deutsche Telekom Telecom
 policy source
 - LINK: [policy source](https://www.telekom.com/en/general/data-protection-information)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score -0.011 · flagged -3 · cleared -1 · 0 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This is a medium-risk policy with a compliance pattern centered on purpose expansion and secondary use, international transfers, and cookie or analytics consent. The dominant flagged bases are Article 5(1)(b) Purpose Limitation, the ePrivacy Directive with Article 7 Consent, and Article 44 International Transfers, with additional flags touching storage limitation and Article 17 erasure.
+TermsGuard's reading: the policy presents a medium risk based on extensive secondary processing. TermsGuard reads that data is used for partner advertising and combined with data from other sources. Flagged provisions rely heavily on Article 5 Paragraph 1 Subparagraph b Purpose Limitation and Article 7 Consent under the ePrivacy Directive.
 
 ##### How this was scored
 How this was scored: 175 clauses were extracted from the
@@ -4297,12 +4424,13 @@ How this was scored: 175 clauses were extracted from the
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 51 flagged clauses
-      , most of them under Art.5(1)(b) Purpose Limitation violation .
-      No model verification on this run; cosine + GDPR retrieval only.
+      article was attached to the flag. The score is the mean confidence of the 48 flagged clauses
+      .
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 4 of 51 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+Top 4 of 48 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
 The data can be used for the partners’ advertising purposes, processed further and combined with data from other sources.
 Art.5(1)(b) Purpose Limitation confidence 0.84
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
@@ -4310,14 +4438,14 @@ In some cases, your data may also be processed in countries outside the European
 Art.44 International Transfers confidence 0.75
 Retrieved context: [GDPR Art. 44] General principle for transfers 1. Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if, subject to the other provisions of this Regulation, the condi...
 We use cookies and analytics technologies to get a better understanding of how our digital service is used.
-ePrivacy Directive violation + Art.7 Consent confidence 0.70
+Art.7 Consent confidence 0.70
 Retrieved context: [GDPR Recital 30] Online Identifiers for Profiling and Identification 1. Natural persons may be associated with online identifiers provided by their devices, applications, tools and protocols, such as internet protocol addresses, cookie identifiers or other identifiers such as radio frequency identi...
-This data is not used to create individual user profiles, nor is it shared with third parties, and it is deleted after a maximum of seven days.
-Art.5(1)(e) Storage Limitation + Art.17 confidence 0.69
+They use these technologies to collect data for marketing purposes.
+Art.5(1)(b) Purpose Limitation confidence 0.65
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
 
 ##### Cleared clauses · what TermsGuard reads as protective
-Top 4 of 30 by confidence. These are the clauses the engine read as GDPR-compliant.
+Top 4 of 29 by confidence. These are the clauses the engine read as GDPR-compliant.
 We want you to know what personal data we collect, how it is used, and what choices you have in the process.
 Art.5(1)(a) Transparency confidence 0.72
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
@@ -4332,10 +4460,16 @@ Art.5(1)(a) Transparency confidence 0.68
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (3) adequate, relevant and limited to what is necessary in relation to the purposes for which they are processed (‘data minimisation’); (4) accurate and, where necessary, kept up to date; every reasonable step must be taken to ensure t...
 
 ##### Overall analysis
-Of 175 clauses analysed, 51 were flagged and 30 were cleared. The flagged clauses describe partner advertising, further processing and data combination, processing outside the European Union, cookie and analytics use, and a deletion statement assessed under storage limitation and erasure. The cleared clauses mainly provide transparency about collected data, processing purposes, choices, service providers, and processing locations, so the policy explains its practices while the engine identifies concerns in how those practices are used and governed.
+The cleared clauses focus on transparency and informing users about data collection and processing choices. The flagged clauses show further processing and marketing uses without a matching legal basis in twelve instances. The engine sees a policy that discloses practices while enabling broad commercial reuse of personal data.
+
+##### What changed since last run
+Score moved from 0.54 to 0.53 ( -0.011 ). Flagged-clause count moved by -3, cleared-clause count by -1.
+GDPR articles newly appearing in the flagged set: Art.7, Art.7(3) GDPR articles no longer in the flagged set: Art.5(1)(e)
+The cleared-clause article set is unchanged.
+Verdict: this week is a slight loosening of the engine's reading, not a policy overhaul.
 
 ##### Notes and caveats
-94 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+98 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
@@ -4344,83 +4478,90 @@ No diff yet (first snapshot).
 #### Vodafone Telecom
 policy source
 - LINK: [policy source](https://www.vodafone.com/site-services/privacy-and-cookies)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score +0.009 · flagged +22 · cleared +3 · 14 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This policy presents a medium privacy and consent risk centered on using customer data for marketing, advertising, and personalised recommendations. The engine primarily flagged Article 5(1)(b) Purpose Limitation, Article 7(4) Conditional consent prohibition, and Article 7 Conditions for Consent issues, alongside ePrivacy Directive consent concerns.
+TermsGuard's reading: TermsGuard reads Vodafone's privacy policy and identifies medium-level consent risk. The dominant risk category is consent-based data collection under Article 5 Purpose Limitation and Article 7 Consent, where flagged clauses describe tracking behaviours with limited user control or vague justification.
 
 ##### How this was scored
-How this was scored: 82 clauses were extracted from the
+How this was scored: 115 clauses were extracted from the
       policy and matched against the 102 hand-labelled reference clauses
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 16 flagged clauses
-      , most of them under Art.5(1)(b) Purpose Limitation violation .
-      No model verification on this run; cosine + GDPR retrieval only.
+      article was attached to the flag. The score is the mean confidence of the 38 flagged clauses
+      , most of them under ePrivacy Directive violation + Art.7 Consent .
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 4 of 16 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
-With customer permission, we will use customer data to market our products and services and for advertising to provide more accurate recommendations.
-Art.5(1)(b) Purpose Limitation confidence 0.71
-Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
-In order to provide these services, we need to use our customers’ personal information.
-Art.5(1)(b) Purpose Limitation confidence 0.70
-Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
-We can provide personalised advertisements you see online, if you have consented to cookies.
-ePrivacy Directive violation + Art.7 Consent confidence 0.69
-Retrieved context: [GDPR Recital 58] The Principle of Transparency 1. The principle of transparency requires that any information addressed to the public or to the data subject be concise, easily accessible and easy to understand, and that clear and plain language and, additionally, where appropriate, visualisation be...
-Visit our Data Privacy and Cookie Policy for more information.
-ePrivacy Directive violation + Art.7 Consent confidence 0.67
-Retrieved context: [GDPR Recital 6] Ensuring a High Level of Data Protection Despite the Increased Exchange of Data 1. Rapid technological developments and globalisation have brought new challenges for the protection of personal data. 2. The scale of the collection and sharing of personal data has increased significan...
+Top 4 of 38 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+Changes to our Privacy Policy:
+Art.13/14 Right to be Informed confidence 0.78
+Retrieved context: [GDPR Art. 7] Conditions for consent 1. Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data. 1. If the data subject’s consent is given in the context of a written declaration which also concer...
+We also use cookies to track what you've done on the site so we can understand what you like and use or don't like and don't use to provide a more enjoyable, customised service and experience, as well as to help us develop and deliver better content, products and services tailored to our customers' interests and needs.
+Art.5(1)(b) Purpose Limitation confidence 0.75
+Retrieved context: [GDPR Recital 64] Identity Verification 1. The controller should use all reasonable measures to verify the identity of a data subject who requests access, in particular in the context of online services and online identifiers. 2. A controller should not retain personal data for the sole purpose of b...
+We cannot accept responsibility for any unauthorised access or loss of personal information that is beyond our control.
+Art.32 Security confidence 0.73
+Retrieved context: [GDPR Art. 82] Right to compensation and liability 1. Any person who has suffered material or non-material damage as a result of an infringement of this Regulation shall have the right to receive compensation from the controller or processor for the damage suffered. 1. Any controller involved in pro...
+This kind of data transfer may happen if our servers (i.e. where we store data) or our suppliers and service providers are based outside the EEA, or if you use our services and products while visiting countries outside this area.
+Art.44 International Transfers confidence 0.71
+Retrieved context: [GDPR Art. 44] General principle for transfers 1. Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if, subject to the other provisions of this Regulation, the condi...
 
 ##### Cleared clauses · what TermsGuard reads as protective
-Top 4 of 26 by confidence. These are the clauses the engine read as GDPR-compliant.
-We do not sell individual data to third-parties.
-Art.5(1)(b) Purpose Limitation confidence 0.95
-Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
-For example, customers can express their opt-in consent to the use of their communications metadata for marketing purposes or for receiving third party marketing messages, or they can opt-out from marketing entirely.
-Art.7 Conditions for Consent confidence 0.74
-Retrieved context: [GDPR Art. 7] Conditions for consent 1. Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data. 1. If the data subject’s consent is given in the context of a written declaration which also concer...
-All permissions can be revoked and choices can be changed at any time.
-Art.7(3) Right to Withdraw Consent confidence 0.71
+Top 4 of 29 by confidence. These are the clauses the engine read as GDPR-compliant.
+We’ll never ask for your secure personal or account information by an unsolicited means of communication.
+Art.5(1)(b) Purpose Limitation confidence 0.76
+Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (6) processed in a manner that ensures appropriate security of the personal data, including protection against unauthorised or unlawful processing and against accidental loss, destruction or damage, using appropriate technical or organ...
+If you believe any of the personal data we hold about you is incorrect, you can request we update it.
+Art.15 Right of Access confidence 0.76
+Retrieved context: [GDPR Art. 15] Right of access by the data subject 1. The data subject shall have the right to obtain from the controller confirmation as to whether or not personal data concerning him or her are being processed, and, where that is the case, access to the personal data and the following information:...
+You can choose whether or not to allow cookies or web beacons using your browser preferences.
+ePrivacy Directive + Art.5(1)(b) confidence 0.73
+Retrieved context: [GDPR Recital 30] Online Identifiers for Profiling and Identification 1. Natural persons may be associated with online identifiers provided by their devices, applications, tools and protocols, such as internet protocol addresses, cookie identifiers or other identifiers such as radio frequency identi...
+Consent will always be presented separately to you, can be withdrawn at any time and you will be given details on how to change your mind.
+Art.7(3) Right to Withdraw Consent confidence 0.73
 Retrieved context: [GDPR Art. 7] Conditions for consent It shall be as easy to withdraw as to give consent. 8. When assessing whether consent is freely given, utmost account shall be taken of whether, inter alia, the performance of a contract, including the provision of a service, is conditional on consent to the proc...
-We do not share customers’ personal data otherwise, unless required by law or with the consent of the customer.
-Art.7 Conditions for Consent confidence 0.69
-Retrieved context: [GDPR Art. 7] Conditions for consent 1. Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data. 1. If the data subject’s consent is given in the context of a written declaration which also concer...
 
 ##### Overall analysis
-The policy contains 16 flagged clauses and 26 cleared clauses among 82 analysed, with a mean flagged-clause confidence of 0.56. The flagged text permits marketing and personalised advertising based on customer data and cookie consent; the cleared text states that individual data is not sold, consent can be opted in or out, permissions can be revoked, and sharing is limited absent law or customer consent. The shape of the results is mixed. The engine saw specific concerns about purpose and consent conditions alongside stated limits and user controls.
+TermsGuard's flagged set contains 38 clauses compared with 29 cleared clauses, indicating more caution than clearance. The flagged articles include Article 5 Purpose Limitation, Article 7 Consent, Article 13 and 14 Right to be Informed, Article 32 Security, and Article 44 International Transfers. Cleared clauses cover Article 5 Purpose Limitation, Article 15 Right of Access, ePrivacy Directive cookie choice, and Article 7 Right to Withdraw Consent. The policy mixes restrictive disclaimers with user-facing cookie and consent controls.
+
+##### What changed since last run
+Score is unchanged at 0.57 . The flagged-clause count moved by +22, the cleared-clause count by +3; the two changes cancelled in the score mean.
+GDPR articles newly appearing in the flagged set: Art.13/14, Art.32, Art.44, Art.44–49, Art.82 GDPR articles no longer in the flagged set: Art.7, Art.8
+The cleared-clause set gained new articles: Art.15, Art.25, Art.5(1)(f) The cleared-clause set lost: Art.13, Art.28, Art.5(1)(e), Art.5(2), Art.8
+Verdict: the score did not move, but the flagged set grew. The engine is reading more clauses as concerning than before, just with similar confidence.
 
 ##### Notes and caveats
-40 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+48 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
-No diff yet (first snapshot).
 
 #### Booking.com Travel
 policy source
 - LINK: [policy source](https://www.booking.com/content/privacy.html)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score +0.003 · flagged +9 · cleared -2 · 34 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This is a medium risk policy centered on purpose limitation, tracking, and disclosure of personal data. The engine flagged cross-session and cross-device linking, broad sharing with third parties and business partners, and sharing with advertising partners. The dominant basis is Article 5(1)(b) Purpose Limitation, alongside ePrivacy Directive findings, Article 28 findings, and Article 44 International Transfers findings.
+TermsGuard's reading: TermsGuard reads a policy with medium risk driven by purpose limitation concerns. The engine sees cross-session and cross-device browsing linkage along with personal data sharing with third parties and advertising partners. The flagged clauses cluster around Article 5(1)(b) Purpose Limitation and related consent and ePrivacy issues.
 
 ##### How this was scored
-How this was scored: 460 clauses were extracted from the
+How this was scored: 475 clauses were extracted from the
       policy and matched against the 102 hand-labelled reference clauses
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 131 flagged clauses
+      article was attached to the flag. The score is the mean confidence of the 140 flagged clauses
       .
-      No model verification on this run; cosine + GDPR retrieval only.
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 4 of 131 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+Top 4 of 140 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
 If you have an account on our platform, we link your browsing activity across different sessions and devices to give you a continuous experience.
-ePrivacy Directive violation + Art.5(1)(b) confidence 0.77
+Art.5(1)(b) Purpose Limitation confidence 0.77
 Retrieved context: [GDPR Recital 18] Not Applicable to Personal or Household Activities 1. This Regulation does not apply to the processing of personal data by a natural person in the course of a purely personal or household activity and thus with no connection to a professional or commercial activity. 2. Personal or ...
 In certain circumstances, we’ll share your personal data with third parties.
 Art.5(1)(b) Purpose Limitation confidence 0.77
@@ -4433,7 +4574,7 @@ Art.5(1)(b) Purpose Limitation confidence 0.74
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
 
 ##### Cleared clauses · what TermsGuard reads as protective
-Top 4 of 72 by confidence. These are the clauses the engine read as GDPR-compliant.
+Top 4 of 70 by confidence. These are the clauses the engine read as GDPR-compliant.
 You can ask us for a copy of the personal data we hold about you.
 Art.15 Right of Access confidence 0.89
 Retrieved context: [GDPR Art. 15] Right of access by the data subject 1. The data subject shall have the right to obtain from the controller confirmation as to whether or not personal data concerning him or her are being processed, and, where that is the case, access to the personal data and the following information:...
@@ -4448,22 +4589,27 @@ Art.5(1)(e) Storage Limitation confidence 0.74
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
 
 ##### Overall analysis
-The flagged set contains 131 clauses, including 46 with no basis match and 38 marked as Article 5(1)(b) Purpose Limitation violations. The cleared set contains 72 clauses covering access, erasure, consent withdrawal, and storage limitation. The policy therefore combines stated data subject rights and retention practices with broader tracking and sharing provisions that the engine treats as insufficiently limited.
+TermsGuard reads 475 clauses total with 140 flagged and 70 cleared. The flagged set includes repeated references to purpose limitation without a clear lawful basis match, while the cleared set confirms rights such as access, erasure, consent withdrawal, and retention practices. This contrast shows that the policy grants users certain rights but pairs them with broad sharing and linking behaviour that lacks matching legal grounds in the engine's analysis.
+
+##### What changed since last run
+Score is unchanged at 0.51 . The flagged-clause count moved by +9, the cleared-clause count by -2; the two changes cancelled in the score mean.
+GDPR articles newly appearing in the flagged set: Art.13/14, Art.3, Art.7
+The cleared-clause article set is unchanged.
+Verdict: the score did not move, but the flagged set grew. The engine is reading more clauses as concerning than before, just with similar confidence.
 
 ##### Notes and caveats
-257 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+265 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
-No diff yet (first snapshot).
 
 #### Telefónica Telecom
 policy source
 - LINK: [policy source](https://www.telefonica.com/en/privacy-policy)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score -0.130 · flagged -9 · cleared +0 · 0 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This is a low, targeted international transfer compliance risk. The engine flags questions about recipients, transfers outside the EEA, and safeguards for those transfers, primarily under Article 44 International Transfers and Articles 44 to 49 International Transfers. Additional flagged clauses concern Article 5(1)(b) Purpose Limitation with Article 28, and Article 7 Conditions for Consent.
+TermsGuard's reading: TermsGuard read a Telefónica privacy policy and assigned a low risk score of 0.44 based on mean confidence in flagged clauses. The flagged set mainly reflects gaps in identifying a lawful processing basis, with no basis match for two clauses. One flagged clause references Article 13 and Article 14 rights to be informed. TermsGuard does not describe this as high risk because only three clauses out of eighty-seven were flagged.
 
 ##### How this was scored
 How this was scored: 87 clauses were extracted from the
@@ -4471,24 +4617,22 @@ How this was scored: 87 clauses were extracted from the
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 12 flagged clauses
-      , most of them under Art.44 International Transfers violation .
-      No model verification on this run; cosine + GDPR retrieval only.
+      article was attached to the flag. The score is the mean confidence of the 3 flagged clauses
+      .
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 4 of 12 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
-Who is the recipient of the data? are there any international transfers of data?
-Art.44 International Transfers confidence 0.78
-Retrieved context: [GDPR Art. 44] General principle for transfers 1. Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if, subject to the other provisions of this Regulation, the condi...
-In general, we will avoid international transfers of data and your data will be processed within the European Economic Area.
-Art.44-49 International Transfers confidence 0.71
-Retrieved context: [GDPR Art. 44] General principle for transfers 1. Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if, subject to the other provisions of this Regulation, the condi...
-However, in the event that such international transfers are necessary, we will take the necessary organisational, technical and contractual measures to ensure the protection and security of your data, such as, for example, signing the European Commission’s Standard Contractual Clauses with the authorised subcontractor or third party recipient, carrying out impact assessments on the relevant international transfer to assess the risk and adopt measures to mitigate it, encryption of data in transit or at rest, pseudonymisation of the data transferred, the possibility for the data subject to claim damages directly against the authorised subcontractor or third party recipient, etc.
-Art.44-49 International Transfers confidence 0.69
-Retrieved context: [GDPR Art. 44] General principle for transfers 1. Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if, subject to the other provisions of this Regulation, the condi...
-Where authorised subcontractors acting on behalf of Telefónica or such recipients are located or process your data outside the European Economic Area, we will be making an international transfer of your data in accordance with applicable data protection legislation.
-Art.44 International Transfers confidence 0.63
-Retrieved context: [GDPR Art. 44] General principle for transfers 1. Any transfer of personal data which are undergoing processing or are intended for processing after transfer to a third country or to an international organisation shall take place only if, subject to the other provisions of this Regulation, the condi...
+Top 3 of 3 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+Such update will be made public by Telefónica, in any case, with the legally required notice prior to its entry into force.
+Art.13/14 Right to be Informed confidence 0.46
+Retrieved context: [GDPR Art. 13] Information to be provided where personal data are collected from the data subject (3) the purposes of the processing for which the personal data are intended as well as the legal basis for the processing; (4) where the processing is based on point (f) of Article 6(1), the legitimate ...
+What for? – Purposes of the processing: the purpose of the processing that we are pursuing is to maintain active and technically manage the website owned by Telefónica that is visited by the user and to which this Policy is applicable, to protect it against security incidents and malicious attacks that it may suffer and, in general, to enable free and continuous access to it by all internet users.
+no basis match confidence 0.44
+Retrieved context: ...
+Below you will find details of these rights and how you can exercise them.
+no basis match confidence 0.42
+Retrieved context: ...
 
 ##### Cleared clauses · what TermsGuard reads as protective
 Top 4 of 35 by confidence. These are the clauses the engine read as GDPR-compliant.
@@ -4506,11 +4650,16 @@ Art.5(1)(e) Storage Limitation confidence 0.70
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
 
 ##### Overall analysis
-The flagged clauses describe conditional transfers and related processing arrangements, while the cleared clauses recognise access, erasure, transparency, and storage limitation rights. Of 87 clauses analysed, 12 were flagged and 35 were cleared, with a mean flagged-clause confidence of 0.57. The policy therefore shows concentrated transfer concerns alongside clear statements about several individual rights and information duties.
-[auto-filed as T-0042 - pass --task next time to group it]
+The flagged clauses cover update notices, processing purposes, and rights exercise details. The cleared clauses cover rights of access, erasure, transparency, and storage limitation. Thirty-five clauses were cleared while three were flagged. No cleared clauses were associated with Article 6 Lawfulness of processing. The shape of the policy shows strong coverage of user rights but weaker matches on processing bases.
+
+##### What changed since last run
+Score moved from 0.57 to 0.44 ( -0.130 ). Flagged-clause count moved by -9, cleared-clause count by +0.
+GDPR articles newly appearing in the flagged set: Art.13/14 GDPR articles no longer in the flagged set: Art.13, Art.44, Art.44–49, Art.5(1)(b), Art.7
+The cleared-clause article set is unchanged.
+Verdict: this week is a slight loosening of the engine's reading, not a policy overhaul.
 
 ##### Notes and caveats
-40 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+49 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
@@ -4519,15 +4668,59 @@ No diff yet (first snapshot).
 #### Orange Telecom
 policy source
 - LINK: [policy source](https://www.orange.com/en/privacy-policy)
-No snapshot yet.
+Last fetched 2026-11-29 · first snapshot
+
+##### Analyst summary
+TermsGuard's reading: the policy presents medium consent risk based on deeming provisions and restrictive access terms. The engine sees continued use treated as acceptance and subscription treated as consent. Flagged clauses rely mainly on Article 7 Consent, Article 13 and 14 Right to be Informed, and Article 8 Children's Consent.
+
+##### How this was scored
+How this was scored: 11 clauses were extracted from the
+      policy and matched against the 102 hand-labelled reference clauses
+      ( 52 fair, 50 unfair). The top match for each
+      clause was checked against the 550 -chunk reference index of the actual GDPR text
+      ( 99 articles + 173 recitals), and the matching
+      article was attached to the flag. The score is the mean confidence of the 4 flagged clauses
+      , most of them under Art.7 Consent .
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
+
+##### Flagged clauses · what TermsGuard thinks you should read
+Top 4 of 4 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+You will be deemed to accept the updated Privacy Policy available on the Site, each time you access to or use the Site.
+Art.13/14 Right to be Informed confidence 0.70
+Retrieved context: [GDPR Art. 7] Conditions for consent 1. Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data. 1. If the data subject’s consent is given in the context of a written declaration which also concer...
+By accessing, browsing and/or using the Site you agree to the terms of this Privacy Policy.
+Art.7 Consent confidence 0.67
+Retrieved context: [GDPR Art. 7] Conditions for consent 1. Where processing is based on consent, the controller shall be able to demonstrate that the data subject has consented to processing of his or her personal data. 1. If the data subject’s consent is given in the context of a written declaration which also concer...
+No information should be submitted to the Site by persons under the age of 18 years.
+Art.8 Children's Consent confidence 0.62
+Retrieved context: [GDPR Art. 8] Conditions applicable to child's consent in relation to information society services 1. Where point (a) of Article 6(1) applies, in relation to the offer of information society services directly to a child, the processing of the personal data of a child shall be lawful where the child ...
+By subscribing to all or part of publications of Orange, you consent to receive such publication(s) that may include information in relation to products and services which Orange considers may be of interest to you.
+Art.7 Consent confidence 0.38
+Retrieved context: ...
+
+##### Cleared clauses · what TermsGuard reads as protective
+Top 1 of 1 by confidence. These are the clauses the engine read as GDPR-compliant.
+Orange will not share your email address with third parties.
+Art.5(1)(b) Purpose Limitation confidence 0.54
+Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
+
+##### Overall analysis
+TermsGuard flagged four clauses and cleared one clause out of eleven total clauses. The flagged clauses treat access or subscription as agreement while barring persons under eighteen from submitting information. The cleared clause states Orange will not share email addresses with third parties.
+
+##### Notes and caveats
+6 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
+This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
+Latest diff
 
 #### Adyen Payments
 policy source
 - LINK: [policy source](https://www.adyen.com/privacy-policy)
-Last fetched 2026-10-29 · first snapshot
+Last fetched 2026-11-29 · score -0.008 · flagged -3 · cleared -1 · 0 lines changed
 
 ##### Analyst summary
-TermsGuard's reading: This policy presents a medium compliance risk centered on broad disclosure and data-sharing practices. The engine primarily flags Article 5(1)(b) Purpose Limitation and Article 28 Processor concerns, with additional Article 7 Consent, Article 5(1)(a) Transparency, and Article 82 Controller Liability issues. It reads the policy as permitting sharing with third parties, service providers, advisers, and group companies without consistently limiting or explaining the purposes.
+TermsGuard's reading: TermsGuard reads this policy as presenting medium privacy risk due to extensive third party disclosure and broad data reuse. The engine flags clauses that permit selling or sharing personal data with service providers and professional advisers. The dominant flagged basis is Article 5 paragraph 1(b) Purpose Limitation, followed by Article 13 and 14 Right to be Informed.
 
 ##### How this was scored
 How this was scored: 92 clauses were extracted from the
@@ -4535,27 +4728,28 @@ How this was scored: 92 clauses were extracted from the
       ( 52 fair, 50 unfair). The top match for each
       clause was checked against the 550 -chunk reference index of the actual GDPR text
       ( 99 articles + 173 recitals), and the matching
-      article was attached to the flag. The score is the mean confidence of the 28 flagged clauses
+      article was attached to the flag. The score is the mean confidence of the 25 flagged clauses
       , most of them under Art.5(1)(b) Purpose Limitation + Art.28 .
-      No model verification on this run; cosine + GDPR retrieval only.
+      Free NVIDIA NIM verification checked the confident cosine candidates in both
+      directions; deterministic cosine scoring and GDPR retrieval remain the base layer.
 
 ##### Flagged clauses · what TermsGuard thinks you should read
-Top 4 of 28 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
+Top 4 of 25 by confidence. Each clause shows the matched GDPR article and the passage the engine used.
 If you would like further details on any of the third parties your personal data is “sold” to or “shared” with, would like to know the purpose of their data processing, the manner in which data is processed, or how you can communicate with such third party to exercise your data privacy rights, please contact dpo@adyen.com, or lgpd@adyen.com if you are located in Brazil.
-Art.5(1)(b) Purpose Limitation confidence 0.67
+Art.13/14 Right to be Informed confidence 0.67
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
-If you have enabled the Global Privacy Control mechanism on your browser, device, or platform, you will automatically be opted out of any “sharing” when you use our website.
-Art.7 Consent + Art.5(1)(a) Transparency confidence 0.62
-Retrieved context: [GDPR Art. 7] Conditions for consent It shall be as easy to withdraw as to give consent. 8. When assessing whether consent is freely given, utmost account shall be taken of whether, inter alia, the performance of a contract, including the provision of a service, is conditional on consent to the proc...
 Where necessary, we will disclose your information to our service providers and professional advisers (e.g.
-Art.5(1)(b) Purpose Limitation + Art.28 confidence 0.62
+Art.5(1)(b) Purpose Limitation confidence 0.62
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (6) processed in a manner that ensures appropriate security of the personal data, including protection against unauthorised or unlawful processing and against accidental loss, destruction or damage, using appropriate technical or organ...
 We may also disclose information with your permission (such as if we wish to disclose your details with another group company for their recruitment purposes).
-Art.5(1)(b) Purpose Limitation + Art.28 confidence 0.61
+Art.7 Consent confidence 0.61
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
+We reserve the right to use de-identified or aggregated data for any purpose without limitation, and we will not attempt to re-identify the information.
+Art.5(1)(b) Purpose Limitation confidence 0.59
+Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data (5) kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed; personal data may be stored for longer periods insofar as the personal data wi...
 
 ##### Cleared clauses · what TermsGuard reads as protective
-Top 4 of 14 by confidence. These are the clauses the engine read as GDPR-compliant.
+Top 4 of 13 by confidence. These are the clauses the engine read as GDPR-compliant.
 Right to deletion: You may be entitled to request that we delete the personal data that we have collected from you.
 Art.17 Right to Erasure confidence 0.83
 Retrieved context: [GDPR Art. 17] Right to erasure (‘right to be forgotten’) (4) the personal data have been unlawfully processed; (5) the personal data have to be erased for compliance with a legal obligation in Union or Member State law to which the controller is subject; (6) the personal data have been collected in...
@@ -4570,11 +4764,16 @@ Art.5(1)(a) Transparency confidence 0.63
 Retrieved context: [GDPR Art. 5] Principles relating to processing of personal data 1. Personal data shall be: (1) processed lawfully, fairly and in a transparent manner in relation to the data subject (‘lawfulness, fairness and transparency’); (2) collected for specified, explicit and legitimate purposes and not furt...
 
 ##### Overall analysis
-The engine analysed 92 clauses, flagged 28, and cleared 14, with a mean flagged-clause confidence of 0.51. The flagged clauses focus on third-party sharing, processing purposes, service providers, professional advisers, and recruitment disclosures. The cleared clauses cover deletion rights, consent withdrawal, and a table summarising data categories disclosed to service providers and third parties. The policy therefore states several data subject rights and disclosure categories, while the flagged set concentrates on the scope and conditions of those disclosures.
-[auto-filed as T-0043 - pass --task next time to group it]
+The policy analyzes 92 clauses with 25 flagged and 13 cleared. Flagged clauses concern disclosure to third parties, recruitment sharing with group companies, and unrestricted use of de-identified or aggregated data. Cleared clauses cover rights to erasure, consent withdrawal, and a transparency table summarizing data categories shared with service providers and other third parties.
+
+##### What changed since last run
+Score is unchanged at 0.51 . The flagged-clause count moved by -3, the cleared-clause count by -1; the two changes cancelled in the score mean.
+GDPR articles newly appearing in the flagged set: Art.13/14, Art.44, Art.5(1)(e) GDPR articles no longer in the flagged set: Art.8
+The cleared-clause set lost: Art.5(1)(c)
+Verdict: the score did not move, but the flagged set grew. The engine is reading more clauses as concerning than before, just with similar confidence.
 
 ##### Notes and caveats
-50 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
+54 clauses were left uncertain. They sit between the fair and unfair reference sets and the engine did not commit.
 The verification model is not configured for this corpus run. Cosine similarity + GDPR-article retrieval are the only signals.
 This is a measurement of the published policy text, not the company's actual data-handling practice. The policy can be more or less protective than the practice.
 Latest diff
