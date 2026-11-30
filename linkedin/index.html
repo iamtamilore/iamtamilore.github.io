@@ -9,9 +9,55 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/assets/css/design-system.css">
+<style>
+.linkedin-guide .episode-video {
+  max-width: min(320px, 86vw);
+  aspect-ratio: 9 / 16;
+  margin: 1.25rem auto;
+  border-radius: 12px;
+  overflow: hidden;
+  object-fit: contain;
+  display: block;
+  width: 100%;
+}
+.linkedin-guide .episode-video video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.linkedin-guide .watch-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin: var(--space-5) 0;
+}
+.linkedin-guide .pipeline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-5) 0;
+  font: var(--text-xs)/1.4 ui-monospace, "Cascadia Code", "Source Code Pro", monospace;
+}
+.linkedin-guide .pipeline-strip span {
+  border: 1px solid var(--border);
+  padding: var(--space-2);
+  border-radius: 6px;
+}
+.linkedin-guide .pipeline-strip .gate {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+@media (max-width: 640px) {
+  .linkedin-guide .topbar { padding-bottom: 0; }
+  .linkedin-guide .wrap { padding-top: 0; }
+  .linkedin-guide .rule { margin-top: 0; }
+}
+</style>
 <link rel="canonical" href="https://iamtamilore.github.io/linkedin/">
 </head>
-<body>
+<body class="linkedin-guide">
 <div class="topbar"><a href="/linkedin/">LinkedIn 365</a></div>
 <main class="wrap">
   <hr class="rule">

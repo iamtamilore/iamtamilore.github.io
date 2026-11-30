@@ -9,9 +9,55 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/assets/css/design-system.css">
+<style>
+.linkedin-guide .episode-video {
+  max-width: min(320px, 86vw);
+  aspect-ratio: 9 / 16;
+  margin: 1.25rem auto;
+  border-radius: 12px;
+  overflow: hidden;
+  object-fit: contain;
+  display: block;
+  width: 100%;
+}
+.linkedin-guide .episode-video video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.linkedin-guide .watch-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin: var(--space-5) 0;
+}
+.linkedin-guide .pipeline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-5) 0;
+  font: var(--text-xs)/1.4 ui-monospace, "Cascadia Code", "Source Code Pro", monospace;
+}
+.linkedin-guide .pipeline-strip span {
+  border: 1px solid var(--border);
+  padding: var(--space-2);
+  border-radius: 6px;
+}
+.linkedin-guide .pipeline-strip .gate {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+@media (max-width: 640px) {
+  .linkedin-guide .topbar { padding-bottom: 0; }
+  .linkedin-guide .wrap { padding-top: 0; }
+  .linkedin-guide .rule { margin-top: 0; }
+}
+</style>
 <link rel="canonical" href="https://iamtamilore.github.io/linkedin/day-002/">
 </head>
-<body>
+<body class="linkedin-guide">
 <div class="topbar"><a href="/linkedin/">LinkedIn 365</a></div>
 <main class="wrap">
   <hr class="rule">
@@ -19,20 +65,30 @@
   <h1>Day 002: a missing image must stop the build</h1>
   <p class="lede">The episode looked finished, but most planned moments had no approved image. The build continued anyway.</p>
 
-<figure>
+<figure class="episode-video">
   <video controls poster="/products/channels/posters/ep_obanai.jpg" preload="metadata">
     <source src="/products/channels/zenpai/ep_obanai.mp4" type="video/mp4">
-    Your browser cannot play the published episode. Watch it on YouTube: https://www.youtube.com/shorts/WrPIViUJGeo
+    Your browser cannot play the published episode.
   </video>
   <figcaption>OBANAI, a different episode built by the same production system.</figcaption>
 </figure>
+<div class="watch-strip">
+  <a class="cta cta-ghost" href="https://www.youtube.com/shorts/WrPIViUJGeo" target="_blank" rel="noopener">Watch on YouTube</a>
+</div>
 <section>
-  <h2>The failure</h2>
-  <p>Only 3 of 16 planned moments had an approved image. The build still reached render. A later content-hash inspection found 16 distinct source images, and one frame showed the wrong character.</p>
+  <h2>What you just watched</h2>
+  <ul>
+    <li>The episode looked finished.</li>
+    <li>Most planned moments had no approved image.</li>
+    <li>One frame showed the wrong character.</li>
+  </ul>
 </section>
 <section>
-  <h2>The rule now</h2>
-  <p>Missing image -> BUILD REFUSED. The build stops before rendering when any planned moment lacks an approved image.</p>
+  <h2>The build path</h2>
+  <div class="pipeline-strip" aria-label="Eight-stage build pipeline">
+    <span>SOURCE</span><span>PREFILTER</span><span>ROTCHECK</span><span>PREFILTER</span><span>SELECT</span><span>CROP</span><span class="gate">VERIFY</span><span>BUILD</span>
+  </div>
+  <p>Coverage checks stop a build when a planned moment has no approved image. Provenance checks stop it when a frame comes from the wrong source.</p>
 </section>
 <section>
   <h2>Published proof</h2>
