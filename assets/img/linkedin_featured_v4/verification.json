@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "generator_assertions": "strict x=120..1080 bounds; assert not boxes_overlap across pairwise text runs, lines, and drawable boxes; text/line cross-overlap",
+  "cards": [
+    {
+      "file": "linkedin-featured-portfolio-v4.png",
+      "size": [
+        1200,
+        627
+      ],
+      "format": "PNG",
+      "orange_pixels": 2604,
+      "ocr_required": [
+        "PUBLIC ENGINEERING INDEX",
+        "Portfolio",
+        "37",
+        "VERIFIED SYSTEMS",
+        "Every metric measured & dated",
+        "Video Pipeline",
+        "88 published videos",
+        "LLM Gateway",
+        "83,241 logged calls",
+        "87% F1 / -77% hallucination",
+        "measured systems"
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "linkedin-featured-cv-v4.png",
+      "size": [
+        1200,
+        627
+      ],
+      "format": "PNG",
+      "orange_pixels": 2082,
+      "ocr_required": [
+        "CURRICULUM VITAE",
+        "PDF",
+        "Taiwo Alabi",
+        "Backend & AI Systems",
+        "2-page engineering CV",
+        "Verified metrics & limits",
+        "MSc",
+        "NCI Dublin",
+        "Quality Analyst",
+        "Turing (Gemini)",
+        "Product & Data Intern",
+        "Huawei (10 mos)",
+        "Engineering Toolkit",
+        "Python",
+        "FastAPI",
+        "RAG",
+        "SQLite",
+        "Linux"
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "linkedin-featured-github-v4.png",
+      "size": [
+        1200,
+        627
+      ],
+      "format": "PNG",
+      "orange_pixels": 2640,
+      "ocr_required": [
+        "OPEN SOURCE",
+        "GitHub",
+        "12",
+        "PUBLIC REPOSITORIES",
+        "TermsGuard AI",
+        "GDPR RAG Verifier",
+        "Browser Orchestrator",
+        "Playwright",
+        "Clinical Retrieval",
+        "LangGraph + pgvector",
+        "Portfolio & Deterministic Gates"
+      ],
+      "status": "PASS"
+    }
+  ]
+}
