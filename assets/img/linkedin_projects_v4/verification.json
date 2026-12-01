@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "generator_assertions": "text runs, containers, and pairwise text/accent non-intersection",
+  "cards": [
+    {
+      "file": "linkedin-project-pipeline-v4.png",
+      "size": [
+        1200,
+        627
+      ],
+      "format": "PNG",
+      "ocr_required": [
+        "88",
+        "PUBLISHED VIDEOS",
+        "Zenpai",
+        "Forgotten Fronts",
+        "Proof Tested",
+        "SOURCE",
+        "SELECT",
+        "GATE",
+        "RENDER"
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "linkedin-project-gateway-v4.png",
+      "size": [
+        1200,
+        627
+      ],
+      "format": "PNG",
+      "ocr_required": [
+        "83,241",
+        "MODEL CALLS LOGGED",
+        "ROUTER",
+        "CACHE",
+        "SPEND CEILING",
+        "SQLITE LEDGER",
+        "append only",
+        "CONTROL PATH, NOT A MODEL",
+        "Verified ledger snapshot: 83,241 call rows"
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "linkedin-project-termsguard-v4.png",
+      "size": [
+        1200,
+        627
+      ],
+      "format": "PNG",
+      "ocr_required": [
+        "87%",
+        "F1 SCORE",
+        "102 hand-labelled clauses",
+        "We sell your personal data to third parties.",
+        "HIGH RISK",
+        "MODEL CHECKED",
+        "77%"
+      ],
+      "status": "PASS"
+    }
+  ]
+}
