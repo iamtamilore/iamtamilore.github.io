@@ -282,7 +282,7 @@ def main() -> None:
 <meta property="og:url" content="https://iamtamilore.github.io/work/">
 <meta property="og:title" content="Work index | Taiwo Alabi">
 <meta property="og:description" content="A complete, public-safe index of Taiwo Alabi's verified engineering systems, workflows, pipelines and research.">
-<meta property="og:image" content="https://iamtamilore.github.io/assets/img/site_card.jpg">
+<meta property="og:image" content="https://iamtamilore.github.io/assets/img/linkedin-featured-portfolio-v4.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
@@ -293,10 +293,13 @@ def main() -> None:
   <a href="/process/">process</a>
   <a href="/gallery/">gallery</a>
   <a href="/cv/">cv</a>
-  <a href="/products/">episodes</a>
+  <a href="/skim/">skim</a>
   <a href="/how/">how</a>
   <a href="/provenance/">logs</a>
   <a href="/tools/">tools</a>
+  <a href="/products/">episodes</a>
+  <a href="/channels/">channels</a>
+  <a href="/corpus/">corpus</a>
 </nav>
 <main class="wrap">
   <header style="padding-top: var(--space-16);">

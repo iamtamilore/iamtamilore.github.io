@@ -26,7 +26,7 @@ PROJECTS = [
          title="TermsGuard AI",
          desc="Reads the small print and flags what is unfair to you, showing the source "
               "passage behind every flag. Live on the internet.",
-         card="termsguard_card.jpg",
+         card="linkedin-project-termsguard-v4.png",
          published=True,
          blurb="grounding against hallucination",
          cmetric="grounded", clabel="shows the passage a flag came from, not an article it claims to quote",
@@ -95,7 +95,7 @@ PROJECTS = [
          title="Video Production Pipeline",
          desc="One pipeline builds every episode on three channels publishing at volume, and a "
               "gate refuses any episode that fails it. 70 videos public on YouTube.",
-         card="episode_pipeline_card.jpg",
+         card="linkedin-project-pipeline-v4.png",
          published=True,
          blurb="a gate that refuses the episode",
          cmetric="70 videos published", clabel="on YouTube across three channels, read from each channel's Shorts listing on 29 November 2026",
@@ -407,7 +407,13 @@ def write_404():
   <a href="/process/">process</a>
   <a href="/gallery/">gallery</a>
   <a href="/cv/">cv</a>
+  <a href="/skim/">skim</a>
+  <a href="/how/">how</a>
+  <a href="/provenance/">logs</a>
+  <a href="/tools/">tools</a>
   <a href="/products/">episodes</a>
+  <a href="/channels/">channels</a>
+  <a href="/corpus/">corpus</a>
 </nav>
 <main class="wrap">
   <header style="padding-top: var(--space-16)">

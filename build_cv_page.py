@@ -84,7 +84,7 @@ def main() -> None:
 <meta property="og:url" content="https://iamtamilore.github.io/cv/">
 <meta property="og:title" content="Agent Foundations CV | Taiwo Alabi">
 <meta property="og:description" content="Taiwo Alabi's application CV for Backend Engineer, Python, AI Engineering: Agent Foundations.">
-<meta property="og:image" content="https://iamtamilore.github.io/assets/img/site_card.jpg">
+<meta property="og:image" content="https://iamtamilore.github.io/assets/img/linkedin-featured-cv-v4.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
@@ -95,10 +95,13 @@ def main() -> None:
   <a href="/process/">process</a>
   <a href="/gallery/">gallery</a>
   <a href="/cv/" aria-current="page">cv</a>
-  <a href="/products/">episodes</a>
+  <a href="/skim/">skim</a>
   <a href="/how/">how</a>
   <a href="/provenance/">logs</a>
   <a href="/tools/">tools</a>
+  <a href="/products/">episodes</a>
+  <a href="/channels/">channels</a>
+  <a href="/corpus/">corpus</a>
 </nav>
 <main class="cv-wrap">
   <div class="cv-actions">

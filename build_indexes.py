@@ -64,7 +64,13 @@ def page(title: str, description: str, active: str, body: str, path: str = "") -
   <a href="/process/"{' aria-current="page"' if active == 'process' else ''}>process</a>
   <a href="/gallery/"{' aria-current="page"' if active == 'gallery' else ''}>gallery</a>
   <a href="/cv/">cv</a>
+  <a href="/skim/">skim</a>
+  <a href="/how/">how</a>
+  <a href="/provenance/">logs</a>
+  <a href="/tools/">tools</a>
   <a href="/products/">episodes</a>
+  <a href="/channels/">channels</a>
+  <a href="/corpus/">corpus</a>
 </nav>
 <main class="wrap">
   <header style="padding-top: var(--space-16)">
