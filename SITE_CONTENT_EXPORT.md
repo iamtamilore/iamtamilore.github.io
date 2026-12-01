@@ -1,7 +1,7 @@
 # Full site content export, all live pages
 
 
-Generated on 2026-11-30 directly from the built HTML in this repo, which is the source of truth for what's actually live. This is a snapshot: regenerate it with `python3 extract_site_content.py` after any copy change.
+Generated on 2026-12-01 directly from the built HTML in this repo, which is the source of truth for what's actually live. This is a snapshot: regenerate it with `python3 extract_site_content.py` after any copy change.
 
 
 ---
@@ -290,9 +290,11 @@ cost, and refuses the episode with a non-zero exit if any fails.
 Result: 70 videos public on three YouTube channels on 29 November
 2026, 5 more scheduled, every one through the same gates. The gate earns
 its place: on 22 October 2026 a GOJO episode built and looked finished,
-the selector had written verdicts for only 3 of 16 needs, and the
-builder repeated three stills across sixteen shots. Nothing in the
-pipeline noticed. A person looking at the frames did.
+although the selector had written verdicts for only 3 of 16 required
+needs, so the build still reached render with most planned moments
+unresolved. Later content-hash inspection found 16 distinct source
+images, and a person reviewing the frames found one frame showing the
+wrong character.
 Limit: The video count is not an audience measure. The gates have
 thresholds but no measured pass rate, the visual check is one model call
 on a clip and can come back incomplete, and the channel subject plans
@@ -300,7 +302,7 @@ are hand-maintained. Nothing here has been independently audited.
 
 ### Evaluation and Quality
 Engineering
-Turing, Remote (Dublin) : Apr 2026 to May 2026 AI Quality Analyst, Google Gemini evaluation
+Turing, Remote (Dublin) : Jan 2026 to Mar 2026 AI Quality Analyst, Google Gemini evaluation
 programme
 Measured the quality of Google Gemini responses on personalization
 features.
@@ -328,8 +330,8 @@ write-up](https://iamtamilore.github.io/p/image-qa/)
 ### Professional Experience
 Huawei Technologies (via RGS), Globacom Telecommunications
 department, Lagos
-Data Analyst Intern, then Data Specialist : Mar 2025
-to Dec 2025, internship extended by the team
+Data Analyst Intern / Data Specialist : Summer 2024
+and Summer 2025, 10 months total
 Worked with stakeholders to identify data and reporting
 requirements, turning raw data into relevant and meaningful
 insights.
@@ -4850,6 +4852,54 @@ Real channel numbers, for calibration: 379 subscribers, 26 videos, best one 1,94
 Email me Full run log
 - LINK: [Email me](mailto:newalabitaiwo625@gmail.com)
 - LINK: [Full run log](/provenance/)
+
+---
+
+## PAGE: /linkedin/day-002/
+
+- LINK: [LinkedIn 365](/linkedin/)
+LINKEDIN 365 / DAY 002 / 365
+
+## Day 002: a missing image must stop the build
+The episode looked finished, but most planned moments had no approved image. The build continued anyway.
+- LINK: [Watch on YouTube](https://www.youtube.com/shorts/WrPIViUJGeo)
+
+### What you just watched
+The episode looked finished.
+Most planned moments had no approved image.
+One frame showed the wrong character.
+
+### The build path
+Coverage checks stop a build when a planned moment has no approved image. Provenance checks stop it when a frame comes from the wrong source.
+
+### Published proof
+The Obanai episode was built by the same production system. Watch the episode and follow the build guide.
+Play the episode
+- LINK: [Play the episode](/products/channels/zenpai/ep_obanai.mp4)
+- LINK: [All LinkedIn 365 guides](/linkedin/)
+- LINK: [Portfolio](/)
+- LINK: [newalabitaiwo625@gmail.com](mailto:newalabitaiwo625@gmail.com)
+
+---
+
+## PAGE: /linkedin/
+
+- LINK: [LinkedIn 365](/linkedin/)
+LINKEDIN 365 / 365 DAYS / BUILDING IN PUBLIC
+
+## LinkedIn 365: building the episode pipeline in public
+One engineering decision each day, with the failure, the change, and the evidence.
+
+### Series guides
+Day 002: a missing image must stop the build
+- LINK: [Day 002: a missing image must stop the build](/linkedin/day-002/)
+
+### Previous post
+Day 001 on LinkedIn
+- LINK: [Day 001 on LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7532653047034900480/)
+- LINK: [All LinkedIn 365 guides](/linkedin/)
+- LINK: [Portfolio](/)
+- LINK: [newalabitaiwo625@gmail.com](mailto:newalabitaiwo625@gmail.com)
 
 ---
 
