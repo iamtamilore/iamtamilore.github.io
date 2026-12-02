@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 003: catch drifted campaign images before publishing | Taiwo Alabi</title>
+<meta name="description" content="A plain-English guide to the automated image quality gate, its measured results, and its current limit.">
+<script>document.documentElement.setAttribute("data-theme",localStorage.getItem("tw-theme")||"g5")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/assets/css/design-system.css">
+<style>
+.linkedin-guide .episode-video {
+  max-width: min(320px, 86vw);
+  aspect-ratio: 9 / 16;
+  margin: 1.25rem auto;
+  border-radius: 12px;
+  overflow: hidden;
+  object-fit: contain;
+  display: block;
+  width: 100%;
+}
+.linkedin-guide .episode-video video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.linkedin-guide .watch-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin: var(--space-5) 0;
+}
+.linkedin-guide .pipeline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-5) 0;
+  font: var(--text-xs)/1.4 ui-monospace, "Cascadia Code", "Source Code Pro", monospace;
+}
+.linkedin-guide .pipeline-strip span {
+  border: 1px solid var(--border);
+  padding: var(--space-2);
+  border-radius: 6px;
+}
+.linkedin-guide .pipeline-strip .gate {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+@media (max-width: 640px) {
+  .linkedin-guide .topbar { padding-bottom: 0; }
+  .linkedin-guide .wrap { padding-top: 0; }
+  .linkedin-guide .rule { margin-top: 0; }
+}
+</style>
+<link rel="canonical" href="https://iamtamilore.github.io/linkedin/day-003/">
+</head>
+<body class="linkedin-guide">
+<div class="topbar"><a href="/linkedin/">LinkedIn 365</a></div>
+<main class="wrap">
+  <hr class="rule">
+  <p class="eyebrow">LINKEDIN 365 / DAY 003 / 365</p>
+  <h1>Day 003: catch drifted campaign images before publishing</h1>
+  <p class="lede">AI image generators can drift on a brand's colours and details. I built a gate that checks for that drift before an image is published.</p>
+
+<section>
+  <h2>The problem</h2>
+  <p>Generated images can quietly change a brand's colours and details from one shot to the next. The result can look finished while failing the campaign's visual rules.</p>
+</section>
+<section>
+  <h2>The gate</h2>
+  <p>The gate uses frozen ResNet50 Siamese features. Its decision threshold was tuned on validation data only, then the gate was tested on 90 sealed pairs.</p>
+</section>
+<section>
+  <h2>Measured result</h2>
+  <div class="anchor">
+    <div class="anchor-num">82%</div>
+    <div class="anchor-label">of bad outputs caught, with zero false alarms</div>
+  </div>
+  <div class="pipeline-strip" aria-label="Quality gate comparison">
+    <span class="gate">SIAMESE GATE · F1 0.90 · RECALL 0.82</span>
+    <span>PIXEL DIFF · F1 0.59 · RECALL 0.42</span>
+    <span>KNN BASELINE · F1 0.26</span>
+  </div>
+  <p>The test used 90 sealed pairs. McNemar's test against pixel difference returned p = 0.19, so 90 pairs cannot rule out luck.</p>
+</section>
+<section>
+  <h2>Current limit</h2>
+  <p>The sample is too small to settle the statistical advantage. The next step is a larger sealed test set, with the same validation-only tuning rule.</p>
+</section>
+
+  <div class="endnav">
+    <a class="cta cta-ghost" href="/linkedin/">All LinkedIn 365 guides</a>
+    <a class="cta cta-ghost" href="/">Portfolio</a>
+  </div>
+  <footer><div>Taiwo Alabi &middot; <a href="mailto:newalabitaiwo625@gmail.com">newalabitaiwo625@gmail.com</a></div></footer>
+</main>
+</body>
+</html>

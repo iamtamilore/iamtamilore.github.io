@@ -133,6 +133,40 @@ def build() -> dict[str, str]:
 </section>
 """,
     )
+    day003 = PAGE.format(
+        title="Day 003: catch drifted campaign images before publishing",
+        description="A plain-English guide to the automated image quality gate, its measured results, and its current limit.",
+        path="/linkedin/day-003/",
+        eyebrow="DAY 003 / 365",
+        lede="AI image generators can drift on a brand's colours and details. I built a gate that checks for that drift before an image is published.",
+        content="""
+<section>
+  <h2>The problem</h2>
+  <p>Generated images can quietly change a brand's colours and details from one shot to the next. The result can look finished while failing the campaign's visual rules.</p>
+</section>
+<section>
+  <h2>The gate</h2>
+  <p>The gate uses frozen ResNet50 Siamese features. Its decision threshold was tuned on validation data only, then the gate was tested on 90 sealed pairs.</p>
+</section>
+<section>
+  <h2>Measured result</h2>
+  <div class="anchor">
+    <div class="anchor-num">82%</div>
+    <div class="anchor-label">of bad outputs caught, with zero false alarms</div>
+  </div>
+  <div class="pipeline-strip" aria-label="Quality gate comparison">
+    <span class="gate">SIAMESE GATE · F1 0.90 · RECALL 0.82</span>
+    <span>PIXEL DIFF · F1 0.59 · RECALL 0.42</span>
+    <span>KNN BASELINE · F1 0.26</span>
+  </div>
+  <p>The test used 90 sealed pairs. McNemar's test against pixel difference returned p = 0.19, so 90 pairs cannot rule out luck.</p>
+</section>
+<section>
+  <h2>Current limit</h2>
+  <p>The sample is too small to settle the statistical advantage. The next step is a larger sealed test set, with the same validation-only tuning rule.</p>
+</section>
+""",
+    )
     index = PAGE.format(
         title="LinkedIn 365: building the episode pipeline in public",
         description="A series of linked build decisions, failures, and published proof from the short-form episode pipeline.",
@@ -144,6 +178,7 @@ def build() -> dict[str, str]:
   <h2>Series guides</h2>
   <ul>
     <li><a href="/linkedin/day-002/">Day 002: a missing image must stop the build</a></li>
+    <li><a href="/linkedin/day-003/">Day 003: catch drifted campaign images before publishing</a></li>
   </ul>
 </section>
 <section>
@@ -154,6 +189,7 @@ def build() -> dict[str, str]:
     )
     outputs = {
         ROOT / "linkedin/day-002/index.html": day002,
+        ROOT / "linkedin/day-003/index.html": day003,
         ROOT / "linkedin/index.html": index,
     }
     for path, content in outputs.items():
@@ -164,6 +200,10 @@ def build() -> dict[str, str]:
             "guide_revision": hashlib.sha256(day002.encode("utf-8")).hexdigest(),
             "episode_video_id": OBANAI_VIDEO_ID,
             "episode_asset": OBANAI_VIDEO,
+        },
+        "day_003": {
+            "guide_revision": hashlib.sha256(day003.encode("utf-8")).hexdigest(),
+            "fact_id": "linkedin.story.image_qa",
         },
         "series_revision": hashlib.sha256(index.encode("utf-8")).hexdigest(),
     }

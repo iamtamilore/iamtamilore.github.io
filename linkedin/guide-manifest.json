@@ -4,5 +4,9 @@
     "episode_video_id": "WrPIViUJGeo",
     "guide_revision": "8461b35e259647ebceb07509213d61a666b4e43debc11fad996cd0b5bad3d66c"
   },
-  "series_revision": "7a9e4531c3195a11ed9a12134a645d2a5637a461e7828cbcb26d1807ae29b131"
+  "day_003": {
+    "fact_id": "linkedin.story.image_qa",
+    "guide_revision": "9fcc71b1ac0c93c4be308272000ff5679c9989526b1eec2251cce679cc37588d"
+  },
+  "series_revision": "6ebd415845680ca7bfa05b27fdc00b7741a22092c4223e9236522a657b2082f1"
 }
