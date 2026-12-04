@@ -61,8 +61,8 @@ PROJECTS = [
          card="care_agent.jpg",
          published=True,
          blurb="the confidence gate",
-         cmetric="escalates", clabel="below 0.55 a human decides. 95.2% on the 40 of 42 it routed",
-         cdesc="The decision was the gate, not the classifier. Below 0.55 it escalates to\n"
+         cmetric="escalates", clabel="below 0.40 a human decides. 95.2% on the 40 of 42 it routed",
+         cdesc="The decision was the gate, not the classifier. Below 0.40 it escalates to\n"
                "        a human rather than forcing a label, and I report the lower automation\n"
                "        rate that produces.",
          clive=False, ccta=None,
@@ -169,10 +169,10 @@ def resource_strip(slug):
 # hiding it here while the CV states a different number would read as evasive.
 METRICS = {
  "image-qa": ["precision 1.00", "0 false passes in 90 sealed pairs", "133ms per image"],
- "care-agent": ["escalates rather than guesses, below 0.55",
+ "care-agent": ["escalates rather than guesses, below 0.40",
                 "95.2% on 40 of 42 held-out tickets",
                 "2 manual processes replaced"],
- "termsguard": ["citations always real, never invented", "grounded in 4,527 indexed GDPR clauses",
+ "termsguard": ["citations always real, never invented", "grounded in 550 indexed GDPR clauses",
                 "latency 28s to under 10s"],
  "clinical-rag": ["0 of 30 attempts to leak data succeeded", "every access logged",
                    "scoped by patient before ranking"],

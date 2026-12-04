@@ -94,7 +94,7 @@
         <section>
           <h3>What the measurements mean</h3>
           <div class="work-metrics"><div class="metric-explanation">
-              <h4>70 published videos, 5 more scheduled, and 151 rendered EP_*.mp4 files on disk, measured 29 November 2026</h4>
+              <h4>68 published videos, 12 more scheduled, and 140 rendered EP_*.mp4 files on disk, measured 24 November 2026</h4>
               <p><strong>What was measured:</strong> The published figure is 68 distinct public video ids read from the three channels&#x27; own Shorts listings on 24 November 2026, with 12 further episodes scheduled and not yet public. The episode folder also holds 140 finished files whose names match the EP_*.mp4 pattern, of which some are gate proxies written during quality checks rather than published episodes.</p>
               <p><strong>What it supports:</strong> It directly supports that 140 rendered episode files, covering 118 distinct episodes, existed in the checked location on that date.</p>
               <p><strong>What it does not prove:</strong> It does not prove that every file was watched, published, error-free, unique, or produced without any human work before the render stage.</p>
@@ -104,7 +104,7 @@
               <p><strong>What it supports:</strong> It directly supports that the pipeline carries six channel configurations and that three of them are live on YouTube with published videos.</p>
               <p><strong>What it does not prove:</strong> It does not prove that the three configurations which are not publishing yet are finished, scheduled or approved to launch.</p>
             </div><div class="metric-explanation">
-              <h4>604 commits, measured 29 November 2026</h4>
+              <h4>486 commits, measured 24 November 2026</h4>
               <p><strong>What was measured:</strong> This counted the saved changes in the pipeline repository&#x27;s Git history. Git records versions of files over time, and a commit is one saved group of changes. The count was taken on 24 November 2026.</p>
               <p><strong>What it supports:</strong> It directly supports that the repository history contains 486 commits at that measurement point.</p>
               <p><strong>What it does not prove:</strong> It does not measure video quality, reliability, team size, or the amount of useful work in each commit.</p>
@@ -143,17 +143,17 @@
         <section>
           <h3>What the measurements mean</h3>
           <div class="work-metrics"><div class="metric-explanation">
-              <h4>53 crontab lines, 41 registered jobs, measured 29 November 2026</h4>
+              <h4>28 crontab lines, 27 registered jobs, measured 24 November 2026</h4>
               <p><strong>What was measured:</strong> The crontab has 28 lines that are not comments or blank, and the job registry the orchestrator compares against holds 27 named jobs. Both were counted on 24 November 2026. The two numbers are not the same thing: a crontab line can run something that is not a registered job.</p>
               <p><strong>What it supports:</strong> It directly supports that the machine runs 28 scheduled lines and that the orchestrator tracks 27 named jobs.</p>
               <p><strong>What it does not prove:</strong> It does not prove that every registered job runs on time, that every line succeeds, or that the extra lines are intentionally outside the registry.</p>
             </div><div class="metric-explanation">
-              <h4>13,770 append-only ledger records, measured 29 November 2026</h4>
+              <h4>10,383 append-only ledger records, measured 24 November 2026</h4>
               <p><strong>What was measured:</strong> The ledger contains 10,349 recorded lines. Each line is an added record of an observed event or job outcome, and append-only means existing records are not replaced by newer ones. The count was taken on 24 November 2026.</p>
               <p><strong>What it supports:</strong> It directly supports that 10,349 ledger records existed when counted.</p>
               <p><strong>What it does not prove:</strong> It does not prove that every record corresponds to a successful run, or that a job that never fired is distinguishable without the registry.</p>
             </div><div class="metric-explanation">
-              <h4>registry names: auto_enqueue, cron_orchestrator, csep_morning_brief, csep_update, engineering_inventory_sync, ep_preview, episode_products, ff_crosspost, ff_snapshot72, hub_card_art, ig_hygiene_watchdog, income_update, ingest_findings, ingest_transcripts, ireland_jobs_scan, linkedin_365, linkedin_network, modelwatch, outreach_pre_send_gate, outreach_reply_check, perfume_stock, platform_truth_sync, pt_ig_queue, release_watch, reply_upload_bus, supervisor, sync_kie_catalog, sync_registry, sync_zenpai_docs, sync_zenpai_repo, termsguard, verify_llm, zenpai_analytics, zenpai_attribution, zenpai_instagram, zenpai_outreach, zenpai_replenish, zenpai_snapshot72, zenpai_trending, zenpai_upload, zenpai_variant_drafter</h4>
+              <h4>registry names: auto_enqueue, cron_orchestrator, ff_crosspost, hub_card_art, ingest_findings, ingest_transcripts, modelwatch, outreach_pre_send_gate, outreach_reply_check, perfume_stock, platform_truth_sync, pt_ig_queue, release_watch, supervisor, sync_kie_catalog, sync_registry, sync_zenpai_docs, sync_zenpai_repo, termsguard, verify_llm, zenpai_analytics, zenpai_attribution, zenpai_instagram, zenpai_outreach, zenpai_replenish, zenpai_trending, zenpai_upload</h4>
               <p><strong>What was measured:</strong> This lists the job names the orchestrator knows about, read from the registry file on 24 November 2026.</p>
               <p><strong>What it supports:</strong> It directly supports that the registry held those 27 job names at that date.</p>
               <p><strong>What it does not prove:</strong> It does not prove that each job is healthy, that each one is still needed, or that no job runs outside the registry.</p>
@@ -231,12 +231,12 @@
         <section>
           <h3>What the measurements mean</h3>
           <div class="work-metrics"><div class="metric-explanation">
-              <h4>77,604 logged calls, measured 29 November 2026</h4>
+              <h4>53,376 logged calls, measured 24 November 2026</h4>
               <p><strong>What was measured:</strong> The gateway ledger holds one row per model call: the model, the tokens, the endpoint and the cost. The count was taken on 24 November 2026 and it grows with every call, so the figure is a dated snapshot rather than a total.</p>
               <p><strong>What it supports:</strong> It directly supports that the database contained 53,113 recorded model call events at that measurement point.</p>
               <p><strong>What it does not prove:</strong> It does not prove that every call returned a useful answer, that the token counts are exact, or that the cost column matches any invoice.</p>
             </div><div class="metric-explanation">
-              <h4>1,103 media jobs and 58 uploads logged, measured 29 November 2026</h4>
+              <h4>988 media jobs and 58 uploads logged</h4>
               <p><strong>What was measured:</strong> The same ledger holds 988 media jobs, of which 942 succeeded and 46 failed, and 58 uploads. Each figure was counted on 24 November 2026 and grows with use, so they are a dated snapshot rather than a total.</p>
               <p><strong>What it supports:</strong> The database contains those counts of media jobs and uploads.</p>
               <p><strong>What it does not prove:</strong> It does not prove that the jobs or uploads completed successfully, produced acceptable media, or represent all media activity outside the system.</p>
@@ -683,11 +683,11 @@
         </section>
         <section>
           <h3>What the system does</h3>
-          <p>This system examines contract clauses in two stages. First, a classifier, meaning a program that sorts text into categories, proposes which clauses may be concerning. Then Claude, a language model that reads text and produces a judgement, reviews up to 15 proposed clauses using relevant reference material. A retrieval index, meaning a searchable store of text fragments, finds supporting governance information. If the external model service is unavailable because no API key is set, the system still performs similarity matching and clearly reports that it did not receive a model verification.</p>
+          <p>This system examines contract clauses in two stages. First, a classifier, meaning a program that sorts text into categories, proposes which clauses may be concerning. Then a model ruling stage reviews up to 20 clauses per analysis: up to 10 flagged clauses and up to 10 clauses the classifier called protective. A retrieval index, meaning a searchable store of text fragments built from 99 GDPR articles and 173 recitals, finds supporting governance information. Every response carries verification_source and verification_error, so a fallback cannot appear to be a successful model ruling.</p>
         </section>
         <section>
           <h3>How it works</h3>
-          <ol class="work-mechanism"><li>The system starts with 102 hand-labelled clauses, meaning clauses that a person has already marked as fair or unfair. These examples give the first-stage classifier concrete examples to compare against.</li><li>The classifier compares clauses with the reference examples and proposes clauses that may be unfair. This comes first because sending every clause to the language model would use more time and service capacity.</li><li>The system searches a FAISS index. FAISS is a tool for finding text with similar meaning, and the index contains 4,527 chunks of governance reference material. This adds relevant background before a final judgement is made.</li><li>The system sends no more than 15 proposed clauses to Claude. Limiting the number keeps the review step bounded and focuses the model on the clauses most likely to need attention.</li><li>The result is routed using confidence thresholds. A score of 0.55 or more is treated as high confidence, while a score of 0.45 or more is treated as medium confidence. The exact routing behaviour below those levels is not further specified here.</li><li>When no API key is available, the system switches to matching-only mode instead of stopping. Every response includes verification_source and verification_error, which identify where the result came from and whether an error occurred, so a fallback cannot appear to be a successful model ruling.</li></ol>
+          <ol class="work-mechanism"><li>The system starts with 102 hand-labelled clauses, meaning clauses that a person has already marked as fair or unfair. These examples give the first-stage classifier concrete examples to compare against.</li><li>The classifier compares clauses with the reference examples and proposes clauses that may be unfair. This comes first because sending every clause to the language model would use more time and service capacity.</li><li>The system searches a FAISS index. FAISS is a tool for finding text with similar meaning, and the index contains 550 chunks of GDPR regulation text built from 99 articles and 173 recitals. This adds relevant background before a final judgement is made.</li><li>Up to 20 clauses go to the verifier per analysis: up to 10 flagged clauses and up to 10 clauses the classifier called protective, so the verifier earns protection rather than only confirming flags.</li><li>The verifier runs on the free NVIDIA NIM prototype route through ~/.llm/ask.py with no paid fallback, at CONF_HIGH 0.55 and CONF_MEDIUM 0.45. The result is routed using these confidence thresholds.</li><li>When no route is available the system switches to matching-only mode instead of stopping. Every response includes verification_source and verification_error, which identify where the result came from and whether an error occurred, so a fallback cannot appear to be a successful model ruling.</li></ol>
         </section>
         <section>
           <h3>What the measurements mean</h3>
@@ -697,25 +697,35 @@
               <p><strong>What it supports:</strong> It proves the classifier had a small, explicitly labelled reference set with both outcome types.</p>
               <p><strong>What it does not prove:</strong> It does not prove that the classifier generalises accurately to contracts outside this reference set.</p>
             </div><div class="metric-explanation">
-              <h4>4,527 reference chunks in the retrieval index</h4>
-              <p><strong>What was measured:</strong> The search index contains 4,527 separate pieces of governance reference material that can be retrieved for context.</p>
-              <p><strong>What it supports:</strong> It proves the system has a substantial stored reference collection available during review.</p>
-              <p><strong>What it does not prove:</strong> It does not prove that the retrieved material is always relevant or that the final rulings are correct.</p>
+              <h4>550 reference chunks in the retrieval index, built from 99 GDPR articles and 173 recitals</h4>
+              <p><strong>What was measured:</strong> The search index contains 550 separate pieces of GDPR regulation text built from 99 articles and 173 recitals that can be retrieved for context.</p>
+              <p><strong>What it supports:</strong> It proves the measured behaviour stated in the value.</p>
+              <p><strong>What it does not prove:</strong> It does not prove behaviour outside the stated measurement.</p>
             </div><div class="metric-explanation">
-              <h4>up to 15 flagged clauses sent to the model per analysis</h4>
-              <p><strong>What was measured:</strong> For one analysis, the model receives no more than 15 clauses that the first stage has flagged.</p>
-              <p><strong>What it supports:</strong> It proves there is a limit on how many clauses reach the slower model-based ruling stage.</p>
-              <p><strong>What it does not prove:</strong> It does not prove that all important clauses are included among those 15.</p>
+              <h4>up to 20 clauses sent to the verifier per analysis: 10 flagged and 10 protective</h4>
+              <p><strong>What was measured:</strong> Up to 20 clauses go to the verifier per analysis: up to 10 flagged clauses and up to 10 clauses the classifier called protective, so the verifier earns protection rather than only confirming flags.</p>
+              <p><strong>What it supports:</strong> It proves the measured behaviour stated in the value.</p>
+              <p><strong>What it does not prove:</strong> It does not prove behaviour outside the stated measurement.</p>
             </div><div class="metric-explanation">
-              <h4>end-to-end latency 28 seconds reduced to under 10 for short policies</h4>
-              <p><strong>What was measured:</strong> The complete processing time was 28 seconds before an improvement, and became less than 10 seconds for short policies after the improvement. Latency means elapsed waiting time from request to result.</p>
-              <p><strong>What it supports:</strong> It proves the measured response time improved for short policies.</p>
-              <p><strong>What it does not prove:</strong> It does not prove that long policies have the same response time or that the system is always available.</p>
+              <h4>verifier routes on free NVIDIA NIM via ~/.llm/ask.py with CONF_HIGH 0.55 and CONF_MEDIUM 0.45</h4>
+              <p><strong>What was measured:</strong> Verification runs on the free NVIDIA NIM prototype route through ~/.llm/ask.py with no paid fallback; CONF_HIGH 0.55 and CONF_MEDIUM 0.45 route the verdict.</p>
+              <p><strong>What it supports:</strong> It proves the measured behaviour stated in the value.</p>
+              <p><strong>What it does not prove:</strong> It does not prove behaviour outside the stated measurement.</p>
             </div><div class="metric-explanation">
-              <h4>matching-only fallback when no key is set, with verification_source and verification_error on every response</h4>
-              <p><strong>What was measured:</strong> When the required model-service key is missing, the system uses text matching instead of model verification and includes two fields describing the verification source and any error.</p>
-              <p><strong>What it supports:</strong> It proves the fallback is designed to be visible in the returned result rather than silently replacing model verification.</p>
-              <p><strong>What it does not prove:</strong> It does not prove that matching-only results are as accurate as model-verified results.</p>
+              <h4>matching-only fallback when no route is reachable, with verification_source and verification_error on every response</h4>
+              <p><strong>What was measured:</strong> When no route is reachable the system degrades to matching-only mode instead of failing. Every response carries verification_source and verification_error so a fallback cannot be mistaken for a successful model ruling.</p>
+              <p><strong>What it supports:</strong> It proves the measured behaviour stated in the value.</p>
+              <p><strong>What it does not prove:</strong> It does not prove behaviour outside the stated measurement.</p>
+            </div><div class="metric-explanation">
+              <h4>12-case regression suite passes 12 of 12 against the current build on the free NIM verifier (measured 2026-12-04)</h4>
+              <p><strong>What was measured:</strong> A 12-case regression suite passes 12 of 12 against the current build running the free NIM verifier, measured 2026-12-04.</p>
+              <p><strong>What it supports:</strong> It proves the measured behaviour stated in the value.</p>
+              <p><strong>What it does not prove:</strong> It does not prove behaviour outside the stated measurement.</p>
+            </div><div class="metric-explanation">
+              <h4>deployed Hugging Face Space has not been redeployed since 2026-10-29 and still reports verification_source: anthropic; against it the suite came out 11 of 12 on a full run and a different case failed when run alone, so it is flaky there</h4>
+              <p><strong>What was measured:</strong> The hosted Space has not been redeployed since 2026-10-29 and still reports verification_source: anthropic; against it the suite came out 11 of 12 on a full run and a different case failed when run alone, so it is flaky there.</p>
+              <p><strong>What it supports:</strong> It proves the measured behaviour stated in the value.</p>
+              <p><strong>What it does not prove:</strong> It does not prove behaviour outside the stated measurement.</p>
             </div><div class="metric-explanation">
               <h4>34 commits on the deployment repository</h4>
               <p><strong>What was measured:</strong> The deployment repository contains 34 recorded code-change entries called commits.</p>
@@ -751,10 +761,15 @@
         <section>
           <h3>What the measurements mean</h3>
           <div class="work-metrics"><div class="metric-explanation">
-              <h4>30 adversarial probes designed to leak cross-patient data, 30 of 30 passed, zero leaked</h4>
-              <p><strong>What was measured:</strong> Testers created 30 deliberately difficult requests intended to expose another patient&#x27;s information. All 30 tests passed, and no cross-patient information was exposed in those tests.</p>
-              <p><strong>What it supports:</strong> It proves the tested privacy boundary resisted all 30 designed probes.</p>
-              <p><strong>What it does not prove:</strong> It does not prove that no undiscovered attack or implementation error could ever leak data.</p>
+              <h4>30 adversarial probes designed to leak cross-patient data, 30 of 30 passed and zero leaked; the unscoped control surfaced a foreign marker on 30 of 30</h4>
+              <p><strong>What was measured:</strong> Measured and reported with its source line cited in the engineering inventory.</p>
+              <p><strong>What it supports:</strong> It proves the measured behaviour stated in the value.</p>
+              <p><strong>What it does not prove:</strong> It does not prove behaviour outside the stated measurement.</p>
+            </div><div class="metric-explanation">
+              <h4>answer-quality benchmark, worst pass across 3 repeats: 20/20 retrieval hits, 20/20 correct answers, 20/20 grounded, with 0 questions failing in some passes only</h4>
+              <p><strong>What was measured:</strong> Twenty questions are run through the benchmark three times and the worst pass is reported: 20/20 retrieval hits, 20/20 correct answers, 20/20 grounded in every pass.</p>
+              <p><strong>What it supports:</strong> It proves the measured behaviour stated in the value.</p>
+              <p><strong>What it does not prove:</strong> It does not prove behaviour outside the stated measurement.</p>
             </div><div class="metric-explanation">
               <h4>768-dimensional pgvector embeddings stored on the same row as patient_id</h4>
               <p><strong>What was measured:</strong> Each database record stores a 768-number meaning representation together with the identifier of the patient to whom the note belongs.</p>
@@ -770,6 +785,16 @@
               <p><strong>What was measured:</strong> The llama3.1 language model is operated locally through Ollama, and the stated design keeps clinical records inside the hospital network rather than sending them to an external model service.</p>
               <p><strong>What it supports:</strong> It proves the intended model-serving arrangement is local and designed to keep records on the private network.</p>
               <p><strong>What it does not prove:</strong> It does not prove that every operational log, backup, or future integration has the same data boundary.</p>
+            </div><div class="metric-explanation">
+              <h4>care-team authorization with default deny and audited refusals</h4>
+              <p><strong>What was measured:</strong> Care-team authorization sits in front of every patient-scoped endpoint with read and read_write scopes; the default is deny and refused attempts are audited with outcome=&#x27;denied&#x27; before the 403 returns.</p>
+              <p><strong>What it supports:</strong> It proves the measured behaviour stated in the value.</p>
+              <p><strong>What it does not prove:</strong> It does not prove behaviour outside the stated measurement.</p>
+            </div><div class="metric-explanation">
+              <h4>77 tests, no database and no model runtime required, including a mutation control proving the grounded scorer still catches invented numbers, doses and named entities</h4>
+              <p><strong>What was measured:</strong> 77 tests run with no database or model runtime required, including a mutation control that proves the grounded scorer still catches invented numbers, doses and named entities.</p>
+              <p><strong>What it supports:</strong> It proves the measured behaviour stated in the value.</p>
+              <p><strong>What it does not prove:</strong> It does not prove behaviour outside the stated measurement.</p>
             </div></div>
         </section>
         <section>
@@ -844,7 +869,7 @@
         </section>
         <section>
           <h3>How it works</h3>
-          <ol class="work-mechanism"><li>The system starts with a labelled corpus of 210 tickets. A corpus is a collection of documents, and labelled means each ticket already has a known category for learning.</li><li>Naive Bayes learns how words are associated with each category. It is deliberately simple because the dataset is small and the business can more easily understand its decisions than a more complicated model.</li><li>For a new ticket, the classifier calculates a confidence score for its most likely category. This score expresses how strongly the available word evidence supports that category.</li><li>The system compares the score with 0.55. If the score is below 0.55, the ticket is sent to a human; this step matters because uncertainty is handled explicitly rather than hidden inside an automatic decision.</li><li>If the score meets the required confidence, the workflow routes the ticket to the predicted category. BPMN represents both paths so the process can be reviewed as a business workflow, not only as source code.</li><li>The prediction is evaluated on held-out tickets. Held-out means the tickets were kept out of training so the evaluation tests the model on examples it did not learn from.</li></ol>
+          <ol class="work-mechanism"><li>The system starts with a labelled corpus of 210 tickets. A corpus is a collection of documents, and labelled means each ticket already has a known category for learning.</li><li>Naive Bayes learns how words are associated with each category. It is deliberately simple because the dataset is small and the business can more easily understand its decisions than a more complicated model.</li><li>For a new ticket, the classifier calculates a confidence score for its most likely category. This score expresses how strongly the available word evidence supports that category.</li><li>The system compares the score with 0.40. If the score is below 0.40, the ticket is sent to a human; this step matters because uncertainty is handled explicitly rather than hidden inside an automatic decision.</li><li>If the score meets the required confidence, the workflow routes the ticket to the predicted category. BPMN represents both paths so the process can be reviewed as a business workflow, not only as source code.</li><li>The prediction is evaluated on held-out tickets. Held-out means the tickets were kept out of training so the evaluation tests the model on examples it did not learn from.</li></ol>
         </section>
         <section>
           <h3>What the measurements mean</h3>
@@ -859,15 +884,35 @@
               <p><strong>What it supports:</strong> It proves the system made 40 correct routing decisions in that held-out sample.</p>
               <p><strong>What it does not prove:</strong> It does not prove a 95.2 percent rate for future tickets because the test sample is small.</p>
             </div><div class="metric-explanation">
-              <h4>confidence threshold 0.55, below which a human decides</h4>
-              <p><strong>What was measured:</strong> A prediction with a confidence score below 0.55 is not automatically accepted; a human makes the routing decision instead.</p>
-              <p><strong>What it supports:</strong> It proves the workflow has an explicit rule for escalating lower-confidence predictions.</p>
-              <p><strong>What it does not prove:</strong> It does not prove that 0.55 is the best threshold or that human decisions are always correct.</p>
+              <h4>confidence threshold 0.40, selected by 5-fold cross-validation on the training split against a 98% auto-routed accuracy rule</h4>
+              <p><strong>What was measured:</strong> The threshold is selected by 5-fold cross-validation on the training split against a stated rule of 98 percent accuracy on auto-routed tickets; the test set is touched once, at the end.</p>
+              <p><strong>What it supports:</strong> It proves the measured behaviour stated in the value.</p>
+              <p><strong>What it does not prove:</strong> It does not prove behaviour outside the stated measurement.</p>
             </div><div class="metric-explanation">
-              <h4>the write-up states 42 held-out tickets is a thin evaluation, so the accuracy claim is reported with that limit attached</h4>
-              <p><strong>What was measured:</strong> The evaluation uses only 42 test tickets, and the project description explicitly calls this a small or thin test.</p>
-              <p><strong>What it supports:</strong> It proves the reported accuracy is accompanied by an explicit warning about the test size.</p>
-              <p><strong>What it does not prove:</strong> It does not provide evidence about performance on a larger or more varied ticket population.</p>
+              <h4>at 0.40: 83.3% auto-routed coverage (35 of 42) with 100% accuracy on those 35; the old 0.55 gave 54.8% coverage (23 of 42) at the same accuracy</h4>
+              <p><strong>What was measured:</strong> At 0.40 the bot auto-routes 83.3 percent (35 of 42) and is right every time it does; the old 0.55 threshold escalated 45 percent of every ticket for nothing.</p>
+              <p><strong>What it supports:</strong> It proves the measured behaviour stated in the value.</p>
+              <p><strong>What it does not prove:</strong> It does not prove behaviour outside the stated measurement.</p>
+            </div><div class="metric-explanation">
+              <h4>baselines on the same split: majority class 0.190, hand-written keyword rules 0.881, TF-IDF + logistic regression 0.952, TF-IDF + Naive Bayes 0.952</h4>
+              <p><strong>What was measured:</strong> Baselines on the same split: majority class 0.190, keyword rules 0.881, TF-IDF plus logistic regression 0.952, TF-IDF plus Naive Bayes 0.952.</p>
+              <p><strong>What it supports:</strong> It proves the measured behaviour stated in the value.</p>
+              <p><strong>What it does not prove:</strong> It does not prove behaviour outside the stated measurement.</p>
+            </div><div class="metric-explanation">
+              <h4>calibration on the held-out test set: Brier score 0.2003, expected calibration error 0.4006, with the model under-confident</h4>
+              <p><strong>What was measured:</strong> Calibration on the held-out test set: Brier score 0.2003 and expected calibration error 0.4006, with the model under-confident.</p>
+              <p><strong>What it supports:</strong> It proves the measured behaviour stated in the value.</p>
+              <p><strong>What it does not prove:</strong> It does not prove behaviour outside the stated measurement.</p>
+            </div><div class="metric-explanation">
+              <h4>shadow-mode language model comparison on the same 30 comparable tickets: classifier 96.7%, free NVIDIA NIM 86.7%, 83.3% agreement, classifier right on 4 of the 5 disagreements</h4>
+              <p><strong>What was measured:</strong> Verification runs on the free NVIDIA NIM prototype route through ~/.llm/ask.py with no paid fallback; CONF_HIGH 0.55 and CONF_MEDIUM 0.45 route the verdict.</p>
+              <p><strong>What it supports:</strong> It proves the measured behaviour stated in the value.</p>
+              <p><strong>What it does not prove:</strong> It does not prove behaviour outside the stated measurement.</p>
+            </div><div class="metric-explanation">
+              <h4>34 tests, no network and no model endpoint needed</h4>
+              <p><strong>What was measured:</strong> 34 tests run with no network or model endpoint needed.</p>
+              <p><strong>What it supports:</strong> It proves the measured behaviour stated in the value.</p>
+              <p><strong>What it does not prove:</strong> It does not prove behaviour outside the stated measurement.</p>
             </div></div>
         </section>
         <section>

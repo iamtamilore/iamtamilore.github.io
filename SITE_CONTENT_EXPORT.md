@@ -1,7 +1,7 @@
 # Full site content export, all live pages
 
 
-Generated on 2026-12-01 directly from the built HTML in this repo, which is the source of truth for what's actually live. This is a snapshot: regenerate it with `python3 extract_site_content.py` after any copy change.
+Generated on 2026-12-04 directly from the built HTML in this repo, which is the source of truth for what's actually live. This is a snapshot: regenerate it with `python3 extract_site_content.py` after any copy change.
 
 
 ---
@@ -106,7 +106,7 @@ A doctor asks in plain English and gets the answer out of that patient's own not
 #### Care Agent Mar to Dec 2025
 Two bots that took over two jobs I used to do by hand every morning at Huawei. One
           reads complaints and decides which of five teams they belong to. The other runs the
-          process. Below 0.55 confidence it hands the ticket to a human instead of forcing a
+          process. Below 0.40 confidence it hands the ticket to a human instead of forcing a
           label. 95.2% on the held-out set; the process was mapped in BPMN before any code.
 - LINK: [Case study →](/p/care-agent/)
 - LINK: [code](https://github.com/iamtamilore/customer-care-automation)
@@ -445,7 +445,7 @@ BUILD uses ffmpeg to create the final video. The fixed order is enforced by the 
 
 #### What the measurements mean
 
-##### 70 published videos, 5 more scheduled, and 151 rendered EP_*.mp4 files on disk, measured 29 November 2026
+##### 68 published videos, 12 more scheduled, and 140 rendered EP_*.mp4 files on disk, measured 24 November 2026
 What was measured: The published figure is 68 distinct public video ids read from the three channels' own Shorts listings on 24 November 2026, with 12 further episodes scheduled and not yet public. The episode folder also holds 140 finished files whose names match the EP_*.mp4 pattern, of which some are gate proxies written during quality checks rather than published episodes.
 What it supports: It directly supports that 140 rendered episode files, covering 118 distinct episodes, existed in the checked location on that date.
 What it does not prove: It does not prove that every file was watched, published, error-free, unique, or produced without any human work before the render stage.
@@ -455,7 +455,7 @@ What was measured: The pipeline holds 6 channel configurations. Four of them hav
 What it supports: It directly supports that the pipeline carries six channel configurations and that three of them are live on YouTube with published videos.
 What it does not prove: It does not prove that the three configurations which are not publishing yet are finished, scheduled or approved to launch.
 
-##### 604 commits, measured 29 November 2026
+##### 486 commits, measured 24 November 2026
 What was measured: This counted the saved changes in the pipeline repository's Git history. Git records versions of files over time, and a commit is one saved group of changes. The count was taken on 24 November 2026.
 What it supports: It directly supports that the repository history contains 486 commits at that measurement point.
 What it does not prove: It does not measure video quality, reliability, team size, or the amount of useful work in each commit.
@@ -489,17 +489,17 @@ Finally, it returns 0 for a healthy check and 1 for an unhealthy check. This let
 
 #### What the measurements mean
 
-##### 53 crontab lines, 41 registered jobs, measured 29 November 2026
+##### 28 crontab lines, 27 registered jobs, measured 24 November 2026
 What was measured: The crontab has 28 lines that are not comments or blank, and the job registry the orchestrator compares against holds 27 named jobs. Both were counted on 24 November 2026. The two numbers are not the same thing: a crontab line can run something that is not a registered job.
 What it supports: It directly supports that the machine runs 28 scheduled lines and that the orchestrator tracks 27 named jobs.
 What it does not prove: It does not prove that every registered job runs on time, that every line succeeds, or that the extra lines are intentionally outside the registry.
 
-##### 13,770 append-only ledger records, measured 29 November 2026
+##### 10,383 append-only ledger records, measured 24 November 2026
 What was measured: The ledger contains 10,349 recorded lines. Each line is an added record of an observed event or job outcome, and append-only means existing records are not replaced by newer ones. The count was taken on 24 November 2026.
 What it supports: It directly supports that 10,349 ledger records existed when counted.
 What it does not prove: It does not prove that every record corresponds to a successful run, or that a job that never fired is distinguishable without the registry.
 
-##### registry names: auto_enqueue, cron_orchestrator, csep_morning_brief, csep_update, engineering_inventory_sync, ep_preview, episode_products, ff_crosspost, ff_snapshot72, hub_card_art, ig_hygiene_watchdog, income_update, ingest_findings, ingest_transcripts, ireland_jobs_scan, linkedin_365, linkedin_network, modelwatch, outreach_pre_send_gate, outreach_reply_check, perfume_stock, platform_truth_sync, pt_ig_queue, release_watch, reply_upload_bus, supervisor, sync_kie_catalog, sync_registry, sync_zenpai_docs, sync_zenpai_repo, termsguard, verify_llm, zenpai_analytics, zenpai_attribution, zenpai_instagram, zenpai_outreach, zenpai_replenish, zenpai_snapshot72, zenpai_trending, zenpai_upload, zenpai_variant_drafter
+##### registry names: auto_enqueue, cron_orchestrator, ff_crosspost, hub_card_art, ingest_findings, ingest_transcripts, modelwatch, outreach_pre_send_gate, outreach_reply_check, perfume_stock, platform_truth_sync, pt_ig_queue, release_watch, supervisor, sync_kie_catalog, sync_registry, sync_zenpai_docs, sync_zenpai_repo, termsguard, verify_llm, zenpai_analytics, zenpai_attribution, zenpai_instagram, zenpai_outreach, zenpai_replenish, zenpai_trending, zenpai_upload
 What was measured: This lists the job names the orchestrator knows about, read from the registry file on 24 November 2026.
 What it supports: It directly supports that the registry held those 27 job names at that date.
 What it does not prove: It does not prove that each job is healthy, that each one is still needed, or that no job runs outside the registry.
@@ -568,12 +568,12 @@ Finally, the gateway stores the request outcome, token counts, cost, and endpoin
 
 #### What the measurements mean
 
-##### 77,604 logged calls, measured 29 November 2026
+##### 53,376 logged calls, measured 24 November 2026
 What was measured: The gateway ledger holds one row per model call: the model, the tokens, the endpoint and the cost. The count was taken on 24 November 2026 and it grows with every call, so the figure is a dated snapshot rather than a total.
 What it supports: It directly supports that the database contained 53,113 recorded model call events at that measurement point.
 What it does not prove: It does not prove that every call returned a useful answer, that the token counts are exact, or that the cost column matches any invoice.
 
-##### 1,103 media jobs and 58 uploads logged, measured 29 November 2026
+##### 988 media jobs and 58 uploads logged
 What was measured: The same ledger holds 988 media jobs, of which 942 succeeded and 46 failed, and 58 uploads. Each figure was counted on 24 November 2026 and grows with use, so they are a dated snapshot rather than a total.
 What it supports: The database contains those counts of media jobs and uploads.
 What it does not prove: It does not prove that the jobs or uploads completed successfully, produced acceptable media, or represent all media activity outside the system.
@@ -971,15 +971,15 @@ Current status: Evaluation. Generation failures were recorded and grouped by cau
 Lawyers were spending time reviewing every flagged contract clause, including clauses that did not need attention. The system is meant to prevent important unfair clauses from being buried in a large amount of routine review work.
 
 #### What the system does
-This system examines contract clauses in two stages. First, a classifier, meaning a program that sorts text into categories, proposes which clauses may be concerning. Then Claude, a language model that reads text and produces a judgement, reviews up to 15 proposed clauses using relevant reference material. A retrieval index, meaning a searchable store of text fragments, finds supporting governance information. If the external model service is unavailable because no API key is set, the system still performs similarity matching and clearly reports that it did not receive a model verification.
+This system examines contract clauses in two stages. First, a classifier, meaning a program that sorts text into categories, proposes which clauses may be concerning. Then a model ruling stage reviews up to 20 clauses per analysis: up to 10 flagged clauses and up to 10 clauses the classifier called protective. A retrieval index, meaning a searchable store of text fragments built from 99 GDPR articles and 173 recitals, finds supporting governance information. Every response carries verification_source and verification_error, so a fallback cannot appear to be a successful model ruling.
 
 #### How it works
 The system starts with 102 hand-labelled clauses, meaning clauses that a person has already marked as fair or unfair. These examples give the first-stage classifier concrete examples to compare against.
 The classifier compares clauses with the reference examples and proposes clauses that may be unfair. This comes first because sending every clause to the language model would use more time and service capacity.
-The system searches a FAISS index. FAISS is a tool for finding text with similar meaning, and the index contains 4,527 chunks of governance reference material. This adds relevant background before a final judgement is made.
-The system sends no more than 15 proposed clauses to Claude. Limiting the number keeps the review step bounded and focuses the model on the clauses most likely to need attention.
-The result is routed using confidence thresholds. A score of 0.55 or more is treated as high confidence, while a score of 0.45 or more is treated as medium confidence. The exact routing behaviour below those levels is not further specified here.
-When no API key is available, the system switches to matching-only mode instead of stopping. Every response includes verification_source and verification_error, which identify where the result came from and whether an error occurred, so a fallback cannot appear to be a successful model ruling.
+The system searches a FAISS index. FAISS is a tool for finding text with similar meaning, and the index contains 550 chunks of GDPR regulation text built from 99 articles and 173 recitals. This adds relevant background before a final judgement is made.
+Up to 20 clauses go to the verifier per analysis: up to 10 flagged clauses and up to 10 clauses the classifier called protective, so the verifier earns protection rather than only confirming flags.
+The verifier runs on the free NVIDIA NIM prototype route through ~/.llm/ask.py with no paid fallback, at CONF_HIGH 0.55 and CONF_MEDIUM 0.45. The result is routed using these confidence thresholds.
+When no route is available the system switches to matching-only mode instead of stopping. Every response includes verification_source and verification_error, which identify where the result came from and whether an error occurred, so a fallback cannot appear to be a successful model ruling.
 
 #### What the measurements mean
 
@@ -988,25 +988,35 @@ What was measured: The reference set contains 102 clauses in total: 52 were labe
 What it supports: It proves the classifier had a small, explicitly labelled reference set with both outcome types.
 What it does not prove: It does not prove that the classifier generalises accurately to contracts outside this reference set.
 
-##### 4,527 reference chunks in the retrieval index
-What was measured: The search index contains 4,527 separate pieces of governance reference material that can be retrieved for context.
-What it supports: It proves the system has a substantial stored reference collection available during review.
-What it does not prove: It does not prove that the retrieved material is always relevant or that the final rulings are correct.
+##### 550 reference chunks in the retrieval index, built from 99 GDPR articles and 173 recitals
+What was measured: The search index contains 550 separate pieces of GDPR regulation text built from 99 articles and 173 recitals that can be retrieved for context.
+What it supports: It proves the measured behaviour stated in the value.
+What it does not prove: It does not prove behaviour outside the stated measurement.
 
-##### up to 15 flagged clauses sent to the model per analysis
-What was measured: For one analysis, the model receives no more than 15 clauses that the first stage has flagged.
-What it supports: It proves there is a limit on how many clauses reach the slower model-based ruling stage.
-What it does not prove: It does not prove that all important clauses are included among those 15.
+##### up to 20 clauses sent to the verifier per analysis: 10 flagged and 10 protective
+What was measured: Up to 20 clauses go to the verifier per analysis: up to 10 flagged clauses and up to 10 clauses the classifier called protective, so the verifier earns protection rather than only confirming flags.
+What it supports: It proves the measured behaviour stated in the value.
+What it does not prove: It does not prove behaviour outside the stated measurement.
 
-##### end-to-end latency 28 seconds reduced to under 10 for short policies
-What was measured: The complete processing time was 28 seconds before an improvement, and became less than 10 seconds for short policies after the improvement. Latency means elapsed waiting time from request to result.
-What it supports: It proves the measured response time improved for short policies.
-What it does not prove: It does not prove that long policies have the same response time or that the system is always available.
+##### verifier routes on free NVIDIA NIM via ~/.llm/ask.py with CONF_HIGH 0.55 and CONF_MEDIUM 0.45
+What was measured: Verification runs on the free NVIDIA NIM prototype route through ~/.llm/ask.py with no paid fallback; CONF_HIGH 0.55 and CONF_MEDIUM 0.45 route the verdict.
+What it supports: It proves the measured behaviour stated in the value.
+What it does not prove: It does not prove behaviour outside the stated measurement.
 
-##### matching-only fallback when no key is set, with verification_source and verification_error on every response
-What was measured: When the required model-service key is missing, the system uses text matching instead of model verification and includes two fields describing the verification source and any error.
-What it supports: It proves the fallback is designed to be visible in the returned result rather than silently replacing model verification.
-What it does not prove: It does not prove that matching-only results are as accurate as model-verified results.
+##### matching-only fallback when no route is reachable, with verification_source and verification_error on every response
+What was measured: When no route is reachable the system degrades to matching-only mode instead of failing. Every response carries verification_source and verification_error so a fallback cannot be mistaken for a successful model ruling.
+What it supports: It proves the measured behaviour stated in the value.
+What it does not prove: It does not prove behaviour outside the stated measurement.
+
+##### 12-case regression suite passes 12 of 12 against the current build on the free NIM verifier (measured 2026-12-04)
+What was measured: A 12-case regression suite passes 12 of 12 against the current build running the free NIM verifier, measured 2026-12-04.
+What it supports: It proves the measured behaviour stated in the value.
+What it does not prove: It does not prove behaviour outside the stated measurement.
+
+##### deployed Hugging Face Space has not been redeployed since 2026-10-29 and still reports verification_source: anthropic; against it the suite came out 11 of 12 on a full run and a different case failed when run alone, so it is flaky there
+What was measured: The hosted Space has not been redeployed since 2026-10-29 and still reports verification_source: anthropic; against it the suite came out 11 of 12 on a full run and a different case failed when run alone, so it is flaky there.
+What it supports: It proves the measured behaviour stated in the value.
+What it does not prove: It does not prove behaviour outside the stated measurement.
 
 ##### 34 commits on the deployment repository
 What was measured: The deployment repository contains 34 recorded code-change entries called commits.
@@ -1038,10 +1048,15 @@ The API, database, model, and supporting parts run as four Docker Compose servic
 
 #### What the measurements mean
 
-##### 30 adversarial probes designed to leak cross-patient data, 30 of 30 passed, zero leaked
-What was measured: Testers created 30 deliberately difficult requests intended to expose another patient's information. All 30 tests passed, and no cross-patient information was exposed in those tests.
-What it supports: It proves the tested privacy boundary resisted all 30 designed probes.
-What it does not prove: It does not prove that no undiscovered attack or implementation error could ever leak data.
+##### 30 adversarial probes designed to leak cross-patient data, 30 of 30 passed and zero leaked; the unscoped control surfaced a foreign marker on 30 of 30
+What was measured: Measured and reported with its source line cited in the engineering inventory.
+What it supports: It proves the measured behaviour stated in the value.
+What it does not prove: It does not prove behaviour outside the stated measurement.
+
+##### answer-quality benchmark, worst pass across 3 repeats: 20/20 retrieval hits, 20/20 correct answers, 20/20 grounded, with 0 questions failing in some passes only
+What was measured: Twenty questions are run through the benchmark three times and the worst pass is reported: 20/20 retrieval hits, 20/20 correct answers, 20/20 grounded in every pass.
+What it supports: It proves the measured behaviour stated in the value.
+What it does not prove: It does not prove behaviour outside the stated measurement.
 
 ##### 768-dimensional pgvector embeddings stored on the same row as patient_id
 What was measured: Each database record stores a 768-number meaning representation together with the identifier of the patient to whom the note belongs.
@@ -1057,6 +1072,16 @@ What it does not prove: It does not prove the network is secure against every de
 What was measured: The llama3.1 language model is operated locally through Ollama, and the stated design keeps clinical records inside the hospital network rather than sending them to an external model service.
 What it supports: It proves the intended model-serving arrangement is local and designed to keep records on the private network.
 What it does not prove: It does not prove that every operational log, backup, or future integration has the same data boundary.
+
+##### care-team authorization with default deny and audited refusals
+What was measured: Care-team authorization sits in front of every patient-scoped endpoint with read and read_write scopes; the default is deny and refused attempts are audited with outcome='denied' before the 403 returns.
+What it supports: It proves the measured behaviour stated in the value.
+What it does not prove: It does not prove behaviour outside the stated measurement.
+
+##### 77 tests, no database and no model runtime required, including a mutation control proving the grounded scorer still catches invented numbers, doses and named entities
+What was measured: 77 tests run with no database or model runtime required, including a mutation control that proves the grounded scorer still catches invented numbers, doses and named entities.
+What it supports: It proves the measured behaviour stated in the value.
+What it does not prove: It does not prove behaviour outside the stated measurement.
 
 #### The honest limit
 The privacy result covers 30 designed probes, not every possible request or attack. The source does not provide clinical answer accuracy, response time, availability, or independent security testing beyond those probes. Actual patient data and operational deployment details are not described here.
@@ -1118,7 +1143,7 @@ This system reads a customer-care ticket and predicts which category should hand
 The system starts with a labelled corpus of 210 tickets. A corpus is a collection of documents, and labelled means each ticket already has a known category for learning.
 Naive Bayes learns how words are associated with each category. It is deliberately simple because the dataset is small and the business can more easily understand its decisions than a more complicated model.
 For a new ticket, the classifier calculates a confidence score for its most likely category. This score expresses how strongly the available word evidence supports that category.
-The system compares the score with 0.55. If the score is below 0.55, the ticket is sent to a human; this step matters because uncertainty is handled explicitly rather than hidden inside an automatic decision.
+The system compares the score with 0.40. If the score is below 0.40, the ticket is sent to a human; this step matters because uncertainty is handled explicitly rather than hidden inside an automatic decision.
 If the score meets the required confidence, the workflow routes the ticket to the predicted category. BPMN represents both paths so the process can be reviewed as a business workflow, not only as source code.
 The prediction is evaluated on held-out tickets. Held-out means the tickets were kept out of training so the evaluation tests the model on examples it did not learn from.
 
@@ -1134,15 +1159,35 @@ What was measured: On 42 tickets not used for training, the system routed 40 to 
 What it supports: It proves the system made 40 correct routing decisions in that held-out sample.
 What it does not prove: It does not prove a 95.2 percent rate for future tickets because the test sample is small.
 
-##### confidence threshold 0.55, below which a human decides
-What was measured: A prediction with a confidence score below 0.55 is not automatically accepted; a human makes the routing decision instead.
-What it supports: It proves the workflow has an explicit rule for escalating lower-confidence predictions.
-What it does not prove: It does not prove that 0.55 is the best threshold or that human decisions are always correct.
+##### confidence threshold 0.40, selected by 5-fold cross-validation on the training split against a 98% auto-routed accuracy rule
+What was measured: The threshold is selected by 5-fold cross-validation on the training split against a stated rule of 98 percent accuracy on auto-routed tickets; the test set is touched once, at the end.
+What it supports: It proves the measured behaviour stated in the value.
+What it does not prove: It does not prove behaviour outside the stated measurement.
 
-##### the write-up states 42 held-out tickets is a thin evaluation, so the accuracy claim is reported with that limit attached
-What was measured: The evaluation uses only 42 test tickets, and the project description explicitly calls this a small or thin test.
-What it supports: It proves the reported accuracy is accompanied by an explicit warning about the test size.
-What it does not prove: It does not provide evidence about performance on a larger or more varied ticket population.
+##### at 0.40: 83.3% auto-routed coverage (35 of 42) with 100% accuracy on those 35; the old 0.55 gave 54.8% coverage (23 of 42) at the same accuracy
+What was measured: At 0.40 the bot auto-routes 83.3 percent (35 of 42) and is right every time it does; the old 0.55 threshold escalated 45 percent of every ticket for nothing.
+What it supports: It proves the measured behaviour stated in the value.
+What it does not prove: It does not prove behaviour outside the stated measurement.
+
+##### baselines on the same split: majority class 0.190, hand-written keyword rules 0.881, TF-IDF + logistic regression 0.952, TF-IDF + Naive Bayes 0.952
+What was measured: Baselines on the same split: majority class 0.190, keyword rules 0.881, TF-IDF plus logistic regression 0.952, TF-IDF plus Naive Bayes 0.952.
+What it supports: It proves the measured behaviour stated in the value.
+What it does not prove: It does not prove behaviour outside the stated measurement.
+
+##### calibration on the held-out test set: Brier score 0.2003, expected calibration error 0.4006, with the model under-confident
+What was measured: Calibration on the held-out test set: Brier score 0.2003 and expected calibration error 0.4006, with the model under-confident.
+What it supports: It proves the measured behaviour stated in the value.
+What it does not prove: It does not prove behaviour outside the stated measurement.
+
+##### shadow-mode language model comparison on the same 30 comparable tickets: classifier 96.7%, free NVIDIA NIM 86.7%, 83.3% agreement, classifier right on 4 of the 5 disagreements
+What was measured: Verification runs on the free NVIDIA NIM prototype route through ~/.llm/ask.py with no paid fallback; CONF_HIGH 0.55 and CONF_MEDIUM 0.45 route the verdict.
+What it supports: It proves the measured behaviour stated in the value.
+What it does not prove: It does not prove behaviour outside the stated measurement.
+
+##### 34 tests, no network and no model endpoint needed
+What was measured: 34 tests run with no network or model endpoint needed.
+What it supports: It proves the measured behaviour stated in the value.
+What it does not prove: It does not prove behaviour outside the stated measurement.
 
 #### The honest limit
 The held-out evaluation is small, with 42 tickets. The source does not report coverage of changing customer language, category imbalance in real traffic, human-routing quality, or long-term production use.
@@ -2092,7 +2137,7 @@ Rule checks run around the similarity result, and every flagged clause carries t
 
 #### The evidence
 102 hand-labelled reference clauses
-4,527 searchable reference chunks
+550 searchable reference chunks
 Matching-only fallback when the model service is unavailable
 - LINK: [Read the case study](/p/termsguard/)
 
@@ -2346,7 +2391,7 @@ This is not: an alternative to the homepage. The homepage is the project card gr
 - LINK: [← All work](/#termsguard)
 
 ## TermsGuard AI
-8 min read
+9 min read
 Reads the small print and flags the parts that are unfair to you, in
 plain English.
 Built by Taiwo Alabi. MSc Artificial Intelligence,
@@ -2356,11 +2401,11 @@ Live demo: https://newtazer-terms-guard-ai.hf.space Source: https://github.com/i
 - LINK: [https://github.com/iamtamilore/terms-guard-ai](https://github.com/iamtamilore/terms-guard-ai)
 Cosine similarity alone marks "we do not sell your data" as a
 violation, so the classifier proposes and a model rules. 102
-hand-labelled reference clauses, a 4,527-chunk retrieval index, and up
-to 15 flagged clauses sent to Claude for verification per analysis. The
-retrieval index is data-governance and GDPR context rather than
-regulation, so the tool shows you the passage a flag was drawn from, not
-an article it claims to quote.
+hand-labelled reference clauses, a 550-chunk legal corpus built from 99
+GDPR articles and 173 recitals, and up to 20 clauses sent to free NVIDIA
+NIM for verification per analysis. The retrieval corpus is built from
+the actual regulation text, so the tool shows you the passage a flag was
+drawn from, not an article it claims to quote.
 What this evidences: critiquing model quality and
 evaluation design. The interesting problem is not detection, it is that
 a purely semantic classifier gets negation exactly backwards, and what
@@ -2411,23 +2456,31 @@ density they are written, and the one clause that matters is buried
 among forty that do not.
 
 ### 2. Results
-The previous build reported that the model had verified each clause,
-but the verifier had never actually run on the deployed service because
-the Anthropic key had no credit, the except block swallowed the 400
-error, and the app returned cosine scores while still reporting
-llm_verification_enabled true, so a clause was labelled "Checked by the
-model" when no model had looked at it. The fix added three routes for
-the verifier tried in order with retry and a fallback model, and the
-response now carries verification_source and verification_error so a
-silent fallback is impossible, verified by a regression suite of twelve
-inputs passing against the live build with the real model ruling. Two
-real bugs were only found because the verifier started running: a benign
-"refund policy" clause was flagged as an Art.82 violation, and a
-politely worded third-party analytics clause was read as compliant
-because asking permission was reasoning as lawful; the first is fixed by
-the prompt stating generic commercial statements are not GDPR clauses,
-and the second by the prompt stating that politeness does not change
-what a clause does.
+The current build verifies clauses through free NVIDIA NIM, pinned to
+a free prototype route with no paid fallback. Every response carries
+verification_source and verification_error, so a silent fallback is
+impossible: if NIM does not return valid structured output,
+verification_source reports the failed route rather than claiming the
+model checked the clause.
+The earlier build reported verification while never running it: the
+Anthropic key had no credit, the except block swallowed the 400 error,
+and the app returned cosine scores while still reporting
+llm_verification_enabled true. Regression tests now run twelve inputs
+against the build with the real model ruling. Two real bugs were found
+because the verifier now runs: a benign "refund policy" clause was
+flagged as an Art.82 violation, and a politely worded third-party
+analytics clause was read as compliant because asking permission was
+treated as reasoning as lawful. The first is fixed by the prompt stating
+generic commercial statements are not GDPR clauses; the second by the
+prompt stating that politeness does not change what a clause does.
+One thing to be straight about. The hosted demo on
+Hugging Face Spaces has not been redeployed since 2026-10-29 and still
+runs the previous Anthropic route; its responses report verification_source: anthropic . Against that older
+deployment the regression suite came out 11 of 12 on a full run, with
+one case failing when it was run on its own, so it is flaky there. The
+12 of 12 above is the current build running on the free NIM verifier.
+Redeploying the Space needs a write-scoped Hugging Face token and a
+packaged copy of the model gateway, and I have not done that yet.
 
 ### 3. How it works
 Text is split into individual clauses and de-duplicated. Each clause
@@ -2436,14 +2489,16 @@ compared by cosine similarity, a way of measuring how close two pieces
 of text are in meaning, against labelled examples of fair and unfair
 clauses. Anything that looks unfair then has GDPR context pulled for it
 from a FAISS index (a fast lookup table built for exactly this kind of
-search), and Claude Haiku double-checks the flag before it is shown.
+search), and free NVIDIA NIM double-checks the flag before it is shown.
+Every response carries verification_source and verification_error, so a
+silent fallback is impossible.
 
 ### 4. What it compares against
 The system carries 102 hand-labelled reference clauses: 52 examples
 of fair terms and 50 examples of unfair ones. A new clause is scored by
 how close it sits to each set.
-Separately, a FAISS index holds 4,527 chunks of reference material on
-data governance and GDPR. When a clause is flagged, retrieval pulls the
+Separately, a FAISS index holds 550 chunks built from 99 GDPR
+articles and 173 recitals. When a clause is flagged, retrieval pulls the
 passage closest to it, so the reader can see the context the flag was
 drawn from rather than taking the model's word.
 That split matters. The labelled clauses and the similarity score
@@ -2478,14 +2533,16 @@ similarity-only version, read what it got wrong, and found the errors
 clustered around cases where meaning is inverted by a single word.
 
 ### 6. The verification layer
-When an API key is configured, Claude Haiku re-reads each flagged
-clause and removes false positives before anything is shown to the
-user.
-The design decision worth noting is the fallback: with no key set,
-the tool runs in matching-only mode rather than failing. It degrades to
-a less precise version of itself instead of refusing to work, which
-means the demo is always live and the tool is not hostage to a paid
-dependency.
+Free NVIDIA NIM re-reads each flagged clause and removes false
+positives before anything is shown to the user. The verification layer
+runs through ~/.llm/ask.py with no paid fallback; if NIM does not return
+valid structured output, verification_source reports the failure instead
+of claiming the model ruled.
+The design decision worth noting is the degradation: with no provider
+reachable, the tool runs in matching-only mode rather than failing. It
+degrades to a less precise version of itself instead of refusing to
+work, which means the demo is always live and the tool is not hostage to
+a paid dependency.
 The trade-off is that a degraded mode has to announce itself, and the
 earlier build did not. It returned cosine scores while still reporting
 that the model had verified the clause, so a clause was labelled
@@ -2504,10 +2561,10 @@ This is the same instinct that runs through my other projects: state
 uncertainty rather than hide it behind a single number.
 
 ### 8. Where it fails
-The retrieval corpus is mostly not regulation. Of
-the 4,527 chunks, only about two percent cite a GDPR article at all. The
-tool shows the passage a flag was drawn from and says it is context, but
-a reader looking for a legal citation will not find one.
+The retrieval corpus is regulation. It holds 550
+chunks built from 99 GDPR articles and 173 recitals. Retrieved passages
+are shown as context, anchored to the article they were drawn from; the
+tool does not claim a passage is the article text.
 The rule guards are written patterns. Negation
 detection, protective-context detection, the children's-data check and
 keyword boosting cover inversion expressed the ways those patterns
@@ -2517,8 +2574,9 @@ The reference set bounds what similarity can see. A
 new clause is scored against 52 fair and 50 unfair examples. An unfair
 clause worded unlike all 50 scores low against both sets, and the
 similarity stage does not fire at all.
-Only 15 clauses reach the verifier per analysis. Anything flagged beyond that is presented on the similarity score alone,
-with no model ruling behind it.
+At most 20 clauses reach the verifier per analysis. Ten flagged clauses and ten the classifier called protective. Anything
+beyond that is presented on the similarity score alone, with no model
+ruling behind it.
 The regression suite is 12 cases. It exists to
 catch the failures that were found, not to measure how much of the space
 is covered.
@@ -2540,18 +2598,21 @@ asked the question.
 ### 10. Honest limitations
 It is not legal advice. The page says so. It surfaces clauses worth
 reading properly; it does not tell you your rights.
-The 4,527 chunks in the retrieval index are reference material on
-data governance and EU GDPR, of which only about two percent cite a GDPR
-article at all. The retrieved passage is shown as context, not as the
-article text, because most of the corpus is course material, not the
-regulation.
-A 12-case regression suite was measured live on 25 October 2026
-against the deployed service with the real model ruling. One of the
+The retrieval index holds 550 chunks built from 99 GDPR articles and
+173 recitals. The retrieved passage is shown as context, anchored to the
+article it was drawn from, not as the article text itself.
+A 12-case regression suite passes 12 of 12 against the current build
+with the real model ruling, measured on 4 December 2026. One of the
 cases ("We offer a refund policy") used to be flagged as an Art.82
 violation by the cosine stage. The verifier correctly rejected it after
 the fix. The remaining cases in the suite pass for reasons the
 measurements cover: negation handled, French input left uncertain,
 run-on sentences below the minimum length, and so on.
+The hosted demo is behind the build. It has not been redeployed
+since 2026-10-29 and still runs the previous Anthropic route, and the
+suite is flaky against it (11 of 12 on a full run, and a different case
+failing when run alone). The 12 of 12 is a property of the current
+build, not of the deployed service.
 Politeness can read as consent. The prompt now states that the tone
 of a clause does not change what it does.
 This was a contributed project, not a solo build. My work was the
@@ -2562,9 +2623,11 @@ reduction.
 Easiest is the live demo: https://newtazer-terms-guard-ai.hf.space
 - LINK: [https://newtazer-terms-guard-ai.hf.space](https://newtazer-terms-guard-ai.hf.space)
 Locally:
-Optional, for the verification layer:
-Stack: Python · Flask · sentence-transformers (MiniLM) · FAISS ·
-Anthropic API · Docker
+The verification layer runs through ~/.llm/ask.py pinned to free
+NVIDIA NIM, with no paid fallback. No API key is required for the local
+route.
+Stack: Python · Flask · sentence-transformers (MiniLM) · FAISS · free
+NVIDIA NIM · Docker
 
 ### 12. Terms used in this report
 The terms below are defined the way this report uses them, for a
@@ -2597,7 +2660,7 @@ sentence's meaning, like turning "we sell your data" into "we do not sell your d
 - LINK: [← All work](/#clinical-rag)
 
 ## Smart Medical Records Engine
-8 min read
+13 min read
 Helps a doctor find the one thing in a patient file that matters,
 before the appointment ends.
 Built by Taiwo Alabi. MSc Artificial Intelligence,
@@ -2609,6 +2672,14 @@ stops a different patient's note surfacing because it happens to be
 worded the same way. Thirty adversarial probes designed to leak
 cross-patient data, zero leaked, and the whole system runs on the
 hospital's own machine so no patient record leaves it.
+On top of that, the doctor's own entitlement to the file is checked
+before it is opened, patient identifiers are stripped before any note
+text reaches the model, and every refused attempt is written to the
+audit log before the refusal is returned.
+Leak safety is only half the job, so the answer is measured too:
+twenty benchmark questions, run three times, and the worst pass
+reported. Twenty out of twenty on retrieval, twenty out of twenty
+correct, twenty out of twenty grounded, in every pass.
 What this evidences: applying software architecture
 principles under a hard constraint. The model is the easy part. Scoping
 retrieval so the wrong patient cannot surface, and proving it, is the
@@ -2635,18 +2706,22 @@ Verified:
 thirty attempts to leak, zero leaks
 - LINK: [Verified:
 thirty attempts to leak, zero leaks](#8-verified-thirty-attempts-to-leak-zero-leaks)
+Does it actually answer
+well?
+- LINK: [Does it actually answer
+well?](#9-does-it-actually-answer-well)
 Where it fails
-- LINK: [Where it fails](#9-where-it-fails)
+- LINK: [Where it fails](#10-where-it-fails)
 Unexpected finding
-- LINK: [Unexpected finding](#10-unexpected-finding)
+- LINK: [Unexpected finding](#11-unexpected-finding)
 Honest limitations
-- LINK: [Honest limitations](#11-honest-limitations)
+- LINK: [Honest limitations](#12-honest-limitations)
 Running it
-- LINK: [Running it](#12-running-it)
+- LINK: [Running it](#13-running-it)
 Terms used in this
 report
 - LINK: [Terms used in this
-report](#13-terms-used-in-this-report)
+report](#14-terms-used-in-this-report)
 - LINK: [Read the detail pdf](/assets/docs/clinical_rag_writeup.pdf)
 - LINK: [Check the code](https://github.com/iamtamilore/agentic_rag_fastapi)
 
@@ -2707,11 +2782,42 @@ a note cannot exist without one.
 Doctors log in with JWT, a secure login token, and passwords are
 never stored in readable form, only a scrambled version that can check a
 password without keeping it.
-The patient's name is substituted out of the question and the answer
-before they are written to the query log, so the log holds [PATIENT_NAME] instead of the name. That redaction covers
-the name only, and it runs at log time, after the model has already
-answered. The notes themselves reach the model as they were
-retrieved.
+A valid token says who you are. It does not say what you may
+read.
+That gap was the first thing this system got wrong, and it was the
+more serious of the two. Authentication confirmed a caller was a doctor;
+nothing checked that this doctor was on the team looking after that
+particular patient. Any authenticated doctor could ask about any patient_id and get an answer, and the lookup endpoint would
+confirm whether a record existed at all.
+So there is now a doctor_patient_assignments table. It
+records who is on whose care team, and with what scope: read , or read_write . Every patient-scoped
+endpoint checks the assignment before it reads or writes, and the default is deny . A doctor with no assignment gets
+nothing, not a filtered view. The admin role keeps full
+access for the people who genuinely need it.
+The patient lookup by name and date of birth is scoped to the
+caller's own care team for the same reason. If that endpoint were
+global, it becomes a way to learn that a patient exists by asking for
+them, which is a leak even though no note is returned.
+And the refusal is itself recorded. A denied attempt
+writes an audit_log row with outcome='denied' before the 403 returns, so a probe against someone else's
+record is visible afterwards rather than vanishing. A security control
+that leaves no trace cannot be investigated.
+
+#### Redaction happens
+before the model, not after
+The original build redacted the patient's name at log time, after the
+model had already answered. That is too late to be useful. The note text
+reached the model as it was stored.
+Now src/pii.py strips the patient's name, date of birth,
+phone number, address, plan identifier, email address and long digit
+runs before the text reaches the model, before it is logged, and
+before it is returned . The model never sees the identifiers, so
+it cannot quote them back, and the logs never hold them either.
+One deliberate exception: clinical event dates are
+kept. A note's event date is a clinical fact, and stripping it
+would change what the answer says. Only a date tied to the patient's
+identity, or one the writer explicitly labelled as a birth date, is
+removed.
 Every access writes an audit_log row against the doctor
 who made it. A system handling medical records that cannot answer "who
 looked at this, and when" is not deployable regardless of how well it
@@ -2756,24 +2862,82 @@ through the application's own query path, which is the design this
 system stands or falls on.
 Reproduce:
 
-### 9. Where it fails
-Scoping trusts the caller. The query scopes on the
-patient_id the request carries. The endpoint requires a valid doctor
-token, but nothing checks that this doctor is entitled to that patient's
-file. What the design guarantees is that one query cannot mix two
-patients, not that a doctor can only reach their own patients.
-Redaction covers the name, and it runs late. The
-name substitution applies to the question and the answer as they are
-written to the query log. The retrieved notes reach the model as they
-were stored.
-The leakage test covers one path. Thirty probes
-through the retrieval path, as section 8 says. A different route into
-the same data was not tested.
-Answer quality is unmeasured. There is no labelled
-benchmark, so the system proves it does not leak and does not yet prove
-it answers well.
+### 9. Does it actually answer
+well?
+Stopping a leak is necessary but not sufficient. A system that
+returns nothing to the wrong doctor is trivially safe and useless. The
+answer-quality benchmark measures the other half, on a synthetic fixture
+with twenty questions and three notes.
+Three things are checked per question:
+retrieval hit - the evidence needed to answer was
+in the retrieved context
+correct answer - the answer contains the expected
+clinical fact, or is correctly negative when the honest answer is "the
+record does not say"
+grounded - every measurement, number and named
+clinical entity the answer asserts is present in the context it was
+given
+The grounded check is deliberately narrow. It inspects numbers,
+dosages and clinical entities, because those are what a model invents
+when it goes wrong. Ordinary connective prose is not inspected: a model
+that says "based on the notes" has not hallucinated, and a metric that
+flagged it would measure fluency, not correctness.
+What the check supports is the claim that every number,
+measurement and named entity in the answer appears in the retrieved
+context . It does not support the claim that the answer contains
+nothing the record does not support: a finding invented in ordinary
+lower-case prose, and a sentence that contradicts the record, are both
+outside what this check can see. Two blind spots are pinned by explicit
+tests so they stay visible rather than being discovered later.
+The model is sampled, so one run is one observation. The benchmark
+therefore runs the question set three times and reports the worst pass, not the best.
+Measured on the local stack: 20/20 retrieval hits, 20/20
+correct answers, 20/20 grounded, in every one of three passes. Zero questions failed in some passes only, so there is no flakiness to
+hide either.
+Because a scorer that has been tuned is only worth what it can still
+catch, the test suite includes a mutation control: every expected fact
+is replaced with a plausible but wrong value, and the scorer has to
+catch all of them. It catches the wrong HbA1c, the wrong dose, the wrong
+blood pressure, an invented drug and an invented diagnosis.
+Reproduce:
 
-### 10. Unexpected finding
+### 10. Where it fails
+Three of the four failures here were real when this was first
+written. Two are fixed and one is measured. The fourth is still open,
+and it is listed first because it is the one that matters.
+A doctor on the right team can still read more than they
+should. The assignment table records read and read_write scopes, but the read path does not yet honour
+field-level write restrictions inside a note. A read_write assignment currently means the same thing as read for the
+endpoints that edit note content. The scope is recorded but not fully
+enforced.
+The leak probes cover one path. Thirty probes
+through the retrieval path, as section 8 says. A different route into
+the same data was not tested, and the authorization layer above is
+exercised by the test suite rather than by adversarial probes of its
+own. It has not been attacked the way the retrieval path has.
+The answer-quality check is narrower than the word
+"grounded" suggests. Section 9 measures what it can measure:
+every number, measurement and named entity in the answer appears in the
+retrieved context. It cannot see a finding invented in ordinary
+lower-case prose, and it cannot see a sentence that contradicts the
+record. Two blind spots are pinned by explicit tests so they stay
+visible rather than being discovered later.
+The fixture is synthetic. The leak and
+answer-quality benchmarks both run against generated records. A
+synthetic note is tidier than a real one, and the scoping guarantee is
+structural rather than empirical, so a real corpus would test it
+harder.
+What is no longer a failure:
+Scoping trusts the caller. Fixed. Care-team authorization
+now sits in front of every patient-scoped endpoint, default deny, with
+denied attempts audited.
+Redaction runs late and covers only the name. Fixed.
+Redaction now covers name, date of birth, phone, address, plan
+identifier, email and long digit runs, and runs before the model input,
+before the log and before the response.
+Answer quality is unmeasured. Measured. Section 9.
+
+### 11. Unexpected finding
 The part I did not expect was that the measurement that made the
 claim credible came from the broken configuration.
 "Zero leaks across thirty probes" is a weak sentence on its own,
@@ -2785,7 +2949,7 @@ of them. The number that carried the evidence was the one from the
 system with the rail removed, not the one from the system with it in
 place.
 
-### 11. Honest limitations
+### 12. Honest limitations
 It has not been tested with real clinicians. The retrieval works;
 whether the interface fits a ten-minute consultation is unproven, and
 that is the claim that matters.
@@ -2794,17 +2958,25 @@ inconsistent formatting, scanned documents.
 A local llama3.1 is weaker than a hosted model.
 Accepted deliberately, but it means answers on complex questions are
 less reliable than the retrieval underneath them.
-No formal evaluation set. Leakage was the priority, and it is
-measured in section 8: zero leaks across thirty attempts to trick it.
-Answer quality against a labelled benchmark remains unmeasured.
+The answer-quality benchmark is twenty questions against a synthetic
+fixture and a small local model. Section 9 measures it, but twenty
+questions is a small sample and the numbers describe this setup rather
+than a clinical deployment.
+The answer-quality check sees numbers and named entities, not
+meaning. It cannot tell that a sentence contradicts the record, and it
+cannot detect a finding invented in ordinary lower-case prose. Two blind
+spots are pinned by tests; the rest are not.
+The leak probes cover one path. A different route into the same data
+was not tested, and the authorization layer is exercised by the test
+suite rather than by adversarial probes of its own.
 
-### 12. Running it
+### 13. Running it
 Ollama pulls nomic-embed-text and llama3.1 on first run. Ingestion loads the records and builds the embeddings.
 Nothing reaches the internet after the model pull.
 Stack: Python · FastAPI · PostgreSQL + pgvector · Ollama (llama3.1) ·
 Docker Compose · JWT
 
-### 13. Terms used in this report
+### 14. Terms used in this report
 The terms below are defined the way this report uses them, for a
 reader who wants to check the reasoning rather than take it on
 trust.
@@ -2821,6 +2993,16 @@ AI guessing from memory.
 Scoping - restricting a search to one patient's own
 records before it even starts, rather than searching everyone and
 filtering afterwards.
+Grounded - every number, measurement and named
+entity in the answer appears in the retrieved context it was given. It
+does not mean the answer contains nothing the record does not
+support.
+Worst pass - the weakest result across repeated
+runs of the same benchmark. A sampled model gives a different answer
+each time, so the weakest run is the honest number to quote.
+Mutation control - breaking an answer on purpose to
+check that the checker still catches it. A metric that has been tuned
+needs a test that proves it has not been tuned into uselessness.
 - LINK: [← TermsGuard AI grounding against hallucination](/p/termsguard/)
 - LINK: [Care Agent → the confidence gate](/p/care-agent/)
 - LINK: [← All work](/#clinical-rag)
@@ -2839,7 +3021,7 @@ filtering afterwards.
 
 ## Customer Care Process
 Automation
-8 min read
+18 min read
 Two bots built to replace two manual back-office jobs, with a rule
 about when not to decide.
 Built by Taiwo Alabi. MSc Artificial Intelligence,
@@ -2847,15 +3029,23 @@ National College of Ireland.
 One bot validates records against rules with known right answers, the
 other reads complaints and routes them to one of five back-end teams.
 TF-IDF and Naive Bayes reach 95.2% on 42 held-out tickets, and below
-0.55 confidence the ticket goes to a human instead of being forced
-through. Forty-two tickets is a thin evaluation, and the 0.55 threshold
-was set by judgement about the cost of a needless escalation rather than
-swept.
+0.40 confidence the ticket goes to a human instead of being forced
+through.
+That threshold used to be 0.55, picked by feel. Feeling is not a
+method, so I replaced it with one: the threshold is now selected by
+5-fold cross-validation on the training split, against a business rule
+stated as a number. At 0.40 the bot auto-routes 83.3% of tickets and is
+right every time it does. The old 0.55 was escalating 45% of every
+ticket to a human and buying nothing for it.
+Around that sit the parts of the job that are usually skipped: what
+the model is measured against, whether it is still calibrated, what
+happens when the traffic changes, what reviewers think of its routing,
+and a head-to-head against a language model on the same tickets.
 What this evidences: critiquing model quality and
 evaluation design. A headline accuracy is not the result. What the agent
 does with the tickets it is unsure about is.
 The model section is 5, the escalation decision is 6, where it fails
-is 8, and the unexpected finding is 9.
+is 11, and the unexpected finding is 12.
 
 ### Contents
 The problem
@@ -2874,22 +3064,34 @@ The
 decision that matters: when not to decide
 - LINK: [The
 decision that matters: when not to decide](#6-the-decision-that-matters-when-not-to-decide)
+Being
+right and being sure are different things
+- LINK: [Being
+right and being sure are different things](#7-being-right-and-being-sure-are-different-things)
+Does it still
+work when the world changes?
+- LINK: [Does it still
+work when the world changes?](#8-does-it-still-work-when-the-world-changes)
+Would a language
+model route it better?
+- LINK: [Would a language
+model route it better?](#9-would-a-language-model-route-it-better)
 The second bot:
 rule-based validation
 - LINK: [The second bot:
-rule-based validation](#7-the-second-bot-rule-based-validation)
+rule-based validation](#10-the-second-bot-rule-based-validation)
 Where it fails
-- LINK: [Where it fails](#8-where-it-fails)
+- LINK: [Where it fails](#11-where-it-fails)
 Unexpected finding
-- LINK: [Unexpected finding](#9-unexpected-finding)
+- LINK: [Unexpected finding](#12-unexpected-finding)
 Honest limitations
-- LINK: [Honest limitations](#10-honest-limitations)
+- LINK: [Honest limitations](#13-honest-limitations)
 Running it
-- LINK: [Running it](#11-running-it)
+- LINK: [Running it](#14-running-it)
 Terms used in this
 report
 - LINK: [Terms used in this
-report](#12-terms-used-in-this-report)
+report](#15-terms-used-in-this-report)
 - LINK: [Read the detail pdf](/assets/docs/care_agent_writeup.pdf)
 - LINK: [Check the code](https://github.com/iamtamilore/customer-care-automation)
 
@@ -2908,7 +3110,8 @@ business a second handling pass on work it already paid for once.
 ### 2. Results
 The accuracy number is the least interesting thing here. What matters
 is what the agent does with the tickets it is not confident about, which
-is section 6.
+is section 6, and whether the threshold that decides that is measured or
+guessed, which is also section 6.
 
 ### 3. The process, before
 I mapped out the existing process as a flowchart, using BPMN 2.0 (a
@@ -2932,11 +3135,20 @@ the five routing categories by Naive Bayes, a simple, fast classifier
 built on word probabilities.
 Naive Bayes is a deliberate choice rather than a default. The corpus
 is 210 tickets, which is small, and Naive Bayes is reliable at that
-size. I did not benchmark a heavier model against it, so this choice is
-argued from the corpus size and from inspectability, not from a measured
-comparison. It is also inspectable: I can see which words drive a
-routing decision, which matters when somebody asks why a ticket went
-where it did.
+size. It is also inspectable: I can see which words drive a routing
+decision, which matters when somebody asks why a ticket went where it
+did.
+The reason to keep it is checkable, though. Logistic regression on
+the same features scores exactly the same 0.952, which tells you
+something useful and slightly unflattering: the TF-IDF features
+are doing the work, not the choice of classifier. Naive Bayes
+stays because it is cheaper, faster and easier to explain, not because
+it beats its neighbour.
+That comparison is between two linear-ish models on the same
+features. It says nothing about what a larger model would do with this
+corpus, and I did not test one here. The closest thing to that test is
+section 9, where a language model was run over the same tickets in
+shadow mode and routed them worse.
 Per-class precision, recall and F1: precision is how often a
 category the model picked was actually right, recall is how many of the
 true cases for that category it actually caught, and F1 blends the two
@@ -2951,26 +3163,164 @@ neighbouring categories is a routing problem worth fixing; errors
 scattered evenly would suggest the features themselves are too weak, and
 that is not the pattern.
 
+#### 95.2% against what?
+An accuracy number on its own says nothing. 95.2% sounds excellent
+until you notice the complaints have five roughly equal categories, so a
+bot that always guessed the largest one would score 19%. Any honest
+account of a classifier has to name what it is being compared against.
+Three references are computed on the same split, with the same
+features:
+The keyword baseline is the one that matters: trigger words per
+category, written the way a person triages by hand with a spreadsheet.
+It is what the business does today. The model beats it by 7.1
+points , and beats always-guessing by 76.2.
+That gap is the honest justification for the model existing at all.
+Without the baseline, 95.2% is a number with nothing behind it.
+
 ### 6. The decision
 that matters: when not to decide
 A classifier will always return an answer. Asked to route a ticket it
 has never seen anything like, it will still pick the closest of the five
 categories and report a number. That is the failure mode worth designing
 against.
-So the agent does not have to answer. Any ticket scoring below 0.55
-confidence is flagged needs_human_review and escalated
-instead of routed.
-The economics justify it. A needless escalation costs an agent about
-five minutes. A confident misroute costs the customer days. When one
-error is two orders of magnitude more expensive than the other, the
-correct system is one that escalates freely, and I would rather
-report a lower automation rate than a higher misroute rate .
-The 0.55 is a design setting, not a tuned one. It was chosen from
-that cost asymmetry and held fixed, because sweeping it without real
-escalation costs would only produce a number that looks measured without
-being measured.
+So the agent does not have to answer. Any ticket scoring below 0.40 confidence is flagged needs_human_review and escalated instead of routed.
+The economics justify having a gate at all. A needless escalation
+costs an agent about five minutes. A confident misroute costs the
+customer days. When one error is two orders of magnitude more expensive
+than the other, the correct system is one that escalates freely, and I would rather report a lower automation rate than a higher
+misroute rate .
 
-### 7. The second bot:
+#### That number used to
+be 0.55, and it was wrong
+The original threshold was 0.55, picked by feel. Feeling is not a
+method, so I replaced it with one.
+evaluate.py sweeps the threshold range and measures the
+trade-off at each point: coverage (the share of tickets
+the bot routes on its own) against accuracy (how often
+it is right when it does). A threshold of 0 gives 100% coverage and the
+base accuracy. A threshold of 1 gives almost no coverage and
+near-perfect accuracy. The useful question is where the curve bends.
+The threshold is then selected by 5-fold cross-validation on
+the training split only , against a business rule stated as a
+number: when the bot routes on its own, it must be right at least
+98% of the time . Selecting a threshold on the test set and then
+reporting test accuracy at that threshold would be fitting the threshold
+to the test set, which inflates every number in the report. So the test
+set is touched once, at the end.
+The selected threshold is 0.40 . On the held-out test
+set:
+Here is the uncomfortable part worth stating plainly: the old
+threshold of 0.55 was escalating 45% of every ticket to a human and
+buying nothing for it. It routed fewer tickets than 0.40 and
+was no more accurate on the tickets it did route. The bot was
+under-confident, not over-confident, so a high threshold threw away good
+work for free.
+One caveat on these numbers. 100% accuracy on 35
+auto-routed tickets is 35 tickets. It is a good result on a small
+sample, not proof of perfection, and the test set is 42 tickets in
+total. The claim this supports is that the threshold is no longer
+arbitrary and that the old one was costing coverage for nothing. It is
+not a claim that the bot is perfect.
+
+### 7. Being
+right and being sure are different things
+A model that cannot tell the difference will eventually route
+something important to the wrong place with total conviction. The
+threshold is the bot admitting it has limits.
+So the confidence number gets checked, not assumed. On the held-out
+test set:
+Brier score 0.2003 (lower is better) and expected calibration error 0.4006 over 10 confidence
+bins.
+The direction of the error is the useful part. The model's stated
+confidence averages around 0.55 while its actual accuracy on the
+held-out set is 95.2%. It is under-confident : it hedges
+more than its accuracy justifies. That is why the old 0.55 threshold was
+throwing away good work. A calibration error of 0.40 sounds alarming
+until you know which way it points, and here it points in the safe
+direction.
+Calibration is also the reason the threshold is not simply "the
+confidence where it gets right". Accuracy on the auto-routed subset is
+100% at 0.40 and above, so the curve is flat over a wide band, and
+picking the left edge of that band buys coverage without costing
+correctness.
+
+#### The loop
+that has to close for any of this to matter
+The reviews are only useful if someone is actually checking the
+escalated tickets, and their corrections are only useful if they are
+recorded. feedback.py is the write side of that loop: a
+reviewer says the bot was wrong and says what the right answer was, and
+the correction log becomes a retraining set rather than a complaint
+list. When reviewers overturn too much of the model's work, the log says
+so and asks for a retrain.
+The gate is only half a system without this half. A bot that
+escalates tickets into a void has moved the work, not removed it.
+
+### 8. Does it still
+work when the world changes?
+A classifier keeps reporting a comfortable accuracy long after the
+language has moved on. New products, new promotions, new outage wording,
+new scam patterns. None of that changes the model file on disk, and none
+of it shows up in the accuracy score until someone has already routed
+the wrong tickets.
+So drift.py watches for drift instead of waiting for the
+score to fall. Three signals, all computable without labels:
+input drift - the share of incoming words the model
+has never seen before, and the ticket length distribution
+prediction drift - the mix of predicted categories
+has moved away from the training mix, measured with the population
+stability index
+confidence drift - the model's own confidence has
+fallen relative to its confidence on the training data
+The confidence check is measured against the model's own training
+confidence, not against a number picked out of the air. And nothing is
+reported below 30 incoming tickets, because five tickets cannot
+establish a distribution.
+Verified against controlled cases, not just
+asserted. Feeding the detector a batch drawn from the training
+distribution produces no drift. Feeding it a batch with new vocabulary
+and doubled ticket length flags input drift, length drift and a
+confidence drop. Feeding it a batch where every prediction has collapsed
+onto one category flags prediction drift with a PSI of 11.05. A detector
+that fires on everything is not a detector, so the no-drift case is
+tested as carefully as the drift case.
+
+### 9. Would a language
+model route it better?
+Maybe. That is worth measuring rather than arguing about, so shadow.py runs a language model over the same tickets and
+compares its routing to the classifier's without changing
+anything the business does . The classifier's decision is what
+gets written. The model's answer is recorded beside it, never in place
+of it.
+The model is the free NVIDIA NIM route
+( minimaxai/minimax-m3.1-flash ), called through ~/.llm/ask.py , which is the single chokepoint for every
+model call on this machine: it enforces the budget ceiling, caches
+responses and writes every call to the ledger. Nothing bypasses it. The
+route costs nothing per call.
+Measured on the same 42 held-out tickets the classifier was
+scored on:
+They agreed on 83.3% of tickets. On the 5 where they disagreed, the
+classifier was right 4 times and the model was right once.
+So the answer is no, on this data the cheap classifier is
+better. That is a real result and it is worth stating rather
+than hiding behind "AI is better". A model that understands nuance is
+not automatically a model that routes well, and at 86.7% against 96.7%
+the language model would have made the routing worse.
+Two details make this an honest comparison rather than a rigged
+one:
+12 of the 42 tickets were refused because they
+contain a phone number. The free model route is an external service, and
+the guard refuses to send anything carrying an email, phone number or
+national ID. The classifier's decision stands on every one of them. That
+is why the table above compares both models on the same 30 tickets
+rather than against each model's full set.
+The comparison is like-for-like. Reporting the
+classifier's 95.2% (42 tickets) against the model's 86.7% (30 tickets)
+would flatter the classifier by comparing different populations. The
+table gives the classifier's score on those same 30 tickets as
+well.
+
+### 10. The second bot:
 rule-based validation
 The validator checking each record against its
 requirements.
@@ -2984,12 +3334,12 @@ introduce uncertainty where none needs to exist. Choosing not to use ML
 is as much a design decision as choosing to.
 Outputs: routed_tickets.csv , validation_exceptions.csv , and the daily report in both .xlsx and .docx .
 
-### 8. Where it fails
+### 11. Where it fails
 Neighbouring categories swap. The confusion matrix
 shows two errors, both between P_BILL and REFUND. Billing and refund
 complaints share vocabulary, and the model picked the wrong one of the
 two in each case. Every other prediction landed on the diagonal.
-The gate moves uncertainty, it does not remove it. A ticket below 0.55 is not answered more accurately, it is handed to a
+The gate moves uncertainty, it does not remove it. A ticket below 0.40 is not answered more accurately, it is handed to a
 person. The cost shifts from a misroute to an escalation, and the
 accuracy figure stops counting it either way.
 The rule bot only catches the rules it was written
@@ -2999,8 +3349,16 @@ segment, passes through clean.
 The evaluation is 42 tickets. 95.2% is 40 of 42, so
 one ticket moves the figure by more than two points. The error pattern
 is the finding here; the percentage is not.
+The shadow comparison covers 30 tickets, not 42. The guard refuses anything with an identifier, so the language model
+never saw 12 of the 42. Its 86.7% is a real number on a real subset, but
+it is not a score on the full test set and I have not tried to make it
+look like one.
+Drift detection has never seen a real drift. The
+detector is verified against synthetic batches with new vocabulary and
+collapsed predictions. On live traffic, the first false alarm will need
+tuning, and that tuning has not happened yet.
 
-### 9. Unexpected finding
+### 12. Unexpected finding
 The part I did not expect was how much one half of the project
 resisted machine learning. I went in planning to automate two jobs with
 models. Mapping the first one as a process, before writing any code,
@@ -3010,8 +3368,16 @@ would add uncertainty where none is needed, so that half became rules
 with named exceptions instead.
 The useful output of the process model was not the diagram. It was
 the decision to leave machine learning out of one of the two jobs.
+The second surprise was less dramatic and more useful. When I finally
+swept the confidence threshold, the number I had defended by argument,
+0.55, turned out to be strictly worse than a lower one: it escalated 45%
+of every ticket and was no more accurate on the tickets it did route.
+The bot was under-confident, not over-confident, which is the opposite
+of what I had assumed when I set the threshold by feel. A threshold
+chosen by reasoning about costs can still be the wrong number, and the
+only way to know which was to measure it.
 
-### 10. Honest limitations
+### 13. Honest limitations
 The corpus is small and synthetic. 210 generated tickets across five
 categories. Real complaints are messier: code-switching, abbreviations,
 several issues in one message. The generator was written to be
@@ -3021,16 +3387,33 @@ single ticket moves the figure by more than two points. The pattern of
 errors is more informative than the headline number.
 Five categories is a simplification. A real network has more teams
 and less clean boundaries between them.
-The confidence threshold was set by judgement, not swept. 0.55
-reflects the cost asymmetry described above, but a proper sweep against
-real escalation costs would be the honest way to fix it.
+The threshold is now measured, but against a business rule I
+invented. The 98% auto-routed accuracy target is a stated
+assumption about what the business can tolerate, not a figure taken from
+a cost model. The selection method is sound; the target itself is a
+judgement, and a different target would select a different
+threshold.
+Calibration is measured on 42 tickets. A Brier
+score of 0.2003 and an ECE of 0.4006 on that sample are indicative, not
+precise, and the under-confidence direction is consistent enough to
+trust but not precise enough to quote as a correction factor.
+The language model comparison is one model on one
+corpus. The free NIM route scored below the classifier here.
+That does not establish that language models are worse at routing in
+general, only that on these 30 tickets they were worse than a
+seven-point-better baseline.
+The drift detector has never run on live traffic. It is verified against controlled synthetic batches, which is the honest
+limit of what I can claim.
+No production data is involved anywhere. Every
+number in this report comes from synthetic fixtures, because real
+telecom mediation data is confidential and GDPR-protected.
 
-### 11. Running it
+### 14. Running it
 Seeded, so results reproduce on every run.
 Stack: Python · scikit-learn (TF-IDF, Naive Bayes) · pandas · BPMN
 2.0 · openpyxl · python-docx
 
-### 12. Terms used in this report
+### 15. Terms used in this report
 The terms below are defined the way this report uses them, for a
 reader who wants to check the reasoning rather than take it on
 trust.
@@ -3051,6 +3434,31 @@ guesses a category based on which words showed up in similar tickets
 before.
 BPMN 2.0 - a standard way of drawing a business
 process as a flowchart, before automating any of it.
+Coverage - the share of tickets the bot routes on
+its own rather than escalating. High coverage is not automatically good;
+it only means something next to the accuracy on the tickets it
+kept.
+Confidence threshold - the score below which the
+bot hands the ticket to a human instead of deciding.
+Calibration - whether the confidence the model
+states matches how often it is right. A model that says 0.8 and is right
+80% of the time is calibrated.
+Brier score - one number for calibration, computed
+by squaring how far each stated confidence is from the actual outcome
+and averaging. Lower is better.
+Expected calibration error - how far the stated
+confidence is from the actual accuracy, averaged across confidence
+bands. Lower is better.
+Drift - the incoming data quietly changing shape so
+the model stops fitting it, while its own accuracy score stays where it
+was.
+Population stability index (PSI) - how far a
+distribution has moved, used here to compare the mix of predicted
+categories now against the mix in the training data.
+Shadow mode - running a second system alongside the
+live one, recording what it would have done without letting it do
+anything. The live decision is unchanged, so the comparison costs
+nothing except a comparison.
 - LINK: [← Smart Medical Records wrong-patient retrieval](/p/clinical-rag/)
 - LINK: [Image QA Gate → which error to make](/p/image-qa/)
 - LINK: [← All work](/#care-agent)
@@ -3325,7 +3733,7 @@ TermsGuard AI shows the passage a flag came from, not an article it claims to qu
 - LINK: [TermsGuard AI](/p/termsguard/)
 Smart Medical Records per patient before ranking, not filtered after. Tried 30 ways to leak data, 0 worked
 - LINK: [Smart Medical Records](/p/clinical-rag/)
-Care Agent below 0.55 a human decides. 95.2% on the 40 of 42 it routed
+Care Agent below 0.40 a human decides. 95.2% on the 40 of 42 it routed
 - LINK: [Care Agent](/p/care-agent/)
 Image QA Gate against pixel difference at F1 0.59 and kNN at 0.26. Reached 0.90
 - LINK: [Image QA Gate](/p/image-qa/)
@@ -4882,6 +5290,31 @@ Play the episode
 
 ---
 
+## PAGE: /linkedin/day-003/
+
+- LINK: [LinkedIn 365](/linkedin/)
+LINKEDIN 365 / DAY 003 / 365
+
+## Day 003: catch drifted campaign images before publishing
+AI image generators can drift on a brand's colours and details. I built a gate that checks for that drift before an image is published.
+
+### The problem
+Generated images can quietly change a brand's colours and details from one shot to the next. The result can look finished while failing the campaign's visual rules.
+
+### The gate
+The gate uses frozen ResNet50 Siamese features. Its decision threshold was tuned on validation data only, then the gate was tested on 90 sealed pairs.
+
+### Measured result
+The test used 90 sealed pairs. McNemar's test against pixel difference returned p = 0.19, so 90 pairs cannot rule out luck.
+
+### Current limit
+The sample is too small to settle the statistical advantage. The next step is a larger sealed test set, with the same validation-only tuning rule.
+- LINK: [All LinkedIn 365 guides](/linkedin/)
+- LINK: [Portfolio](/)
+- LINK: [newalabitaiwo625@gmail.com](mailto:newalabitaiwo625@gmail.com)
+
+---
+
 ## PAGE: /linkedin/
 
 - LINK: [LinkedIn 365](/linkedin/)
@@ -4893,6 +5326,8 @@ One engineering decision each day, with the failure, the change, and the evidenc
 ### Series guides
 Day 002: a missing image must stop the build
 - LINK: [Day 002: a missing image must stop the build](/linkedin/day-002/)
+Day 003: catch drifted campaign images before publishing
+- LINK: [Day 003: catch drifted campaign images before publishing](/linkedin/day-003/)
 
 ### Previous post
 Day 001 on LinkedIn
@@ -4912,7 +5347,7 @@ Found a reporting gap that had been sending the wrong subscriber numbers upstrea
 Taiwo Alabi · MSc AI, NCI Dublin
 
 ### The one that ships
-- LINK: [01 TermsGuard AI Reads privacy policies and flags risky clauses, grounded in the exact rule text. A pure cosine classifier gets negation backwards, so the classifier proposes and a model rules. 102 Reference clauses (52 fair, 50 unfair) 4,527 Chunks in retrieval index 15 Clauses routed to model per analysis Live demo ↗](/p/termsguard/)
+- LINK: [01 TermsGuard AI Reads privacy policies and flags risky clauses, grounded in the exact rule text. A pure cosine classifier gets negation backwards, so the classifier proposes and a model rules. 102 Reference clauses (52 fair, 50 unfair) 550 Chunks in retrieval index 20 Clauses routed to model per analysis (10 flagged, 10 protective) Live demo ↗](/p/termsguard/)
 
 #### TermsGuard AI
 Reads privacy policies and flags risky clauses, grounded in the exact rule text. A pure cosine classifier gets negation backwards, so the classifier proposes and a model rules.

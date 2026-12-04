@@ -25,7 +25,7 @@
 <div class="wrap">
 <hr class="rule"><h1 id="customer-care-process-automation">Customer Care Process
 Automation</h1>
-<p class="readtime">8 min read</p>
+<p class="readtime">18 min read</p>
 <p>Two bots built to replace two manual back-office jobs, with a rule
 about when not to decide.</p>
 <p><strong>Built by Taiwo Alabi.</strong> MSc Artificial Intelligence,
@@ -33,15 +33,23 @@ National College of Ireland.</p>
 <p>One bot validates records against rules with known right answers, the
 other reads complaints and routes them to one of five back-end teams.
 TF-IDF and Naive Bayes reach 95.2% on 42 held-out tickets, and below
-0.55 confidence the ticket goes to a human instead of being forced
-through. Forty-two tickets is a thin evaluation, and the 0.55 threshold
-was set by judgement about the cost of a needless escalation rather than
-swept.</p>
+0.40 confidence the ticket goes to a human instead of being forced
+through.</p>
+<p>That threshold used to be 0.55, picked by feel. Feeling is not a
+method, so I replaced it with one: the threshold is now selected by
+5-fold cross-validation on the training split, against a business rule
+stated as a number. At 0.40 the bot auto-routes 83.3% of tickets and is
+right every time it does. The old 0.55 was escalating 45% of every
+ticket to a human and buying nothing for it.</p>
+<p>Around that sit the parts of the job that are usually skipped: what
+the model is measured against, whether it is still calibrated, what
+happens when the traffic changes, what reviewers think of its routing,
+and a head-to-head against a language model on the same tickets.</p>
 <p><strong>What this evidences:</strong> critiquing model quality and
 evaluation design. A headline accuracy is not the result. What the agent
 does with the tickets it is unsure about is.</p>
 <p>The model section is 5, the escalation decision is 6, where it fails
-is 8, and the unexpected finding is 9.</p>
+is 11, and the unexpected finding is 12.</p>
 <hr />
 <div class="toc"><h2 id="contents" style="margin-top:0">Contents</h2><ol>
 <li><a href="#1-the-problem">The problem</a></li>
@@ -52,13 +60,19 @@ is 8, and the unexpected finding is 9.</p>
 works</a></li>
 <li><a href="#6-the-decision-that-matters-when-not-to-decide">The
 decision that matters: when not to decide</a></li>
-<li><a href="#7-the-second-bot-rule-based-validation">The second bot:
+<li><a href="#7-being-right-and-being-sure-are-different-things">Being
+right and being sure are different things</a></li>
+<li><a href="#8-does-it-still-work-when-the-world-changes">Does it still
+work when the world changes?</a></li>
+<li><a href="#9-would-a-language-model-route-it-better">Would a language
+model route it better?</a></li>
+<li><a href="#10-the-second-bot-rule-based-validation">The second bot:
 rule-based validation</a></li>
-<li><a href="#8-where-it-fails">Where it fails</a></li>
-<li><a href="#9-unexpected-finding">Unexpected finding</a></li>
-<li><a href="#10-honest-limitations">Honest limitations</a></li>
-<li><a href="#11-running-it">Running it</a></li>
-<li><a href="#12-terms-used-in-this-report">Terms used in this
+<li><a href="#11-where-it-fails">Where it fails</a></li>
+<li><a href="#12-unexpected-finding">Unexpected finding</a></li>
+<li><a href="#13-honest-limitations">Honest limitations</a></li>
+<li><a href="#14-running-it">Running it</a></li>
+<li><a href="#15-terms-used-in-this-report">Terms used in this
 report</a></li>
 </ol></div><div class="resources"><a href="/assets/docs/care_agent_writeup.pdf">Read the detail<span class="tag">pdf</span></a><a href="https://github.com/iamtamilore/customer-care-automation">Check the code</a></div>
 <h2 id="1-the-problem">1. The problem</h2>
@@ -84,29 +98,54 @@ business a second handling pass on work it already paid for once.</p>
 <tbody>
 <tr class="odd">
 <td>Confidence threshold for escalation</td>
-<td>0.55, set by design from the cost asymmetry, not swept</td>
+<td>0.40, selected by 5-fold cross-validation on the training split</td>
 </tr>
 <tr class="even">
 <td>Routing accuracy on held-out tickets</td>
 <td>95.2% (40 of 42)</td>
 </tr>
 <tr class="odd">
+<td>Auto-routed coverage at 0.40</td>
+<td>83.3% (35 of 42), 100% accurate on those 35</td>
+</tr>
+<tr class="even">
+<td>Auto-routed coverage at the old 0.55</td>
+<td>54.8% (23 of 42), same 100% accuracy</td>
+</tr>
+<tr class="odd">
+<td>Accuracy against hand-written keyword rules</td>
+<td>0.952 against 0.881, a 7.1 point gap</td>
+</tr>
+<tr class="even">
+<td>Calibration</td>
+<td>Brier 0.2003, expected calibration error 0.4006</td>
+</tr>
+<tr class="odd">
+<td>Language model, same 30 comparable tickets</td>
+<td>86.7% against the classifier's 96.7%</td>
+</tr>
+<tr class="even">
 <td>Labelled corpus</td>
 <td>210 tickets, 42 per category</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Categories</td>
 <td>5</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Manual processes replaced</td>
 <td>2</td>
+</tr>
+<tr class="odd">
+<td>Regression suite</td>
+<td>34 tests, no network or model endpoint needed</td>
 </tr>
 </tbody>
 </table></div>
 <p>The accuracy number is the least interesting thing here. What matters
 is what the agent does with the tickets it is not confident about, which
-is section 6.</p>
+is section 6, and whether the threshold that decides that is measured or
+guessed, which is also section 6.</p>
 <hr />
 <h2 id="3-the-process-before">3. The process, before</h2>
 <figure><a href="/assets/img/as_is.jpg" target="_blank" rel="noopener"><img src="/assets/img/as_is.jpg" alt="As-is process" loading="lazy"></a><figcaption>Before the bot. Three
@@ -138,11 +177,20 @@ the five routing categories by Naive Bayes, a simple, fast classifier
 built on word probabilities.</p>
 <p>Naive Bayes is a deliberate choice rather than a default. The corpus
 is 210 tickets, which is small, and Naive Bayes is reliable at that
-size. I did not benchmark a heavier model against it, so this choice is
-argued from the corpus size and from inspectability, not from a measured
-comparison. It is also inspectable: I can see which words drive a
-routing decision, which matters when somebody asks why a ticket went
-where it did.</p>
+size. It is also inspectable: I can see which words drive a routing
+decision, which matters when somebody asks why a ticket went where it
+did.</p>
+<p>The reason to keep it is checkable, though. Logistic regression on
+the same features scores exactly the same 0.952, which tells you
+something useful and slightly unflattering: <strong>the TF-IDF features
+are doing the work, not the choice of classifier.</strong> Naive Bayes
+stays because it is cheaper, faster and easier to explain, not because
+it beats its neighbour.</p>
+<p>That comparison is between two linear-ish models on the same
+features. It says nothing about what a larger model would do with this
+corpus, and I did not test one here. The closest thing to that test is
+section 9, where a language model was run over the same tickets in
+shadow mode and routed them worse.</p>
 <figure><a href="/assets/img/fig1_classification_report.png" target="_blank" rel="noopener"><img src="/assets/img/fig1_classification_report.png" alt="Classification report" loading="lazy"></a><figcaption>Precision, recall and F1 per category
 on the 42 held-out tickets. P_BILL is the weak class at 0.88. The other
 four categories are at 1.00. The weakness is visible in the confusion
@@ -163,31 +211,310 @@ failure mode the escalation gate is meant to absorb.</figcaption></figure>
 neighbouring categories is a routing problem worth fixing; errors
 scattered evenly would suggest the features themselves are too weak, and
 that is not the pattern.</p>
+<h3 id="952-against-what">95.2% against what?</h3>
+<p>An accuracy number on its own says nothing. 95.2% sounds excellent
+until you notice the complaints have five roughly equal categories, so a
+bot that always guessed the largest one would score 19%. Any honest
+account of a classifier has to name what it is being compared against.
+Three references are computed on the same split, with the same
+features:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Accuracy</th>
+<th>Macro F1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Always guess the largest class</td>
+<td>0.190</td>
+<td>0.064</td>
+</tr>
+<tr class="even">
+<td>Hand-written keyword rules</td>
+<td>0.881</td>
+<td>0.882</td>
+</tr>
+<tr class="odd">
+<td>TF-IDF + logistic regression</td>
+<td>0.952</td>
+<td>0.953</td>
+</tr>
+<tr class="even">
+<td><strong>TF-IDF + Naive Bayes (shipped)</strong></td>
+<td><strong>0.952</strong></td>
+<td><strong>0.953</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The keyword baseline is the one that matters: trigger words per
+category, written the way a person triages by hand with a spreadsheet.
+It is what the business does today. <strong>The model beats it by 7.1
+points</strong>, and beats always-guessing by 76.2.</p>
+<p>That gap is the honest justification for the model existing at all.
+Without the baseline, 95.2% is a number with nothing behind it.</p>
 <hr />
 <h2 id="6-the-decision-that-matters-when-not-to-decide">6. The decision
 that matters: when not to decide</h2>
-<figure><a href="/assets/img/fig4_confidence_scores.png" target="_blank" rel="noopener"><img src="/assets/img/fig4_confidence_scores.png" alt="Confidence distribution" loading="lazy"></a><figcaption>Five tickets. Two of them (red, at
-0.37 and 0.41) fall under the 0.55 line and go to a human. Three of them
-(teal, above the line) get auto-routed. The bar chart is the escalation
+<figure><a href="/assets/img/fig4_confidence_scores.png" target="_blank" rel="noopener"><img src="/assets/img/fig4_confidence_scores.png" alt="Confidence distribution" loading="lazy"></a><figcaption>Five tickets. One of them (red, at
+0.37) falls under the 0.40 line and goes to a human. Four of them (teal,
+above the line) get auto-routed. The bar chart is the escalation
 decision in its rawest form.</figcaption></figure>
 <p>A classifier will always return an answer. Asked to route a ticket it
 has never seen anything like, it will still pick the closest of the five
 categories and report a number. That is the failure mode worth designing
 against.</p>
-<p>So the agent does not have to answer. Any ticket scoring below 0.55
-confidence is flagged <code>needs_human_review</code> and escalated
-instead of routed.</p>
-<p>The economics justify it. A needless escalation costs an agent about
-five minutes. A confident misroute costs the customer days. When one
-error is two orders of magnitude more expensive than the other, the
-correct system is one that escalates freely, and <strong>I would rather
-report a lower automation rate than a higher misroute rate</strong>.</p>
-<p>The 0.55 is a design setting, not a tuned one. It was chosen from
-that cost asymmetry and held fixed, because sweeping it without real
-escalation costs would only produce a number that looks measured without
-being measured.</p>
+<p>So the agent does not have to answer. Any ticket scoring below
+<strong>0.40</strong> confidence is flagged
+<code>needs_human_review</code> and escalated instead of routed.</p>
+<p>The economics justify having a gate at all. A needless escalation
+costs an agent about five minutes. A confident misroute costs the
+customer days. When one error is two orders of magnitude more expensive
+than the other, the correct system is one that escalates freely, and
+<strong>I would rather report a lower automation rate than a higher
+misroute rate</strong>.</p>
+<h3 id="that-number-used-to-be-055-and-it-was-wrong">That number used to
+be 0.55, and it was wrong</h3>
+<p>The original threshold was 0.55, picked by feel. Feeling is not a
+method, so I replaced it with one.</p>
+<p><code>evaluate.py</code> sweeps the threshold range and measures the
+trade-off at each point: <strong>coverage</strong> (the share of tickets
+the bot routes on its own) against <strong>accuracy</strong> (how often
+it is right when it does). A threshold of 0 gives 100% coverage and the
+base accuracy. A threshold of 1 gives almost no coverage and
+near-perfect accuracy. The useful question is where the curve bends.</p>
+<p>The threshold is then selected by <strong>5-fold cross-validation on
+the training split only</strong>, against a business rule stated as a
+number: <em>when the bot routes on its own, it must be right at least
+98% of the time</em>. Selecting a threshold on the test set and then
+reporting test accuracy at that threshold would be fitting the threshold
+to the test set, which inflates every number in the report. So the test
+set is touched once, at the end.</p>
+<p>The selected threshold is <strong>0.40</strong>. On the held-out test
+set:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Threshold</th>
+<th>Coverage</th>
+<th>Auto-routed accuracy</th>
+<th>Errors</th>
+<th>Escalated to a human</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.30</td>
+<td>92.9%</td>
+<td>100.0%</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td><strong>0.40 (selected)</strong></td>
+<td><strong>83.3%</strong></td>
+<td><strong>100.0%</strong></td>
+<td><strong>0</strong></td>
+<td><strong>7</strong></td>
+</tr>
+<tr class="odd">
+<td>0.50</td>
+<td>66.7%</td>
+<td>100.0%</td>
+<td>0</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>0.55 (old)</td>
+<td>54.8%</td>
+<td>100.0%</td>
+<td>0</td>
+<td>19</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here is the uncomfortable part worth stating plainly: <strong>the old
+threshold of 0.55 was escalating 45% of every ticket to a human and
+buying nothing for it.</strong> It routed fewer tickets than 0.40 and
+was no more accurate on the tickets it did route. The bot was
+under-confident, not over-confident, so a high threshold threw away good
+work for free.</p>
+<p><strong>One caveat on these numbers.</strong> 100% accuracy on 35
+auto-routed tickets is 35 tickets. It is a good result on a small
+sample, not proof of perfection, and the test set is 42 tickets in
+total. The claim this supports is that the threshold is no longer
+arbitrary and that the old one was costing coverage for nothing. It is
+not a claim that the bot is perfect.</p>
 <hr />
-<h2 id="7-the-second-bot-rule-based-validation">7. The second bot:
+<h2 id="7-being-right-and-being-sure-are-different-things">7. Being
+right and being sure are different things</h2>
+<p>A model that cannot tell the difference will eventually route
+something important to the wrong place with total conviction. The
+threshold is the bot admitting it has limits.</p>
+<p>So the confidence number gets checked, not assumed. On the held-out
+test set:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>Stated confidence</th>
+<th>Actual accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>General</td>
+<td>0.540</td>
+<td>1.000</td>
+</tr>
+<tr class="even">
+<td>Network</td>
+<td>0.506</td>
+<td>1.000</td>
+</tr>
+<tr class="odd">
+<td>Payment/Billing</td>
+<td>0.544</td>
+<td>0.875</td>
+</tr>
+<tr class="even">
+<td>Refunds</td>
+<td>0.555</td>
+<td>0.889</td>
+</tr>
+<tr class="odd">
+<td>SIM activation</td>
+<td>0.615</td>
+<td>1.000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Brier score 0.2003</strong> (lower is better) and
+<strong>expected calibration error 0.4006</strong> over 10 confidence
+bins.</p>
+<p>The direction of the error is the useful part. The model's stated
+confidence averages around 0.55 while its actual accuracy on the
+held-out set is 95.2%. It is <strong>under-confident</strong>: it hedges
+more than its accuracy justifies. That is why the old 0.55 threshold was
+throwing away good work. A calibration error of 0.40 sounds alarming
+until you know which way it points, and here it points in the safe
+direction.</p>
+<p>Calibration is also the reason the threshold is not simply "the
+confidence where it gets right". Accuracy on the auto-routed subset is
+100% at 0.40 and above, so the curve is flat over a wide band, and
+picking the left edge of that band buys coverage without costing
+correctness.</p>
+<h3 id="the-loop-that-has-to-close-for-any-of-this-to-matter">The loop
+that has to close for any of this to matter</h3>
+<p>The reviews are only useful if someone is actually checking the
+escalated tickets, and their corrections are only useful if they are
+recorded. <code>feedback.py</code> is the write side of that loop: a
+reviewer says the bot was wrong and says what the right answer was, and
+the correction log becomes a retraining set rather than a complaint
+list. When reviewers overturn too much of the model's work, the log says
+so and asks for a retrain.</p>
+<p>The gate is only half a system without this half. A bot that
+escalates tickets into a void has moved the work, not removed it.</p>
+<hr />
+<h2 id="8-does-it-still-work-when-the-world-changes">8. Does it still
+work when the world changes?</h2>
+<p>A classifier keeps reporting a comfortable accuracy long after the
+language has moved on. New products, new promotions, new outage wording,
+new scam patterns. None of that changes the model file on disk, and none
+of it shows up in the accuracy score until someone has already routed
+the wrong tickets.</p>
+<p>So <code>drift.py</code> watches for drift instead of waiting for the
+score to fall. Three signals, all computable without labels:</p>
+<ul>
+<li><strong>input drift</strong> - the share of incoming words the model
+has never seen before, and the ticket length distribution</li>
+<li><strong>prediction drift</strong> - the mix of predicted categories
+has moved away from the training mix, measured with the population
+stability index</li>
+<li><strong>confidence drift</strong> - the model's own confidence has
+fallen relative to its confidence on the training data</li>
+</ul>
+<p>The confidence check is measured against the model's own training
+confidence, not against a number picked out of the air. And nothing is
+reported below 30 incoming tickets, because five tickets cannot
+establish a distribution.</p>
+<p><strong>Verified against controlled cases, not just
+asserted.</strong> Feeding the detector a batch drawn from the training
+distribution produces no drift. Feeding it a batch with new vocabulary
+and doubled ticket length flags input drift, length drift and a
+confidence drop. Feeding it a batch where every prediction has collapsed
+onto one category flags prediction drift with a PSI of 11.05. A detector
+that fires on everything is not a detector, so the no-drift case is
+tested as carefully as the drift case.</p>
+<hr />
+<h2 id="9-would-a-language-model-route-it-better">9. Would a language
+model route it better?</h2>
+<p>Maybe. That is worth measuring rather than arguing about, so
+<code>shadow.py</code> runs a language model over the same tickets and
+compares its routing to the classifier's <strong>without changing
+anything the business does</strong>. The classifier's decision is what
+gets written. The model's answer is recorded beside it, never in place
+of it.</p>
+<p>The model is the free NVIDIA NIM route
+(<code>minimaxai/minimax-m3.1-flash</code>), called through
+<code>~/.llm/ask.py</code>, which is the single chokepoint for every
+model call on this machine: it enforces the budget ceiling, caches
+responses and writes every call to the ledger. Nothing bypasses it. The
+route costs nothing per call.</p>
+<p><strong>Measured on the same 42 held-out tickets the classifier was
+scored on:</strong></p><div class="stats-strip"><span class="stat">escalates rather than guesses, below 0.40</span><span class="stat">95.2% on 40 of 42 held-out tickets</span><span class="stat">2 manual processes replaced</span></div>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Tickets answered</th>
+<th>Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Classifier</td>
+<td>42</td>
+<td>95.2%</td>
+</tr>
+<tr class="even">
+<td>Classifier, on the tickets the model could answer</td>
+<td>30</td>
+<td>96.7%</td>
+</tr>
+<tr class="odd">
+<td>Free language model</td>
+<td>30</td>
+<td>86.7%</td>
+</tr>
+</tbody>
+</table></div>
+<p>They agreed on 83.3% of tickets. On the 5 where they disagreed, the
+classifier was right 4 times and the model was right once.</p>
+<p><strong>So the answer is no, on this data the cheap classifier is
+better.</strong> That is a real result and it is worth stating rather
+than hiding behind "AI is better". A model that understands nuance is
+not automatically a model that routes well, and at 86.7% against 96.7%
+the language model would have made the routing worse.</p>
+<p>Two details make this an honest comparison rather than a rigged
+one:</p>
+<ul>
+<li><strong>12 of the 42 tickets were refused</strong> because they
+contain a phone number. The free model route is an external service, and
+the guard refuses to send anything carrying an email, phone number or
+national ID. The classifier's decision stands on every one of them. That
+is why the table above compares both models on the same 30 tickets
+rather than against each model's full set.</li>
+<li><strong>The comparison is like-for-like.</strong> Reporting the
+classifier's 95.2% (42 tickets) against the model's 86.7% (30 tickets)
+would flatter the classifier by comparing different populations. The
+table gives the classifier's score on those same 30 tickets as
+well.</li>
+</ul>
+<hr />
+<h2 id="10-the-second-bot-rule-based-validation">10. The second bot:
 rule-based validation</h2>
 <figure><a href="/assets/img/fig3_rpa_validation.jpg" target="_blank" rel="noopener"><img src="/assets/img/fig3_rpa_validation.jpg" alt="RPA validation" loading="lazy"></a><figcaption>The
 second bot, the rule-based one, ran on 120 records and flagged 5. Each
@@ -208,14 +535,14 @@ is as much a design decision as choosing to.</p>
 <code>validation_exceptions.csv</code>, and the daily report in both
 <code>.xlsx</code> and <code>.docx</code>.</p>
 <hr />
-<h2 id="8-where-it-fails">8. Where it fails</h2>
+<h2 id="11-where-it-fails">11. Where it fails</h2>
 <ul>
 <li><strong>Neighbouring categories swap.</strong> The confusion matrix
 shows two errors, both between P_BILL and REFUND. Billing and refund
 complaints share vocabulary, and the model picked the wrong one of the
 two in each case. Every other prediction landed on the diagonal.</li>
 <li><strong>The gate moves uncertainty, it does not remove it.</strong>
-A ticket below 0.55 is not answered more accurately, it is handed to a
+A ticket below 0.40 is not answered more accurately, it is handed to a
 person. The cost shifts from a misroute to an escalation, and the
 accuracy figure stops counting it either way.</li>
 <li><strong>The rule bot only catches the rules it was written
@@ -225,9 +552,18 @@ segment, passes through clean.</li>
 <li><strong>The evaluation is 42 tickets.</strong> 95.2% is 40 of 42, so
 one ticket moves the figure by more than two points. The error pattern
 is the finding here; the percentage is not.</li>
+<li><strong>The shadow comparison covers 30 tickets, not 42.</strong>
+The guard refuses anything with an identifier, so the language model
+never saw 12 of the 42. Its 86.7% is a real number on a real subset, but
+it is not a score on the full test set and I have not tried to make it
+look like one.</li>
+<li><strong>Drift detection has never seen a real drift.</strong> The
+detector is verified against synthetic batches with new vocabulary and
+collapsed predictions. On live traffic, the first false alarm will need
+tuning, and that tuning has not happened yet.</li>
 </ul>
 <hr />
-<h2 id="9-unexpected-finding">9. Unexpected finding</h2>
+<h2 id="12-unexpected-finding">12. Unexpected finding</h2>
 <p>The part I did not expect was how much one half of the project
 resisted machine learning. I went in planning to automate two jobs with
 models. Mapping the first one as a process, before writing any code,
@@ -237,8 +573,16 @@ would add uncertainty where none is needed, so that half became rules
 with named exceptions instead.</p>
 <p>The useful output of the process model was not the diagram. It was
 the decision to leave machine learning out of one of the two jobs.</p>
+<p>The second surprise was less dramatic and more useful. When I finally
+swept the confidence threshold, the number I had defended by argument,
+0.55, turned out to be strictly worse than a lower one: it escalated 45%
+of every ticket and was no more accurate on the tickets it did route.
+The bot was under-confident, not over-confident, which is the opposite
+of what I had assumed when I set the threshold by feel. A threshold
+chosen by reasoning about costs can still be the wrong number, and the
+only way to know which was to measure it.</p>
 <hr />
-<h2 id="10-honest-limitations">10. Honest limitations</h2>
+<h2 id="13-honest-limitations">13. Honest limitations</h2>
 <ul>
 <li>The corpus is small and synthetic. 210 generated tickets across five
 categories. Real complaints are messier: code-switching, abbreviations,
@@ -249,22 +593,49 @@ single ticket moves the figure by more than two points. The pattern of
 errors is more informative than the headline number.</li>
 <li>Five categories is a simplification. A real network has more teams
 and less clean boundaries between them.</li>
-<li>The confidence threshold was set by judgement, not swept. 0.55
-reflects the cost asymmetry described above, but a proper sweep against
-real escalation costs would be the honest way to fix it.</li>
+<li><strong>The threshold is now measured, but against a business rule I
+invented.</strong> The 98% auto-routed accuracy target is a stated
+assumption about what the business can tolerate, not a figure taken from
+a cost model. The selection method is sound; the target itself is a
+judgement, and a different target would select a different
+threshold.</li>
+<li><strong>Calibration is measured on 42 tickets.</strong> A Brier
+score of 0.2003 and an ECE of 0.4006 on that sample are indicative, not
+precise, and the under-confidence direction is consistent enough to
+trust but not precise enough to quote as a correction factor.</li>
+<li><strong>The language model comparison is one model on one
+corpus.</strong> The free NIM route scored below the classifier here.
+That does not establish that language models are worse at routing in
+general, only that on these 30 tickets they were worse than a
+seven-point-better baseline.</li>
+<li><strong>The drift detector has never run on live traffic.</strong>
+It is verified against controlled synthetic batches, which is the honest
+limit of what I can claim.</li>
+<li><strong>No production data is involved anywhere.</strong> Every
+number in this report comes from synthetic fixtures, because real
+telecom mediation data is confidential and GDPR-protected.</li>
 </ul>
 <hr />
-<h2 id="11-running-it">11. Running it</h2>
+<h2 id="14-running-it">14. Running it</h2>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> gen_data.py          <span class="co"># build the labelled corpus</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> triage_bot.py        <span class="co"># train, evaluate, route</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> rpa_report_bot.py    <span class="co"># validate records, write the daily report</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> plot_results.py      <span class="co"># regenerate every figure in this document</span></span></code></pre></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> plot_results.py      <span class="co"># regenerate every figure in this document</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># the measurement scripts</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> baselines.py         <span class="co"># what does the model actually beat?</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> evaluate.py          <span class="co"># what should the confidence threshold be?</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> drift.py             <span class="co"># does incoming traffic still look like training?</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> feedback.py report   <span class="co"># what do reviewers think of the routing?</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> shadow.py <span class="at">--heldout</span>  <span class="co"># what would a language model route?</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ex">pytest</span> <span class="at">-q</span>                  <span class="co"># 34 tests, no network and no model endpoint needed</span></span></code></pre></div>
 <p>Seeded, so results reproduce on every run.</p>
 <p>Stack: Python · scikit-learn (TF-IDF, Naive Bayes) · pandas · BPMN
 2.0 · openpyxl · python-docx</p>
 <hr />
-<h2 id="12-terms-used-in-this-report">12. Terms used in this report</h2>
+<h2 id="15-terms-used-in-this-report">15. Terms used in this report</h2>
 <p>The terms below are defined the way this report uses them, for a
 reader who wants to check the reasoning rather than take it on
 trust.</p>
@@ -286,6 +657,31 @@ guesses a category based on which words showed up in similar tickets
 before.</li>
 <li><strong>BPMN 2.0</strong> - a standard way of drawing a business
 process as a flowchart, before automating any of it.</li>
+<li><strong>Coverage</strong> - the share of tickets the bot routes on
+its own rather than escalating. High coverage is not automatically good;
+it only means something next to the accuracy on the tickets it
+kept.</li>
+<li><strong>Confidence threshold</strong> - the score below which the
+bot hands the ticket to a human instead of deciding.</li>
+<li><strong>Calibration</strong> - whether the confidence the model
+states matches how often it is right. A model that says 0.8 and is right
+80% of the time is calibrated.</li>
+<li><strong>Brier score</strong> - one number for calibration, computed
+by squaring how far each stated confidence is from the actual outcome
+and averaging. Lower is better.</li>
+<li><strong>Expected calibration error</strong> - how far the stated
+confidence is from the actual accuracy, averaged across confidence
+bands. Lower is better.</li>
+<li><strong>Drift</strong> - the incoming data quietly changing shape so
+the model stops fitting it, while its own accuracy score stays where it
+was.</li>
+<li><strong>Population stability index (PSI)</strong> - how far a
+distribution has moved, used here to compare the mix of predicted
+categories now against the mix in the training data.</li>
+<li><strong>Shadow mode</strong> - running a second system alongside the
+live one, recording what it would have done without letting it do
+anything. The live decision is unchanged, so the comparison costs
+nothing except a comparison.</li>
 </ul>
 
 <div class="lateral"><a class="latnav prev" href="/p/clinical-rag/">&larr; Smart Medical Records<span>wrong-patient retrieval</span></a><a class="latnav next" href="/p/image-qa/">Image QA Gate &rarr;<span>which error to make</span></a></div>

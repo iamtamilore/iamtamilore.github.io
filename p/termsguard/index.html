@@ -24,7 +24,7 @@
 </div>
 <div class="wrap">
 <hr class="rule"><h1 id="termsguard-ai">TermsGuard AI</h1>
-<p class="readtime">8 min read</p>
+<p class="readtime">9 min read</p>
 <p>Reads the small print and flags the parts that are unfair to you, in
 plain English.</p>
 <p><strong>Built by Taiwo Alabi.</strong> MSc Artificial Intelligence,
@@ -35,11 +35,11 @@ Source: <a
 href="https://github.com/iamtamilore/terms-guard-ai">https://github.com/iamtamilore/terms-guard-ai</a></p>
 <p>Cosine similarity alone marks "we do not sell your data" as a
 violation, so the classifier proposes and a model rules. 102
-hand-labelled reference clauses, a 4,527-chunk retrieval index, and up
-to 15 flagged clauses sent to Claude for verification per analysis. The
-retrieval index is data-governance and GDPR context rather than
-regulation, so the tool shows you the passage a flag was drawn from, not
-an article it claims to quote.</p>
+hand-labelled reference clauses, a 550-chunk legal corpus built from 99
+GDPR articles and 173 recitals, and up to 20 clauses sent to free NVIDIA
+NIM for verification per analysis. The retrieval corpus is built from
+the actual regulation text, so the tool shows you the passage a flag was
+drawn from, not an article it claims to quote.</p>
 <p><strong>What this evidences:</strong> critiquing model quality and
 evaluation design. The interesting problem is not detection, it is that
 a purely semantic classifier gets negation exactly backwards, and what
@@ -90,58 +90,69 @@ among forty that do not.</p>
 </tr>
 <tr class="odd">
 <td>Reference chunks in retrieval index</td>
-<td>4,527</td>
+<td>550</td>
 </tr>
 <tr class="even">
 <td>Clauses sent to the verification model per analysis</td>
-<td>up to 15</td>
+<td>up to 20 (10 flagged, 10 protective)</td>
 </tr>
 <tr class="odd">
 <td>Regression suite</td>
-<td>12 cases, measured live on 25 October 2026 against the deployed
-service</td>
+<td>12 cases, 12 of 12 passing against the current build on the free NIM
+verifier</td>
 </tr>
 </tbody>
 </table></div>
-<p>The previous build reported that the model had verified each clause,
-but the verifier had never actually run on the deployed service because
-the Anthropic key had no credit, the except block swallowed the 400
-error, and the app returned cosine scores while still reporting
-llm_verification_enabled true, so a clause was labelled "Checked by the
-model" when no model had looked at it. The fix added three routes for
-the verifier tried in order with retry and a fallback model, and the
-response now carries verification_source and verification_error so a
-silent fallback is impossible, verified by a regression suite of twelve
-inputs passing against the live build with the real model ruling. Two
-real bugs were only found because the verifier started running: a benign
-"refund policy" clause was flagged as an Art.82 violation, and a
-politely worded third-party analytics clause was read as compliant
-because asking permission was reasoning as lawful; the first is fixed by
-the prompt stating generic commercial statements are not GDPR clauses,
-and the second by the prompt stating that politeness does not change
-what a clause does.</p>
+<p>The current build verifies clauses through free NVIDIA NIM, pinned to
+a free prototype route with no paid fallback. Every response carries
+verification_source and verification_error, so a silent fallback is
+impossible: if NIM does not return valid structured output,
+verification_source reports the failed route rather than claiming the
+model checked the clause.</p>
+<p>The earlier build reported verification while never running it: the
+Anthropic key had no credit, the except block swallowed the 400 error,
+and the app returned cosine scores while still reporting
+llm_verification_enabled true. Regression tests now run twelve inputs
+against the build with the real model ruling. Two real bugs were found
+because the verifier now runs: a benign "refund policy" clause was
+flagged as an Art.82 violation, and a politely worded third-party
+analytics clause was read as compliant because asking permission was
+treated as reasoning as lawful. The first is fixed by the prompt stating
+generic commercial statements are not GDPR clauses; the second by the
+prompt stating that politeness does not change what a clause does.</p>
+<p><strong>One thing to be straight about.</strong> The hosted demo on
+Hugging Face Spaces has not been redeployed since 2026-10-29 and still
+runs the previous Anthropic route; its responses report
+<code>verification_source: anthropic</code>. Against that older
+deployment the regression suite came out 11 of 12 on a full run, with
+one case failing when it was run on its own, so it is flaky there. The
+12 of 12 above is the current build running on the free NIM verifier.
+Redeploying the Space needs a write-scoped Hugging Face token and a
+packaged copy of the model gateway, and I have not done that yet.</p>
 <hr />
 <h2 id="3-how-it-works">3. How it works</h2>
 <figure><a href="/assets/img/tg_architecture.png" target="_blank" rel="noopener"><img src="/assets/img/tg_architecture.png" alt="Architecture" loading="lazy"></a><figcaption>A
 clause travels this path: similarity proposes, rule guards kill the
-obvious mistakes, the verifier rules on what is left. The verifier has
-three routing paths because the previous build silently fell back to
-cosine and labelled every clause "model-verified" when no model had run.
-The third path makes that class of bug impossible.</figcaption></figure>
+obvious mistakes, the verifier rules on what is left. The verifier is
+one route now, not three, because a silent fallback that still labelled
+every clause "model-verified" is worse than no fallback at all. The
+response reports which route actually ran.</figcaption></figure>
 <p>Text is split into individual clauses and de-duplicated. Each clause
 is turned into a row of numbers by <code>all-MiniLM-L6-v2</code>, then
 compared by cosine similarity, a way of measuring how close two pieces
 of text are in meaning, against labelled examples of fair and unfair
 clauses. Anything that looks unfair then has GDPR context pulled for it
 from a FAISS index (a fast lookup table built for exactly this kind of
-search), and Claude Haiku double-checks the flag before it is shown.</p>
+search), and free NVIDIA NIM double-checks the flag before it is shown.
+Every response carries verification_source and verification_error, so a
+silent fallback is impossible.</p>
 <hr />
 <h2 id="4-what-it-compares-against">4. What it compares against</h2>
 <p>The system carries 102 hand-labelled reference clauses: 52 examples
 of fair terms and 50 examples of unfair ones. A new clause is scored by
 how close it sits to each set.</p>
-<p>Separately, a FAISS index holds 4,527 chunks of reference material on
-data governance and GDPR. When a clause is flagged, retrieval pulls the
+<p>Separately, a FAISS index holds 550 chunks built from 99 GDPR
+articles and 173 recitals. When a clause is flagged, retrieval pulls the
 passage closest to it, so the reader can see the context the flag was
 drawn from rather than taking the model's word.</p>
 <p>That split matters. The labelled clauses and the similarity score
@@ -180,14 +191,16 @@ similarity-only version, read what it got wrong, and found the errors
 clustered around cases where meaning is inverted by a single word.</p>
 <hr />
 <h2 id="6-the-verification-layer">6. The verification layer</h2>
-<p>When an API key is configured, Claude Haiku re-reads each flagged
-clause and removes false positives before anything is shown to the
-user.</p>
-<p>The design decision worth noting is the fallback: with no key set,
-the tool runs in matching-only mode rather than failing. It degrades to
-a less precise version of itself instead of refusing to work, which
-means the demo is always live and the tool is not hostage to a paid
-dependency.</p>
+<p>Free NVIDIA NIM re-reads each flagged clause and removes false
+positives before anything is shown to the user. The verification layer
+runs through ~/.llm/ask.py with no paid fallback; if NIM does not return
+valid structured output, verification_source reports the failure instead
+of claiming the model ruled.</p>
+<p>The design decision worth noting is the degradation: with no provider
+reachable, the tool runs in matching-only mode rather than failing. It
+degrades to a less precise version of itself instead of refusing to
+work, which means the demo is always live and the tool is not hostage to
+a paid dependency.</p>
 <p>The trade-off is that a degraded mode has to announce itself, and the
 earlier build did not. It returned cosine scores while still reporting
 that the model had verified the clause, so a clause was labelled
@@ -208,10 +221,10 @@ uncertainty rather than hide it behind a single number.</p>
 <hr />
 <h2 id="8-where-it-fails">8. Where it fails</h2>
 <ul>
-<li><strong>The retrieval corpus is mostly not regulation.</strong> Of
-the 4,527 chunks, only about two percent cite a GDPR article at all. The
-tool shows the passage a flag was drawn from and says it is context, but
-a reader looking for a legal citation will not find one.</li>
+<li><strong>The retrieval corpus is regulation.</strong> It holds 550
+chunks built from 99 GDPR articles and 173 recitals. Retrieved passages
+are shown as context, anchored to the article they were drawn from; the
+tool does not claim a passage is the article text.</li>
 <li><strong>The rule guards are written patterns.</strong> Negation
 detection, protective-context detection, the children's-data check and
 keyword boosting cover inversion expressed the ways those patterns
@@ -221,9 +234,10 @@ passes them.</li>
 new clause is scored against 52 fair and 50 unfair examples. An unfair
 clause worded unlike all 50 scores low against both sets, and the
 similarity stage does not fire at all.</li>
-<li><strong>Only 15 clauses reach the verifier per analysis.</strong>
-Anything flagged beyond that is presented on the similarity score alone,
-with no model ruling behind it.</li>
+<li><strong>At most 20 clauses reach the verifier per analysis.</strong>
+Ten flagged clauses and ten the classifier called protective. Anything
+beyond that is presented on the similarity score alone, with no model
+ruling behind it.</li>
 <li><strong>The regression suite is 12 cases.</strong> It exists to
 catch the failures that were found, not to measure how much of the space
 is covered.</li>
@@ -247,18 +261,21 @@ asked the question.</p>
 <ul>
 <li>It is not legal advice. The page says so. It surfaces clauses worth
 reading properly; it does not tell you your rights.</li>
-<li>The 4,527 chunks in the retrieval index are reference material on
-data governance and EU GDPR, of which only about two percent cite a GDPR
-article at all. The retrieved passage is shown as context, not as the
-article text, because most of the corpus is course material, not the
-regulation.</li>
-<li>A 12-case regression suite was measured live on 25 October 2026
-against the deployed service with the real model ruling. One of the
+<li>The retrieval index holds 550 chunks built from 99 GDPR articles and
+173 recitals. The retrieved passage is shown as context, anchored to the
+article it was drawn from, not as the article text itself.</li>
+<li>A 12-case regression suite passes 12 of 12 against the current build
+with the real model ruling, measured on 4 December 2026. One of the
 cases ("We offer a refund policy") used to be flagged as an Art.82
 violation by the cosine stage. The verifier correctly rejected it after
 the fix. The remaining cases in the suite pass for reasons the
 measurements cover: negation handled, French input left uncertain,
 run-on sentences below the minimum length, and so on.</li>
+<li>The hosted demo is behind the build. It has not been redeployed
+since 2026-10-29 and still runs the previous Anthropic route, and the
+suite is flaky against it (11 of 12 on a full run, and a different case
+failing when run alone). The 12 of 12 is a property of the current
+build, not of the deployed service.</li>
 <li>Politeness can read as consent. The prompt now states that the tone
 of a clause does not change what it does.</li>
 <li>This was a contributed project, not a solo build. My work was the
@@ -273,11 +290,11 @@ href="https://newtazer-terms-guard-ai.hf.space">https://newtazer-terms-guard-ai.
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> server.py        <span class="co"># http://127.0.0.1:7860</span></span></code></pre></div>
-<p>Optional, for the verification layer:</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">ANTHROPIC_API_KEY</span><span class="op">=</span><span class="st">&quot;sk-ant-...&quot;</span></span></code></pre></div>
-<p>Stack: Python · Flask · sentence-transformers (MiniLM) · FAISS ·
-Anthropic API · Docker</p>
+<p>The verification layer runs through ~/.llm/ask.py pinned to free
+NVIDIA NIM, with no paid fallback. No API key is required for the local
+route.</p>
+<p>Stack: Python · Flask · sentence-transformers (MiniLM) · FAISS · free
+NVIDIA NIM · Docker</p>
 <hr />
 <h2 id="12-terms-used-in-this-report">12. Terms used in this report</h2>
 <p>The terms below are defined the way this report uses them, for a

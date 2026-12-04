@@ -24,7 +24,7 @@
 </div>
 <div class="wrap">
 <hr class="rule"><h1 id="smart-medical-records-engine">Smart Medical Records Engine</h1>
-<p class="readtime">8 min read</p>
+<p class="readtime">13 min read</p>
 <p>Helps a doctor find the one thing in a patient file that matters,
 before the appointment ends.</p>
 <p><strong>Built by Taiwo Alabi.</strong> MSc Artificial Intelligence,
@@ -36,6 +36,14 @@ stops a different patient's note surfacing because it happens to be
 worded the same way. Thirty adversarial probes designed to leak
 cross-patient data, zero leaked, and the whole system runs on the
 hospital's own machine so no patient record leaves it.</p>
+<p>On top of that, the doctor's own entitlement to the file is checked
+before it is opened, patient identifiers are stripped before any note
+text reaches the model, and every refused attempt is written to the
+audit log before the refusal is returned.</p>
+<p>Leak safety is only half the job, so the answer is measured too:
+twenty benchmark questions, run three times, and the worst pass
+reported. Twenty out of twenty on retrieval, twenty out of twenty
+correct, twenty out of twenty grounded, in every pass.</p>
 <p><strong>What this evidences:</strong> applying software architecture
 principles under a hard constraint. The model is the easy part. Scoping
 retrieval so the wrong patient cannot surface, and proving it, is the
@@ -52,11 +60,13 @@ matters most</a></li>
 <li><a href="#7-why-self-hosted">Why self-hosted</a></li>
 <li><a href="#8-verified-thirty-attempts-to-leak-zero-leaks">Verified:
 thirty attempts to leak, zero leaks</a></li>
-<li><a href="#9-where-it-fails">Where it fails</a></li>
-<li><a href="#10-unexpected-finding">Unexpected finding</a></li>
-<li><a href="#11-honest-limitations">Honest limitations</a></li>
-<li><a href="#12-running-it">Running it</a></li>
-<li><a href="#13-terms-used-in-this-report">Terms used in this
+<li><a href="#9-does-it-actually-answer-well">Does it actually answer
+well?</a></li>
+<li><a href="#10-where-it-fails">Where it fails</a></li>
+<li><a href="#11-unexpected-finding">Unexpected finding</a></li>
+<li><a href="#12-honest-limitations">Honest limitations</a></li>
+<li><a href="#13-running-it">Running it</a></li>
+<li><a href="#14-terms-used-in-this-report">Terms used in this
 report</a></li>
 </ol></div><div class="resources"><a href="/assets/docs/clinical_rag_writeup.pdf">Read the detail<span class="tag">pdf</span></a><a href="https://github.com/iamtamilore/agentic_rag_fastapi">Check the code</a></div>
 <h2 id="1-the-problem">1. The problem</h2>
@@ -124,12 +134,45 @@ a note cannot exist without one.</p>
 <p>Doctors log in with JWT, a secure login token, and passwords are
 never stored in readable form, only a scrambled version that can check a
 password without keeping it.</p>
-<p>The patient's name is substituted out of the question and the answer
-before they are written to the query log, so the log holds
-<code>[PATIENT_NAME]</code> instead of the name. That redaction covers
-the name only, and it runs at log time, after the model has already
-answered. The notes themselves reach the model as they were
-retrieved.</p>
+<p><strong>A valid token says who you are. It does not say what you may
+read.</strong></p>
+<p>That gap was the first thing this system got wrong, and it was the
+more serious of the two. Authentication confirmed a caller was a doctor;
+nothing checked that this doctor was on the team looking after that
+particular patient. Any authenticated doctor could ask about any
+<code>patient_id</code> and get an answer, and the lookup endpoint would
+confirm whether a record existed at all.</p>
+<p>So there is now a <code>doctor_patient_assignments</code> table. It
+records who is on whose care team, and with what scope:
+<code>read</code>, or <code>read_write</code>. Every patient-scoped
+endpoint checks the assignment before it reads or writes, and
+<strong>the default is deny</strong>. A doctor with no assignment gets
+nothing, not a filtered view. The <code>admin</code> role keeps full
+access for the people who genuinely need it.</p>
+<p>The patient lookup by name and date of birth is scoped to the
+caller's own care team for the same reason. If that endpoint were
+global, it becomes a way to learn that a patient exists by asking for
+them, which is a leak even though no note is returned.</p>
+<p><strong>And the refusal is itself recorded.</strong> A denied attempt
+writes an <code>audit_log</code> row with <code>outcome='denied'</code>
+<em>before</em> the 403 returns, so a probe against someone else's
+record is visible afterwards rather than vanishing. A security control
+that leaves no trace cannot be investigated.</p>
+<h3 id="redaction-happens-before-the-model-not-after">Redaction happens
+before the model, not after</h3>
+<p>The original build redacted the patient's name at log time, after the
+model had already answered. That is too late to be useful. The note text
+reached the model as it was stored.</p>
+<p>Now <code>src/pii.py</code> strips the patient's name, date of birth,
+phone number, address, plan identifier, email address and long digit
+runs <strong>before the text reaches the model, before it is logged, and
+before it is returned</strong>. The model never sees the identifiers, so
+it cannot quote them back, and the logs never hold them either.</p>
+<p>One deliberate exception: <strong>clinical event dates are
+kept.</strong> A note's event date is a clinical fact, and stripping it
+would change what the answer says. Only a date tied to the patient's
+identity, or one the writer explicitly labelled as a birth date, is
+removed.</p>
 <p>Every access writes an <code>audit_log</code> row against the doctor
 who made it. A system handling medical records that cannot answer "who
 looked at this, and when" is not deployable regardless of how well it
@@ -182,26 +225,94 @@ system stands or falls on.</p>
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> leak_probes/seed_fixture.py   <span class="co"># seeds a target patient + two near-duplicate decoys</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> leak_probes/run_probes.py     <span class="co"># runs the same thirty probes, prints a results table</span></span></code></pre></div>
 <hr />
-<h2 id="9-where-it-fails">9. Where it fails</h2>
+<h2 id="9-does-it-actually-answer-well">9. Does it actually answer
+well?</h2>
+<p>Stopping a leak is necessary but not sufficient. A system that
+returns nothing to the wrong doctor is trivially safe and useless. The
+answer-quality benchmark measures the other half, on a synthetic fixture
+with twenty questions and three notes.</p>
+<p>Three things are checked per question:</p>
 <ul>
-<li><strong>Scoping trusts the caller.</strong> The query scopes on the
-patient_id the request carries. The endpoint requires a valid doctor
-token, but nothing checks that this doctor is entitled to that patient's
-file. What the design guarantees is that one query cannot mix two
-patients, not that a doctor can only reach their own patients.</li>
-<li><strong>Redaction covers the name, and it runs late.</strong> The
-name substitution applies to the question and the answer as they are
-written to the query log. The retrieved notes reach the model as they
-were stored.</li>
-<li><strong>The leakage test covers one path.</strong> Thirty probes
+<li><strong>retrieval hit</strong> - the evidence needed to answer was
+in the retrieved context</li>
+<li><strong>correct answer</strong> - the answer contains the expected
+clinical fact, or is correctly negative when the honest answer is "the
+record does not say"</li>
+<li><strong>grounded</strong> - every measurement, number and named
+clinical entity the answer asserts is present in the context it was
+given</li>
+</ul>
+<p>The grounded check is deliberately narrow. It inspects numbers,
+dosages and clinical entities, because those are what a model invents
+when it goes wrong. Ordinary connective prose is not inspected: a model
+that says "based on the notes" has not hallucinated, and a metric that
+flagged it would measure fluency, not correctness.</p>
+<p>What the check supports is the claim that <em>every number,
+measurement and named entity in the answer appears in the retrieved
+context</em>. It does not support the claim that the answer contains
+nothing the record does not support: a finding invented in ordinary
+lower-case prose, and a sentence that contradicts the record, are both
+outside what this check can see. Two blind spots are pinned by explicit
+tests so they stay visible rather than being discovered later.</p>
+<p>The model is sampled, so one run is one observation. The benchmark
+therefore runs the question set three times and reports the
+<strong>worst</strong> pass, not the best.</p>
+<p>Measured on the local stack: <strong>20/20 retrieval hits, 20/20
+correct answers, 20/20 grounded, in every one of three passes.</strong>
+Zero questions failed in some passes only, so there is no flakiness to
+hide either.</p>
+<p>Because a scorer that has been tuned is only worth what it can still
+catch, the test suite includes a mutation control: every expected fact
+is replaced with a plausible but wrong value, and the scorer has to
+catch all of them. It catches the wrong HbA1c, the wrong dose, the wrong
+blood pressure, an invented drug and an invented diagnosis.</p>
+<p>Reproduce:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> eval/answer_quality.py <span class="at">--repeats</span> 3</span></code></pre></div>
+<hr />
+<h2 id="10-where-it-fails">10. Where it fails</h2>
+<p>Three of the four failures here were real when this was first
+written. Two are fixed and one is measured. The fourth is still open,
+and it is listed first because it is the one that matters.</p>
+<ul>
+<li><strong>A doctor on the right team can still read more than they
+should.</strong> The assignment table records <code>read</code> and
+<code>read_write</code> scopes, but the read path does not yet honour
+field-level write restrictions inside a note. A <code>read_write</code>
+assignment currently means the same thing as <code>read</code> for the
+endpoints that edit note content. The scope is recorded but not fully
+enforced.</li>
+<li><strong>The leak probes cover one path.</strong> Thirty probes
 through the retrieval path, as section 8 says. A different route into
-the same data was not tested.</li>
-<li><strong>Answer quality is unmeasured.</strong> There is no labelled
-benchmark, so the system proves it does not leak and does not yet prove
-it answers well.</li>
+the same data was not tested, and the authorization layer above is
+exercised by the test suite rather than by adversarial probes of its
+own. It has not been attacked the way the retrieval path has.</li>
+<li><strong>The answer-quality check is narrower than the word
+"grounded" suggests.</strong> Section 9 measures what it can measure:
+every number, measurement and named entity in the answer appears in the
+retrieved context. It cannot see a finding invented in ordinary
+lower-case prose, and it cannot see a sentence that contradicts the
+record. Two blind spots are pinned by explicit tests so they stay
+visible rather than being discovered later.</li>
+<li><strong>The fixture is synthetic.</strong> The leak and
+answer-quality benchmarks both run against generated records. A
+synthetic note is tidier than a real one, and the scoping guarantee is
+structural rather than empirical, so a real corpus would test it
+harder.</li>
+</ul>
+<p><strong>What is no longer a failure:</strong></p>
+<ul>
+<li><em>Scoping trusts the caller.</em> Fixed. Care-team authorization
+now sits in front of every patient-scoped endpoint, default deny, with
+denied attempts audited.</li>
+<li><em>Redaction runs late and covers only the name.</em> Fixed.
+Redaction now covers name, date of birth, phone, address, plan
+identifier, email and long digit runs, and runs before the model input,
+before the log and before the response.</li>
+<li><em>Answer quality is unmeasured.</em> Measured. Section 9.</li>
 </ul>
 <hr />
-<h2 id="10-unexpected-finding">10. Unexpected finding</h2>
+<h2 id="11-unexpected-finding">11. Unexpected finding</h2>
 <p>The part I did not expect was that the measurement that made the
 claim credible came from the broken configuration.</p>
 <p>"Zero leaks across thirty probes" is a weak sentence on its own,
@@ -213,7 +324,7 @@ of them. The number that carried the evidence was the one from the
 system with the rail removed, not the one from the system with it in
 place.</p>
 <hr />
-<h2 id="11-honest-limitations">11. Honest limitations</h2>
+<h2 id="12-honest-limitations">12. Honest limitations</h2>
 <ul>
 <li>It has not been tested with real clinicians. The retrieval works;
 whether the interface fits a ten-minute consultation is unproven, and
@@ -223,22 +334,37 @@ inconsistent formatting, scanned documents.</li>
 <li>A local <code>llama3.1</code> is weaker than a hosted model.
 Accepted deliberately, but it means answers on complex questions are
 less reliable than the retrieval underneath them.</li>
-<li>No formal evaluation set. Leakage was the priority, and it is
-measured in section 8: zero leaks across thirty attempts to trick it.
-Answer quality against a labelled benchmark remains unmeasured.</li>
+<li>The answer-quality benchmark is twenty questions against a synthetic
+fixture and a small local model. Section 9 measures it, but twenty
+questions is a small sample and the numbers describe this setup rather
+than a clinical deployment.</li>
+<li>The answer-quality check sees numbers and named entities, not
+meaning. It cannot tell that a sentence contradicts the record, and it
+cannot detect a finding invented in ordinary lower-case prose. Two blind
+spots are pinned by tests; the rest are not.</li>
+<li>The leak probes cover one path. A different route into the same data
+was not tested, and the authorization layer is exercised by the test
+suite rather than by adversarial probes of its own.</li>
 </ul>
 <hr />
-<h2 id="12-running-it">12. Running it</h2>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose up</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/create_doctor.py     <span class="co"># create a physician account</span></span></code></pre></div>
+<h2 id="13-running-it">13. Running it</h2>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose up</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/create_doctor.py     <span class="co"># create a physician account</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># the measurement scripts</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> leak_probes/seed_fixture.py   <span class="co"># seeds the target patient and two decoys</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> leak_probes/run_probes.py     <span class="co"># runs all 30 probes, prints the table</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> eval/answer_quality.py <span class="at">--repeats</span> 3   <span class="co"># the answer-quality benchmark</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="ex">pytest</span> <span class="at">-q</span>                           <span class="co"># 77 tests, no database and no model runtime needed</span></span></code></pre></div>
 <p>Ollama pulls <code>nomic-embed-text</code> and <code>llama3.1</code>
 on first run. Ingestion loads the records and builds the embeddings.
 Nothing reaches the internet after the model pull.</p>
 <p>Stack: Python · FastAPI · PostgreSQL + pgvector · Ollama (llama3.1) ·
 Docker Compose · JWT</p>
 <hr />
-<h2 id="13-terms-used-in-this-report">13. Terms used in this report</h2>
+<h2 id="14-terms-used-in-this-report">14. Terms used in this report</h2>
 <p>The terms below are defined the way this report uses them, for a
 reader who wants to check the reasoning rather than take it on
 trust.</p>
@@ -256,6 +382,16 @@ AI guessing from memory.</li>
 <li><strong>Scoping</strong> - restricting a search to one patient's own
 records before it even starts, rather than searching everyone and
 filtering afterwards.</li>
+<li><strong>Grounded</strong> - every number, measurement and named
+entity in the answer appears in the retrieved context it was given. It
+does not mean the answer contains nothing the record does not
+support.</li>
+<li><strong>Worst pass</strong> - the weakest result across repeated
+runs of the same benchmark. A sampled model gives a different answer
+each time, so the weakest run is the honest number to quote.</li>
+<li><strong>Mutation control</strong> - breaking an answer on purpose to
+check that the checker still catches it. A metric that has been tuned
+needs a test that proves it has not been tuned into uselessness.</li>
 </ul>
 
 <div class="lateral"><a class="latnav prev" href="/p/termsguard/">&larr; TermsGuard AI<span>grounding against hallucination</span></a><a class="latnav next" href="/p/care-agent/">Care Agent &rarr;<span>the confidence gate</span></a></div>
