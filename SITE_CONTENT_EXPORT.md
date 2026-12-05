@@ -1,7 +1,7 @@
 # Full site content export, all live pages
 
 
-Generated on 2026-12-04 directly from the built HTML in this repo, which is the source of truth for what's actually live. This is a snapshot: regenerate it with `python3 extract_site_content.py` after any copy change.
+Generated on 2026-12-05 directly from the built HTML in this repo, which is the source of truth for what's actually live. This is a snapshot: regenerate it with `python3 extract_site_content.py` after any copy change.
 
 
 ---
@@ -372,7 +372,7 @@ PostgreSQL, SQL, data modeling, SQLite.
 Agent platforms: MCP servers, agent orchestration,
 multi agent flows, tool calling, model routing, fallback chains, LLM
 gateways, RAG pipelines, LLM evaluation, vector search (pgvector,
-FAISS), Claude API, LangGraph, confidence gating and human
+FAISS), free NVIDIA NIM, LangGraph, confidence gating and human
 escalation.
 Testing and operations: pytest patterns, automated
 evaluation harnesses, confusion matrix analysis, ROC curves, cron and
@@ -2137,7 +2137,7 @@ Rule checks run around the similarity result, and every flagged clause carries t
 
 #### The evidence
 102 hand-labelled reference clauses
-550 searchable reference chunks
+4,527 searchable reference chunks
 Matching-only fallback when the model service is unavailable
 - LINK: [Read the case study](/p/termsguard/)
 
