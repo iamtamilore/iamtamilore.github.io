@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "generated_at": "2026-12-30T08:26:48.671648+00:00",
+  "generated_at": "2026-12-30T15:51:44.615835+00:00",
   "schedule": "every 7 days",
   "model": {
     "endpoint": "nvidia_nim",
@@ -8,13 +8,13 @@
     "cost_usd": 0.0
   },
   "verification": "deterministic cosine base plus free NVIDIA NIM clause verification",
-  "ok_count": 17,
-  "failed_count": 7,
+  "ok_count": 18,
+  "failed_count": 6,
   "total_count": 24,
-  "nim_calls_total": 39,
-  "nim_calls_ok": 39,
+  "nim_calls_total": 40,
+  "nim_calls_ok": 40,
   "nim_analyst_calls": 22,
-  "nim_verifier_calls": 17,
+  "nim_verifier_calls": 18,
   "nim_cost_usd": 0.0,
   "validation_errors": [],
   "validation_warnings": []
