@@ -324,6 +324,7 @@ TEMPLATE = """<!DOCTYPE html>
   M();
 }})();
 </script>
+<script src="/assets/js/portfolio_beacon.js" defer></script>
 </body>
 </html>
 """
@@ -433,6 +434,7 @@ def write_404():
     </ul>
   </section>
 </main>
+<script src="/assets/js/portfolio_beacon.js" defer></script>
 </body>
 </html>
 '''

@@ -88,6 +88,7 @@ PAGE = """<!DOCTYPE html>
   </div>
   <footer><div>Taiwo Alabi &middot; <a href="mailto:newalabitaiwo625@gmail.com">newalabitaiwo625@gmail.com</a></div></footer>
 </main>
+<script src="/assets/js/portfolio_beacon.js" defer></script>
 </body>
 </html>
 """
